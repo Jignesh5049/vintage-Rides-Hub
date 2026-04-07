@@ -21,12 +21,14 @@ python model.py
 
 4. Place your `used_cars.csv` file in the `data/` directory.
 
-5. Start the Flask server:
+5. Optionally create a `../.env` file with values like `FLASK_PORT=5000` and `CORS_ORIGINS=http://localhost:3000`
+
+6. Start the Flask server:
 ```bash
 python app.py
 ```
 
-The API will run on `http://localhost:5000`
+The API will run on the port from `FLASK_PORT` and defaults to `http://localhost:5000`.
 
 ## API Endpoints
 

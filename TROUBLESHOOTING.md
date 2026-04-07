@@ -12,6 +12,7 @@ If you're getting a 500 error when trying to predict prices, follow these steps:
 python app.py
 ```
 You should see: `* Running on http://127.0.0.1:5000`
+If you set `FLASK_PORT` in `.env`, the port will match that value instead.
 
 #### 2. Check Model Files
 Make sure these files exist in `backend/models/`:
@@ -60,6 +61,7 @@ Test the health endpoint:
 curl http://localhost:5000/api/health
 ```
 Should return: `{"status":"ok","message":"ML API is running"}`
+If you changed `FLASK_PORT`, replace `5000` with that port.
 
 #### 8. Test Prediction Endpoint Manually
 ```bash

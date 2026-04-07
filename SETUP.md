@@ -46,12 +46,16 @@ pip install -r requirements.txt
      - `encoders.pkl`
      - `scaler.pkl`
 
-6. **Start the Flask API server:**
+6. **Configure environment variables:**
+   - Copy `.env.example` to `.env` in the project root if you want to override the defaults
+   - Update `VITE_BACKEND_URL`, `FLASK_PORT`, or `CORS_ORIGINS` as needed
+
+7. **Start the Flask API server:**
 ```bash
 python app.py
 ```
 
-The API will run on `http://localhost:5000`
+The API will run on the port from `FLASK_PORT` and defaults to `http://localhost:5000`.
 
 ## Frontend Setup (React App)
 
@@ -65,12 +69,19 @@ cd "c:/Users/user/Desktop/jignesh/Vinatge Rides Hub"
 npm install
 ```
 
-3. **Start the development server:**
+3. **Optional frontend env vars:**
+   - Copy `.env.example` to `.env`
+   - Set `VITE_DEV_PORT` if you want a different Vite dev server port
+   - Set `VITE_DEV_OPEN=false` if you do not want the browser to open automatically
+
+4. **Start the development server:**
 ```bash
 npm run dev
 ```
 
-The React app will run on `http://localhost:3000`
+The React app will run on the port from `VITE_DEV_PORT` and opens automatically when `VITE_DEV_OPEN=true`.
+
+The frontend reads the backend URL from `VITE_BACKEND_URL` and falls back to `http://localhost:5000`.
 
 ## Running Both Services
 
@@ -111,15 +122,15 @@ The backend provides these endpoints:
    - Or update the path in `model.py` and `app.py`
 
 3. **Port 5000 already in use:**
-   - Change the port in `backend/app.py`: `app.run(debug=True, port=5001)`
-   - Update `API_BASE_URL` in `src/pages/PricePredictor.jsx`
+   - Set `FLASK_PORT=5001` in `.env`
+   - Update `VITE_BACKEND_URL` in `.env` to match, for example `http://localhost:5001`
 
 ### Frontend Issues
 
 1. **Cannot connect to API:**
-   - Make sure the backend is running on port 5000
+   - Make sure the backend is running on the port from `FLASK_PORT`
    - Check CORS settings in `backend/app.py`
-   - Verify the API URL in `src/pages/PricePredictor.jsx`
+   - Verify `VITE_BACKEND_URL` in `.env`
 
 2. **Brands/Models not loading:**
    - Ensure the backend API is running
