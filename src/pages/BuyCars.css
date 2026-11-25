@@ -1,286 +1,338 @@
 .buy-cars {
   padding-top: 80px;
   min-height: 100vh;
-  background: var(--bg-light);
+  background: var(--bg-cream);
 }
 
 .page-header {
-  background: linear-gradient(135deg, var(--secondary-color), #2c2c2c);
-  color: var(--bg-white);
-  padding: 60px 0;
-  text-align: center;
+  background: linear-gradient(165deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+  color: var(--accent-light);
+  padding: 100px 0 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+.page-header-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background:
+    radial-gradient(ellipse at 30% 50%, rgba(153, 116, 74, 0.2) 0%, transparent 50%),
+    radial-gradient(ellipse at 70% 80%, rgba(219, 194, 166, 0.15) 0%, transparent 50%);
+}
+
+.page-header .container {
+  position: relative;
+  z-index: 1;
+}
+
+.page-tag {
+  display: inline-block;
+  background: rgba(219, 194, 166, 0.15);
+  border: 1px solid rgba(219, 194, 166, 0.3);
+  color: var(--accent-color);
+  padding: 10px 24px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  margin-bottom: 24px;
 }
 
 .page-header h1 {
-  font-size: 48px;
-  margin-bottom: 15px;
-  color: var(--primary-color);
+  font-size: 52px;
+  margin-bottom: 18px;
+  color: var(--accent-light);
+  letter-spacing: -1px;
+  font-family: 'Cormorant Garamond', serif;
+}
+
+.gradient-text {
+  color: var(--accent-color);
 }
 
 .page-header p {
-  font-size: 20px;
-  opacity: 0.9;
+  font-size: 17px;
+  color: rgba(239, 228, 214, 0.75);
+  max-width: 500px;
+  font-weight: 300;
 }
 
 .buy-cars-content {
   display: grid;
   grid-template-columns: 280px 1fr;
-  gap: 30px;
-  padding: 40px 0;
+  gap: 40px;
+  padding: 60px 0;
 }
 
+/* Filters Sidebar */
 .filters-sidebar {
   background: var(--bg-white);
-  border-radius: 15px;
-  padding: 25px;
+  border-radius: 8px;
+  padding: 32px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border-color);
   height: fit-content;
   position: sticky;
-  top: 100px;
-  box-shadow: var(--shadow);
+  top: 120px;
 }
 
 .filters-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 25px;
-  padding-bottom: 15px;
-  border-bottom: 2px solid var(--border-color);
+  margin-bottom: 32px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border-color);
 }
 
 .filters-header h3 {
-  font-size: 24px;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--primary-color);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-family: 'Cormorant Garamond', serif;
+}
+
+.filters-header h3 svg {
   color: var(--secondary-color);
 }
 
 .clear-filters {
   background: none;
-  border: none;
-  color: var(--primary-color);
+  color: var(--secondary-color);
+  font-size: 12px;
   font-weight: 600;
-  cursor: pointer;
-  font-size: 14px;
-  transition: color 0.3s ease;
+  padding: 8px 16px;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
 }
 
 .clear-filters:hover {
-  color: var(--primary-dark);
+  background: rgba(153, 116, 74, 0.1);
 }
 
 .filter-group {
-  margin-bottom: 25px;
+  margin-bottom: 26px;
 }
 
 .filter-group label {
-  display: block;
-  margin-bottom: 8px;
-  font-weight: 600;
-  color: var(--text-primary);
-  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
 }
 
 .filter-input,
 .filter-select {
   width: 100%;
-  padding: 12px;
-  border: 2px solid var(--border-color);
-  border-radius: 8px;
+  padding: 14px 18px;
+  border: 1.5px solid var(--border-color);
+  border-radius: 4px;
   font-size: 14px;
-  transition: border-color 0.3s ease;
-  background: var(--bg-white);
+  transition: all 0.3s ease;
+  background: var(--bg-cream);
+  color: var(--text-primary);
 }
 
 .filter-input:focus,
 .filter-select:focus {
   outline: none;
-  border-color: var(--primary-color);
+  border-color: var(--secondary-color);
+  box-shadow: 0 0 0 4px rgba(153, 116, 74, 0.1);
+  background: var(--bg-white);
+}
+
+.filter-select {
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2399744a' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  padding-right: 44px;
 }
 
 .price-range {
   display: flex;
-  gap: 10px;
+  gap: 14px;
   align-items: center;
 }
 
-.price-range input {
-  flex: 1;
-}
-
-.price-range span {
+.price-separator {
   color: var(--text-secondary);
-  font-size: 14px;
+  font-size: 13px;
+  font-weight: 500;
 }
 
+.price-range .filter-input {
+  flex: 1;
+  padding: 12px 14px;
+}
+
+/* Results Section */
 .results-section {
-  background: var(--bg-white);
-  border-radius: 15px;
-  padding: 30px;
-  box-shadow: var(--shadow);
+  min-height: 500px;
 }
 
 .results-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 30px;
-  padding-bottom: 20px;
-  border-bottom: 2px solid var(--border-color);
+  margin-bottom: 36px;
 }
 
-.results-header h2 {
-  font-size: 28px;
+.results-count {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.results-count .count {
+  font-size: 42px;
+  font-weight: 600;
   color: var(--secondary-color);
+  font-family: 'Cormorant Garamond', serif;
+  line-height: 1;
+}
+
+.results-count span:last-child {
+  font-size: 15px;
+  color: var(--text-secondary);
+  font-weight: 500;
 }
 
 .mobile-filter-toggle {
   display: none;
-  background: var(--primary-color);
-  color: var(--secondary-color);
-  padding: 10px 20px;
-  border-radius: 8px;
+  align-items: center;
+  gap: 10px;
+  background: var(--bg-white);
+  color: var(--primary-color);
+  padding: 14px 24px;
+  border-radius: 4px;
   font-weight: 600;
+  font-size: 12px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border-color);
   transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
 }
 
 .mobile-filter-toggle:hover {
-  background: var(--primary-dark);
+  border-color: var(--secondary-color);
+  color: var(--secondary-color);
 }
 
 .cars-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 25px;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 32px;
 }
 
-.car-card {
+/* No Results */
+.no-results {
+  text-align: center;
+  padding: 100px 40px;
   background: var(--bg-white);
-  border-radius: 15px;
-  overflow: hidden;
-  box-shadow: var(--shadow);
-  transition: all 0.3s ease;
-  display: block;
-  border: 2px solid transparent;
+  border-radius: 8px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border-color);
 }
 
-.car-card:hover {
-  box-shadow: var(--shadow-lg);
-  transform: translateY(-10px);
-  border-color: var(--primary-color);
-}
-
-.car-image {
-  position: relative;
-  width: 100%;
-  height: 250px;
-  overflow: hidden;
-  background: var(--bg-light);
-}
-
-.car-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.3s ease;
-}
-
-.car-card:hover .car-image img {
-  transform: scale(1.1);
-}
-
-.car-badge {
-  position: absolute;
-  top: 15px;
-  right: 15px;
-  background: var(--primary-color);
+.no-results-icon {
+  font-size: 48px;
+  margin-bottom: 24px;
   color: var(--secondary-color);
-  padding: 6px 12px;
-  border-radius: 20px;
-  font-size: 12px;
+  font-family: 'Cormorant Garamond', serif;
   font-weight: 600;
 }
 
-.car-info {
-  padding: 20px;
-}
-
-.car-info h3 {
-  font-size: 22px;
-  margin-bottom: 10px;
-  color: var(--secondary-color);
-}
-
-.car-details,
-.car-specs {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  color: var(--text-secondary);
-  font-size: 14px;
-  margin-bottom: 8px;
-}
-
-.car-price {
+.no-results h3 {
   font-size: 28px;
-  font-weight: 700;
+  margin-bottom: 14px;
   color: var(--primary-color);
-  font-family: 'Playfair Display', serif;
-  margin-top: 15px;
-}
-
-.no-results {
-  text-align: center;
-  padding: 60px 20px;
+  font-family: 'Cormorant Garamond', serif;
 }
 
 .no-results p {
-  font-size: 18px;
   color: var(--text-secondary);
-  margin-bottom: 20px;
+  margin-bottom: 32px;
+  font-size: 15px;
+  font-weight: 300;
 }
 
-@media (max-width: 968px) {
+/* Responsive */
+@media (max-width: 1024px) {
   .buy-cars-content {
     grid-template-columns: 1fr;
+    gap: 30px;
   }
 
   .filters-sidebar {
     position: fixed;
-    top: 80px;
+    top: 0;
     left: -100%;
-    width: 300px;
-    height: calc(100vh - 80px);
-    overflow-y: auto;
-    z-index: 999;
-    transition: left 0.3s ease;
+    width: 340px;
+    height: 100vh;
     border-radius: 0;
+    z-index: 1001;
+    overflow-y: auto;
+    transition: left 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    padding-top: 100px;
   }
 
   .filters-sidebar.open {
     left: 0;
+    box-shadow: 10px 0 40px rgba(0, 0, 0, 0.2);
   }
 
   .mobile-filter-toggle {
-    display: block;
+    display: flex;
+  }
+}
+
+@media (max-width: 768px) {
+  .page-header {
+    padding: 80px 0 60px;
   }
 
-  .results-header {
-    flex-direction: column;
-    gap: 15px;
-    align-items: flex-start;
+  .page-header h1 {
+    font-size: 38px;
+  }
+
+  .page-header p {
+    font-size: 15px;
+  }
+
+  .cars-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .results-count .count {
+    font-size: 32px;
   }
 }
 
 @media (max-width: 480px) {
   .page-header h1 {
-    font-size: 36px;
-  }
-
-  .cars-grid {
-    grid-template-columns: 1fr;
+    font-size: 30px;
   }
 
   .filters-sidebar {
     width: 100%;
   }
 }
-

@@ -14,8 +14,8 @@ export const mockCars = [
     color: 'White',
     description: 'Well-maintained Hyundai Creta with excellent fuel efficiency. First owner, full service history.',
     images: [
-      'https://stimg.cardekho.com/images/carexteriorimages/930x620/Hyundai/Creta/10611/1697698611076/front-left-side-47.jpg',
-      'https://stimg.cardekho.com/images/carexteriorimages/630x420/Hyundai/Creta/10611/1697698611076/front-left-side-47.jpg'
+      'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=800&h=600&fit=crop',
+      'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=600&h=400&fit=crop'
     ],
     features: ['First Owner', 'Full Service History', 'Sunroof', 'Leather Seats'],
     seller: {
@@ -40,8 +40,8 @@ export const mockCars = [
     color: 'Silver',
     description: 'Premium Toyota Innova Crysta with automatic transmission. Perfect family car with spacious interiors.',
     images: [
-      'https://stimg.cardekho.com/images/carexteriorimages/930x620/Toyota/Innova-Crysta/9612/1697698553088/front-left-side-47.jpg',
-      'https://stimg.cardekho.com/images/carexteriorimages/630x420/Toyota/Innova-Crysta/9612/1697698553088/front-left-side-47.jpg'
+      'https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=800&h=600&fit=crop',
+      'https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=600&h=400&fit=crop'
     ],
     features: ['8-Seater', 'Automatic', 'Premium Interior', 'First Owner'],
     seller: {
@@ -66,8 +66,8 @@ export const mockCars = [
     color: 'Blue',
     description: 'Fuel-efficient Maruti Ciaz with premium features. Excellent condition with low mileage.',
     images: [
-      'https://stimg.cardekho.com/images/carexteriorimages/930x620/Maruti/Ciaz/10522/1697697160549/front-left-side-47.jpg',
-      'https://stimg.cardekho.com/images/carexteriorimages/630x420/Maruti/Ciaz/10522/1697697160549/front-left-side-47.jpg'
+      'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=800&h=600&fit=crop',
+      'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=600&h=400&fit=crop'
     ],
     features: ['Low Mileage', 'Premium Features', 'Excellent Mileage', 'First Owner'],
     seller: {
@@ -92,8 +92,8 @@ export const mockCars = [
     color: 'Black',
     description: 'Luxury BMW 3 Series with powerful diesel engine. Perfect blend of performance and comfort.',
     images: [
-      'https://stimg.cardekho.com/images/carexteriorimages/930x620/BMW/3-Series/10482/1689927783441/front-left-side-47.jpg',
-      'https://stimg.cardekho.com/images/carexteriorimages/630x420/BMW/3-Series/10482/1689927783441/front-left-side-47.jpg'
+      'https://images.unsplash.com/photo-1555215695-3004980ad54e?w=800&h=600&fit=crop',
+      'https://images.unsplash.com/photo-1555215695-3004980ad54e?w=600&h=400&fit=crop'
     ],
     features: ['Luxury Interior', 'Powerful Engine', 'Advanced Features', 'Well Maintained'],
     seller: {
@@ -118,8 +118,8 @@ export const mockCars = [
     color: 'White',
     description: 'Premium Mercedes C-Class with advanced safety features and luxurious interiors.',
     images: [
-      'https://stimg.cardekho.com/images/carexteriorimages/930x620/Mercedes-Benz/C-Class/10492/1697697666983/front-left-side-47.jpg',
-      'https://stimg.cardekho.com/images/carexteriorimages/630x420/Mercedes-Benz/C-Class/10492/1697697666983/front-left-side-47.jpg'
+      'https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=800&h=600&fit=crop',
+      'https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=600&h=400&fit=crop'
     ],
     features: ['Premium Interiors', 'Advanced Safety', 'Excellent Condition', 'Full Service'],
     seller: {
@@ -144,8 +144,8 @@ export const mockCars = [
     color: 'Silver',
     description: 'Popular Honda City with sunroof and automatic transmission. Reliable and efficient.',
     images: [
-      'https://stimg.cardekho.com/images/carexteriorimages/930x620/Honda/City/10498/1689664621744/front-left-side-47.jpg',
-      'https://stimg.cardekho.com/images/carexteriorimages/630x420/Honda/City/10498/1689664621744/front-left-side-47.jpg'
+      'https://images.unsplash.com/photo-1590362891991-f776e747a588?w=800&h=600&fit=crop',
+      'https://images.unsplash.com/photo-1590362891991-f776e747a588?w=600&h=400&fit=crop'
     ],
     features: ['Sunroof', 'Automatic', 'Well Maintained', 'Good Condition'],
     seller: {
@@ -170,8 +170,8 @@ export const mockCars = [
     color: 'Red',
     description: 'Iconic Maruti 800 from the 90s. A piece of Indian automotive history. Perfect for collectors.',
     images: [
-      'https://stimg.cardekho.com/images/car-images/large/Maruti/Maruti-800/Maruti-800.jpg',
-      'https://stimg.cardekho.com/images/car-images/large/Maruti/Maruti-800/Maruti-800.jpg'
+      'https://images.unsplash.com/photo-1609521263047-f8f205293f24?w=800&h=600&fit=crop',
+      'https://images.unsplash.com/photo-1609521263047-f8f205293f24?w=600&h=400&fit=crop'
     ],
     features: ['Classic Car', 'Well Maintained', 'Legendary Model', 'Collector\'s Item'],
     seller: {
@@ -196,8 +196,8 @@ export const mockCars = [
     color: 'Red',
     description: 'Sporty Maruti Swift with excellent fuel economy. Low mileage, first owner.',
     images: [
-      'https://stimg.cardekho.com/images/carexteriorimages/930x620/Maruti/Swift/10903/1698915695542/front-left-side-47.jpg',
-      'https://stimg.cardekho.com/images/carexteriorimages/630x420/Maruti/Swift/10903/1698915695542/front-left-side-47.jpg'
+      'https://images.unsplash.com/photo-1612825173281-9a193378527e?w=800&h=600&fit=crop',
+      'https://images.unsplash.com/photo-1612825173281-9a193378527e?w=600&h=400&fit=crop'
     ],
     features: ['Low Mileage', 'Excellent Mileage', 'Sporty Design', 'First Owner'],
     seller: {
@@ -222,8 +222,8 @@ export const mockCars = [
     color: 'Blue',
     description: 'Classic Maruti Zen from the 90s. A true icon of Indian automotive history. Well-maintained collector\'s item.',
     images: [
-      'https://stimg.cardekho.com/images/car-images/large/Maruti/Maruti-Zen/Maruti-Zen.jpg',
-      'https://stimg.cardekho.com/images/car-images/large/Maruti/Maruti-Zen/Maruti-Zen.jpg'
+      'https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?w=800&h=600&fit=crop',
+      'https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?w=600&h=400&fit=crop'
     ],
     features: ['Classic 90s Car', 'Vintage Icon', 'Original Parts', 'Collector\'s Item'],
     seller: {
@@ -248,8 +248,8 @@ export const mockCars = [
     color: 'Black',
     description: 'Legendary Premier Padmini (Fiat 1100). Mumbai\'s iconic taxi turned vintage treasure. Fully restored.',
     images: [
-      'https://stimg.cardekho.com/images/car-images/large/Premier/Premier-Padmini/Premier-Padmini.jpg',
-      'https://stimg.cardekho.com/images/car-images/large/Premier/Premier-Padmini/Premier-Padmini.jpg'
+      'https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=800&h=600&fit=crop',
+      'https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=600&h=400&fit=crop'
     ],
     features: ['Fully Restored', 'Iconic Model', 'Mumbai Legend', 'Vintage Classic'],
     seller: {
@@ -274,8 +274,8 @@ export const mockCars = [
     color: 'White',
     description: 'Legendary Maruti Gypsy - The ultimate adventure vehicle. Used by Indian Army and adventurers.',
     images: [
-      'https://stimg.cardekho.com/images/car-images/large/Maruti/Maruti-Gypsy/Maruti-Gypsy.jpg',
-      'https://stimg.cardekho.com/images/car-images/large/Maruti/Maruti-Gypsy/Maruti-Gypsy.jpg'
+      'https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=800&h=600&fit=crop',
+      'https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=600&h=400&fit=crop'
     ],
     features: ['4x4 Capability', 'Adventure Ready', 'Legendary SUV', 'Well Maintained'],
     seller: {
@@ -300,8 +300,8 @@ export const mockCars = [
     color: 'Cream',
     description: 'The King of Indian roads. Hindustan Ambassador - A symbol of Indian automotive heritage.',
     images: [
-      'https://stimg.cardekho.com/images/car-images/large/Hindustan/Hindustan-Ambassador/Hindustan-Ambassador.jpg',
-      'https://stimg.cardekho.com/images/car-images/large/Hindustan/Hindustan-Ambassador/Hindustan-Ambassador.jpg'
+      'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=800&h=600&fit=crop',
+      'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=600&h=400&fit=crop'
     ],
     features: ['Indian Icon', 'Spacious', 'Heritage Car', 'Vintage Classic'],
     seller: {
@@ -326,8 +326,8 @@ export const mockCars = [
     color: 'Orange',
     description: 'Compact SUV with great fuel efficiency and modern features. Perfect city car.',
     images: [
-      'https://stimg.cardekho.com/images/carexteriorimages/930x620/Maruti/Brezza/9738/1690364483726/front-left-side-47.jpg',
-      'https://stimg.cardekho.com/images/carexteriorimages/630x420/Maruti/Brezza/9738/1690364483726/front-left-side-47.jpg'
+      'https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=800&h=600&fit=crop',
+      'https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=600&h=400&fit=crop'
     ],
     features: ['Compact SUV', 'Fuel Efficient', 'Modern Features', 'First Owner'],
     seller: {
@@ -352,8 +352,8 @@ export const mockCars = [
     color: 'White',
     description: 'Versatile Honda WRV with spacious interiors and reliable performance.',
     images: [
-      'https://imgd.aeplcdn.com/664x374/n/cw/ec/27066/wrv-exterior-right-front-three-quarter-48.jpeg?q=80',
-      'https://imgd.aeplcdn.com/664x374/n/cw/ec/27066/wrv-exterior-right-side-view.jpeg?q=80'
+      'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800&h=600&fit=crop',
+      'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=600&h=400&fit=crop'
     ],
     features: ['Spacious', 'Reliable', 'Good Ground Clearance', 'First Owner'],
     seller: {
@@ -378,8 +378,8 @@ export const mockCars = [
     color: 'Grey',
     description: 'German engineering with excellent build quality. Comfortable and reliable sedan.',
     images: [
-      'https://imgd.aeplcdn.com/664x374/n/cw/ec/45951/vento-exterior-right-front-three-quarter-2.jpeg?q=80',
-      'https://imgd.aeplcdn.com/664x374/n/cw/ec/45951/vento-exterior-right-side-view.jpeg?q=80'
+      'https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?w=800&h=600&fit=crop',
+      'https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?w=600&h=400&fit=crop'
     ],
     features: ['German Build', 'Comfortable', 'Diesel Engine', 'Well Maintained'],
     seller: {
@@ -404,8 +404,8 @@ export const mockCars = [
     color: 'Black',
     description: 'Premium sedan with automatic transmission and luxury features.',
     images: [
-      'https://imgd.aeplcdn.com/664x374/n/cw/ec/45106/elantra-exterior-right-front-three-quarter-19.jpeg?q=80',
-      'https://imgd.aeplcdn.com/664x374/n/cw/ec/45106/elantra-exterior-right-side-view.jpeg?q=80'
+      'https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=800&h=600&fit=crop',
+      'https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=600&h=400&fit=crop'
     ],
     features: ['Automatic', 'Premium Features', 'Comfortable', 'First Owner'],
     seller: {
@@ -430,8 +430,8 @@ export const mockCars = [
     color: 'Silver',
     description: 'Efficient and reliable Honda Amaze. Perfect for daily commute.',
     images: [
-      'https://imgd.aeplcdn.com/664x374/n/cw/ec/115025/amaze-exterior-right-front-three-quarter-70.jpeg?q=80',
-      'https://imgd.aeplcdn.com/664x374/n/cw/ec/115025/amaze-exterior-right-side-view.jpeg?q=80'
+      'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=800&h=600&fit=crop',
+      'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=600&h=400&fit=crop'
     ],
     features: ['Fuel Efficient', 'Reliable', 'Spacious Boot', 'First Owner'],
     seller: {
@@ -456,8 +456,8 @@ export const mockCars = [
     color: 'White',
     description: 'Crossover SUV with premium features and excellent road presence.',
     images: [
-      'https://imgd.aeplcdn.com/664x374/n/cw/ec/144681/s-cross-exterior-right-front-three-quarter-11.jpeg?q=80',
-      'https://imgd.aeplcdn.com/664x374/n/cw/ec/144681/s-cross-exterior-right-side-view.jpeg?q=80'
+      'https://images.unsplash.com/photo-1502877338535-766e1452684a?w=800&h=600&fit=crop',
+      'https://images.unsplash.com/photo-1502877338535-766e1452684a?w=600&h=400&fit=crop'
     ],
     features: ['Crossover', 'Premium Features', 'Good Ground Clearance', 'Second Owner'],
     seller: {
@@ -482,8 +482,8 @@ export const mockCars = [
     color: 'Brown',
     description: 'Rugged and reliable SUV. Perfect for both city and highway driving.',
     images: [
-      'https://imgd.aeplcdn.com/664x374/n/cw/ec/47051/duster-exterior-right-front-three-quarter-4.jpeg?q=80',
-      'https://imgd.aeplcdn.com/664x374/n/cw/ec/47051/duster-exterior-right-side-view.jpeg?q=80'
+      'https://images.unsplash.com/photo-1568844293986-8c5e6e7c8a0b?w=800&h=600&fit=crop',
+      'https://images.unsplash.com/photo-1568844293986-8c5e6e7c8a0b?w=600&h=400&fit=crop'
     ],
     features: ['Rugged Build', 'Reliable', 'Good Performance', 'First Owner'],
     seller: {
@@ -587,8 +587,8 @@ export const mockRentals = [
     color: 'White',
     description: 'Premium SUV perfect for family trips and weddings. Fully insured and professionally maintained.',
     images: [
-      'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=800',
-      'https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?w=800'
+      'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=800&h=600&fit=crop',
+      'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=600&h=400&fit=crop'
     ],
     features: ['Wedding Ready', 'Family Friendly', 'Fully Insured', 'Professional Driver Available'],
     availability: true,
@@ -608,8 +608,8 @@ export const mockRentals = [
     color: 'Silver',
     description: 'Spacious 8-seater perfect for group travel and events. Available with professional driver.',
     images: [
-      'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=800',
-      'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=800'
+      'https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=800&h=600&fit=crop',
+      'https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=600&h=400&fit=crop'
     ],
     features: ['8-Seater', 'Driver Available', 'Fully Insured', 'Event Ready'],
     availability: true,
@@ -629,8 +629,8 @@ export const mockRentals = [
     color: 'Black',
     description: 'Luxury sedan for special occasions and corporate events. Premium experience guaranteed.',
     images: [
-      'https://images.unsplash.com/photo-1555215695-3004980ad54e?w=800',
-      'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=800'
+      'https://images.unsplash.com/photo-1555215695-3004980ad54e?w=800&h=600&fit=crop',
+      'https://images.unsplash.com/photo-1555215695-3004980ad54e?w=600&h=400&fit=crop'
     ],
     features: ['Luxury', 'Corporate Events', 'Professional Service', 'Full Insurance'],
     availability: true,
@@ -650,8 +650,8 @@ export const mockRentals = [
     color: 'White',
     description: 'Premium Mercedes for weddings and special events. Experience luxury and elegance.',
     images: [
-      'https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=800',
-      'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=800'
+      'https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=800&h=600&fit=crop',
+      'https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=600&h=400&fit=crop'
     ],
     features: ['Wedding Car', 'Luxury Interior', 'Professional Driver', 'Decorations Available'],
     availability: true,
@@ -671,8 +671,8 @@ export const mockRentals = [
     color: 'Grey',
     description: 'Executive class sedan for corporate events and VIP transport.',
     images: [
-      'https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=800',
-      'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=800'
+      'https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=800&h=600&fit=crop',
+      'https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=600&h=400&fit=crop'
     ],
     features: ['Executive Class', 'VIP Service', 'Premium Audio', 'Corporate Ready'],
     availability: true,
@@ -692,8 +692,8 @@ export const mockRentals = [
     color: 'Blue',
     description: 'Comfortable sedan for daily rentals and short trips.',
     images: [
-      'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=800',
-      'https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?w=800'
+      'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=800&h=600&fit=crop',
+      'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=600&h=400&fit=crop'
     ],
     features: ['Comfortable', 'Fuel Efficient', 'Clean Interior', 'Well Maintained'],
     availability: true,
@@ -713,8 +713,8 @@ export const mockRentals = [
     color: 'Silver',
     description: 'Reliable and comfortable sedan for city travel and short trips.',
     images: [
-      'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=800',
-      'https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?w=800'
+      'https://images.unsplash.com/photo-1590362891991-f776e747a588?w=800&h=600&fit=crop',
+      'https://images.unsplash.com/photo-1590362891991-f776e747a588?w=600&h=400&fit=crop'
     ],
     features: ['Reliable', 'Comfortable', 'Good Condition', 'City Friendly'],
     availability: true,
@@ -734,8 +734,8 @@ export const mockRentals = [
     color: 'Red',
     description: 'Sporty hatchback for fun drives and city exploration.',
     images: [
-      'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=800',
-      'https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?w=800'
+      'https://images.unsplash.com/photo-1612825173281-9a193378527e?w=800&h=600&fit=crop',
+      'https://images.unsplash.com/photo-1612825173281-9a193378527e?w=600&h=400&fit=crop'
     ],
     features: ['Sporty', 'Fuel Efficient', 'Easy to Drive', 'Perfect for City'],
     availability: true,
@@ -755,8 +755,8 @@ export const mockRentals = [
     color: 'Orange',
     description: 'Compact SUV perfect for weekend getaways and adventure trips.',
     images: [
-      'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=800',
-      'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=800'
+      'https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=800&h=600&fit=crop',
+      'https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=600&h=400&fit=crop'
     ],
     features: ['Compact SUV', 'Adventure Ready', 'Spacious', 'Modern Features'],
     availability: true,
@@ -776,8 +776,8 @@ export const mockRentals = [
     color: 'White',
     description: 'Versatile crossover for family trips and outdoor adventures.',
     images: [
-      'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=800',
-      'https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?w=800'
+      'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800&h=600&fit=crop',
+      'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=600&h=400&fit=crop'
     ],
     features: ['Versatile', 'Family Friendly', 'Good Ground Clearance', 'Spacious'],
     availability: true,
@@ -797,8 +797,8 @@ export const mockRentals = [
     color: 'Black',
     description: 'Premium sedan for comfortable long-distance travel.',
     images: [
-      'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=800',
-      'https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?w=800'
+      'https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=800&h=600&fit=crop',
+      'https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=600&h=400&fit=crop'
     ],
     features: ['Premium Sedan', 'Comfortable', 'Long Distance', 'Automatic'],
     availability: true,
@@ -818,8 +818,8 @@ export const mockRentals = [
     color: 'Silver',
     description: 'Efficient sedan for daily use and budget-friendly rentals.',
     images: [
-      'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=800',
-      'https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?w=800'
+      'https://imgd.aeplcdn.com/664x374/n/cw/ec/115025/amaze-exterior-right-front-three-quarter-70.jpeg?q=80',
+      'https://imgd.aeplcdn.com/664x374/n/cw/ec/115025/amaze-exterior-right-side-view.jpeg?q=80'
     ],
     features: ['Fuel Efficient', 'Budget Friendly', 'Reliable', 'Spacious Boot'],
     availability: true,
@@ -839,8 +839,8 @@ export const mockRentals = [
     color: 'White',
     description: 'Crossover SUV for versatile travel needs.',
     images: [
-      'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=800',
-      'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=800'
+      'https://imgd.aeplcdn.com/664x374/n/cw/ec/144681/s-cross-exterior-right-front-three-quarter-11.jpeg?q=80',
+      'https://imgd.aeplcdn.com/664x374/n/cw/ec/144681/s-cross-exterior-right-side-view.jpeg?q=80'
     ],
     features: ['Crossover', 'Versatile', 'Comfortable', 'Good Features'],
     availability: true,
@@ -860,8 +860,8 @@ export const mockRentals = [
     color: 'Brown',
     description: 'Rugged SUV for adventure trips and off-road experiences.',
     images: [
-      'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=800',
-      'https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?w=800'
+      'https://imgd.aeplcdn.com/664x374/n/cw/ec/47051/duster-exterior-right-front-three-quarter-4.jpeg?q=80',
+      'https://imgd.aeplcdn.com/664x374/n/cw/ec/47051/duster-exterior-right-side-view.jpeg?q=80'
     ],
     features: ['Rugged', 'Off-Road Capable', 'Reliable', 'Adventure Ready'],
     availability: true,
@@ -881,8 +881,8 @@ export const mockRentals = [
     color: 'White',
     description: 'Premium sedan for business travel and special occasions.',
     images: [
-      'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=800',
-      'https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?w=800'
+      'https://stimg.cardekho.com/images/carexteriorimages/930x620/Toyota/Corolla-Altis/9435/1605612295076/front-left-side-47.jpg',
+      'https://stimg.cardekho.com/images/carexteriorimages/630x420/Toyota/Corolla-Altis/9435/1605612295076/front-left-side-47.jpg'
     ],
     features: ['Premium', 'Business Class', 'Reliable', 'Comfortable'],
     availability: true,
@@ -902,8 +902,8 @@ export const mockRentals = [
     color: 'Black',
     description: 'Ultimate luxury SUV for VIP events and premium experiences.',
     images: [
-      'https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=800',
-      'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=800'
+      'https://stimg.cardekho.com/images/carexteriorimages/930x620/Land-Rover/Range-Rover/9721/1686831467937/front-left-side-47.jpg',
+      'https://stimg.cardekho.com/images/carexteriorimages/630x420/Land-Rover/Range-Rover/9721/1686831467937/front-left-side-47.jpg'
     ],
     features: ['Ultimate Luxury', 'VIP Service', 'Premium Experience', 'Professional Driver'],
     availability: true,
