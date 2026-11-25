@@ -1,14 +1,29 @@
 from flask import Flask, request, jsonify
 from flask_cors import CORS
+from dotenv import load_dotenv
 from predict import predict_price
 import pandas as pd
 import os
 
 app = Flask(__name__)
-CORS(app)  # Enable CORS for React app
+
+script_dir = os.path.dirname(os.path.abspath(__file__))
+project_root = os.path.dirname(script_dir)
+load_dotenv(os.path.join(project_root, '.env'))
+load_dotenv(os.path.join(script_dir, '.env'))
+
+frontend_dev_port = os.getenv('VITE_DEV_PORT', '3000')
+cors_origins = [
+    origin.strip()
+    for origin in os.getenv(
+        'CORS_ORIGINS',
+        f'http://localhost:{frontend_dev_port},http://127.0.0.1:{frontend_dev_port}'
+    ).split(',')
+    if origin.strip()
+]
+CORS(app, origins=cors_origins)  # Enable CORS for React app
 
 # Load unique values for dropdowns
-script_dir = os.path.dirname(os.path.abspath(__file__))
 data_path = os.path.join(script_dir, 'data', 'train-data.csv')
 
 # Try multiple possible locations
@@ -135,5 +150,7 @@ def get_transmissions():
     return jsonify({'transmissions': unique_transmissions})
 
 if __name__ == '__main__':
-    app.run(debug=True, port=5000)
+    port = int(os.getenv('FLASK_PORT', '5000'))
+    debug = os.getenv('FLASK_DEBUG', 'false').lower() in ('1', 'true', 'yes', 'on')
+    app.run(debug=debug, port=port)
 

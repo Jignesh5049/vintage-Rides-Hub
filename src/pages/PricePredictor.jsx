@@ -3,7 +3,8 @@ import { motion } from 'framer-motion'
 import { conditions, carTypes } from '../data/mockData'
 import './PricePredictor.css'
 
-const API_BASE_URL = 'http://localhost:5000/api'
+const BACKEND_URL = (import.meta.env.VITE_BACKEND_URL || 'http://localhost:5000').replace(/\/$/, '')
+const API_BASE_URL = `${BACKEND_URL}/api`
 
 const PricePredictor = () => {
   const [formData, setFormData] = useState({
@@ -38,11 +39,11 @@ const PricePredictor = () => {
           fetch(`${API_BASE_URL}/fuel-types`),
           fetch(`${API_BASE_URL}/transmissions`)
         ])
-        
+
         const brandsData = await brandsRes.json()
         const fuelTypesData = await fuelTypesRes.json()
         const transmissionsData = await transmissionsRes.json()
-        
+
         setBrands(brandsData.brands || [])
         setFuelTypes(fuelTypesData.fuel_types || [])
         setTransmissions(transmissionsData.transmissions || [])
@@ -53,7 +54,7 @@ const PricePredictor = () => {
         setLoadingData(false)
       }
     }
-    
+
     fetchData()
   }, [])
 
@@ -75,7 +76,7 @@ const PricePredictor = () => {
         setModels([])
       }
     }
-    
+
     fetchModels()
   }, [formData.brand])
 
@@ -90,7 +91,7 @@ const PricePredictor = () => {
     setIsCalculating(true)
     setError(null)
     setPredictedPrice(null)
-    
+
     try {
       const requestData = {
         brand: formData.brand,
@@ -106,7 +107,7 @@ const PricePredictor = () => {
         power: formData.power || '100 bhp',
         seats: parseInt(formData.seats) || 5
       }
-      
+
       const response = await fetch(`${API_BASE_URL}/predict`, {
         method: 'POST',
         headers: {
@@ -114,9 +115,9 @@ const PricePredictor = () => {
         },
         body: JSON.stringify(requestData)
       })
-      
+
       const data = await response.json()
-      
+
       if (!response.ok) {
         // Server returned an error status
         const errorMsg = data.error || data.message || `Server error (${response.status})`
@@ -124,7 +125,7 @@ const PricePredictor = () => {
         setError(errorMsg)
         return
       }
-      
+
       if (data.success) {
         setPredictedPrice(data.predicted_price)
       } else {
@@ -132,7 +133,7 @@ const PricePredictor = () => {
       }
     } catch (err) {
       console.error('Prediction error:', err)
-      setError(`Failed to connect to prediction service: ${err.message}. Please ensure the backend API is running on http://localhost:5000`)
+      setError(`Failed to connect to prediction service: ${err.message}. Please ensure the backend API is running on ${BACKEND_URL}`)
     } finally {
       setIsCalculating(false)
     }
@@ -141,9 +142,9 @@ const PricePredictor = () => {
   const currentYear = new Date().getFullYear()
   const years = Array.from({ length: 100 }, (_, i) => currentYear - i)
 
-  const isFormValid = formData.brand && formData.model && formData.year && 
-                      formData.mileage && formData.fuelType && 
-                      formData.transmission
+  const isFormValid = formData.brand && formData.model && formData.year &&
+    formData.mileage && formData.fuelType &&
+    formData.transmission
 
   const locations = ['Mumbai', 'Delhi', 'Bangalore', 'Pune', 'Chennai', 'Kolkata', 'Hyderabad', 'Ahmedabad', 'Kochi', 'Jaipur', 'Coimbatore']
   const ownerTypes = ['First', 'Second', 'Third', 'Fourth & Above']
@@ -376,8 +377,8 @@ const PricePredictor = () => {
                     ₹{predictedPrice.toLocaleString('en-IN')}
                   </div>
                   <p className="prediction-note">
-                    This is an estimated value based on machine learning analysis. 
-                    Actual market value may vary based on additional factors such as 
+                    This is an estimated value based on machine learning analysis.
+                    Actual market value may vary based on additional factors such as
                     location, demand, and specific vehicle history.
                   </p>
                   <div className="prediction-factors">
@@ -396,7 +397,7 @@ const PricePredictor = () => {
                 <div className="no-prediction">
                   <div className="placeholder-icon">
                     <svg width="80" height="80" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" fill="rgba(212, 175, 55, 0.3)"/>
+                      <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" fill="rgba(212, 175, 55, 0.3)" />
                     </svg>
                   </div>
                   <p>Fill in the car details and click "Predict Price" to get an AI-powered valuation.</p>
@@ -407,8 +408,8 @@ const PricePredictor = () => {
             <div className="info-card">
               <h3>How It Works</h3>
               <p>
-                Our machine learning model analyzes thousands of Indian car sales to provide 
-                accurate price predictions. The model considers multiple factors including age, 
+                Our machine learning model analyzes thousands of Indian car sales to provide
+                accurate price predictions. The model considers multiple factors including age,
                 condition, kilometers driven, owner type, brand, location, and market trends.
               </p>
             </div>
