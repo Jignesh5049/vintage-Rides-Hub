@@ -78,13 +78,13 @@ python model.py
 ```bash
 cd backend
 python app.py
-# Runs on http://localhost:5000
+# Runs on the port from FLASK_PORT and defaults to http://localhost:5000
 ```
 
 ### Step 3: Start Frontend
 ```bash
 npm run dev
-# Runs on http://localhost:3000
+# Runs on the port from VITE_DEV_PORT and opens automatically when VITE_DEV_OPEN=true
 ```
 
 ### Step 4: Test
