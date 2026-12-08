@@ -3,6 +3,7 @@ import { useCarContext } from '../context/CarContext'
 import { brands, conditions, carTypes } from '../data/mockData'
 import { getModelYears } from '../utils/vehicle'
 import CarCard from '../components/CarCard'
+import { SearchIcon, SlidersIcon, XIcon } from '../components/Icons'
 import './BuyCars.css'
 
 const SORT_OPTIONS = [
@@ -63,36 +64,49 @@ const BuyCars = () => {
       <header className="editorial-header">
         <div className="container editorial-header-inner">
           <div>
-            <span className="eyebrow eyebrow-light">Complete Catalog</span>
+            <span className="eyebrow eyebrow-light">Catalog</span>
             <h1>
               The <em>Archive</em>
             </h1>
           </div>
           <p>
-            Browse classic Indian heritage icons and curated pre-owned models.
-            Filter by marque, body style, year, or price ceiling.
+            Classic Indian icons and pre-owned models. Filter by marque, body
+            style, year, or price range.
           </p>
         </div>
       </header>
 
+      <div className="racing-rule" aria-hidden="true" />
+
       <div className="container archive-layout">
         <aside className={`filter-panel ${filtersOpen ? 'is-open' : ''}`} aria-label="Catalog filters">
           <div className="filter-panel-head">
-            <span className="mono filter-title">Filter Index</span>
-            {activeFilterCount > 0 && (
-              <button type="button" className="clear-link mono" onClick={clearFilters}>
-                Reset ({activeFilterCount})
-              </button>
-            )}
+            <span className="mono filter-title">
+              <SlidersIcon size={14} />
+              Filters
+            </span>
+            <button
+              type="button"
+              className={`clear-link mono ${activeFilterCount > 0 ? '' : 'is-hidden'}`}
+              onClick={clearFilters}
+              tabIndex={activeFilterCount > 0 ? 0 : -1}
+              aria-hidden={activeFilterCount === 0}
+            >
+              <XIcon size={12} />
+              Reset ({activeFilterCount})
+            </button>
           </div>
 
           <div className="filter-stack">
             <div className="field">
-              <label htmlFor="filter-search">Search</label>
+              <label htmlFor="filter-search">
+                <SearchIcon size={12} />
+                Search
+              </label>
               <input
                 id="filter-search"
                 type="text"
-                placeholder="Model, brand..."
+                placeholder="Model or marque..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
               />
@@ -180,7 +194,7 @@ const BuyCars = () => {
           <div className="results-toolbar">
             <div className="results-meta mono">
               <strong>{sortedCars.length}</strong>{' '}
-              {sortedCars.length === 1 ? 'vehicle' : 'vehicles'} indexed
+              {sortedCars.length === 1 ? 'vehicle' : 'vehicles'}
             </div>
 
             <div className="results-controls">
@@ -189,7 +203,8 @@ const BuyCars = () => {
                 className="btn btn-outline filter-drawer-btn"
                 onClick={() => setFiltersOpen((prev) => !prev)}
               >
-                {filtersOpen ? 'Hide Filters' : `Filters${activeFilterCount ? ` (${activeFilterCount})` : ''}`}
+                <SlidersIcon size={13} />
+                {filtersOpen ? 'Hide' : `Filters${activeFilterCount ? ` (${activeFilterCount})` : ''}`}
               </button>
 
               <label className="sort-control">
@@ -206,9 +221,9 @@ const BuyCars = () => {
           {sortedCars.length === 0 ? (
             <div className="empty-archive">
               <h3>No matching vehicles</h3>
-              <p>Try widening your price range or clearing a few filters.</p>
+              <p>Widen your price range or clear a filter.</p>
               <button type="button" className="btn btn-petrol" onClick={clearFilters}>
-                Clear All Filters
+                Clear Filters
               </button>
             </div>
           ) : (

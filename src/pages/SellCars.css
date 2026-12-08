@@ -1,4 +1,5 @@
 .sell-page {
+  width: 100%;
   min-height: 75vh;
   background-color: var(--paper);
 }
@@ -14,7 +15,8 @@
 
 .sell-form-panel {
   background-color: var(--surface);
-  border: 1.5px solid var(--ink);
+  border: var(--border-w-strong) solid var(--ink);
+  border-radius: var(--radius);
   padding: 32px;
   display: flex;
   flex-direction: column;
@@ -36,7 +38,7 @@
   width: 100%;
   padding-bottom: 10px;
   margin-bottom: 18px;
-  border-bottom: 1.5px solid var(--rule);
+  border-bottom: var(--border-w) solid var(--rule);
 }
 
 .field-grid {
@@ -51,9 +53,10 @@
 
 .sell-submit-row {
   display: flex;
+  flex-wrap: wrap;
   gap: 12px;
-  padding-top: 8px;
-  border-top: 1.5px solid var(--rule);
+  padding-top: 16px;
+  border-top: var(--border-w) solid var(--rule);
 }
 
 .sell-preview-panel {
@@ -72,10 +75,28 @@
 }
 
 .sell-done {
+  min-height: 360px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   background-color: var(--surface);
-  border: 2px solid var(--petrol);
-  padding: 64px 36px;
+  border: var(--border-w-strong) solid var(--petrol);
+  border-radius: var(--radius);
+  padding: 56px 32px;
   text-align: center;
+}
+
+.sell-done-icon {
+  width: 48px;
+  height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius);
+  background-color: var(--petrol);
+  color: var(--ochre);
+  margin-bottom: 18px;
 }
 
 .sell-done h2 {

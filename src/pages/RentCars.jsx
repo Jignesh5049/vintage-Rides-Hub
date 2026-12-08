@@ -2,6 +2,7 @@ import { useState, useMemo } from 'react'
 import { useCarContext } from '../context/CarContext'
 import CarCard from '../components/CarCard'
 import BookingModal from '../components/BookingModal'
+import { CarIcon } from '../components/Icons'
 import './RentCars.css'
 
 const RentCars = () => {
@@ -24,17 +25,19 @@ const RentCars = () => {
       <header className="editorial-header">
         <div className="container editorial-header-inner">
           <div>
-            <span className="eyebrow eyebrow-light">Event &amp; Touring Fleet</span>
+            <span className="eyebrow eyebrow-light">Touring Fleet</span>
             <h1>
-              Classic <em>Rentals</em>
+              Event <em>Rentals</em>
             </h1>
           </div>
           <p>
-            Select any vehicle to launch the interactive rate calculator —
-            explore daily, weekly bundle, and chauffeur cost breakdowns in INR.
+            Open any vehicle to compare daily, weekly bundle, and chauffeur
+            rates in INR.
           </p>
         </div>
       </header>
+
+      <div className="racing-rule" aria-hidden="true" />
 
       <div className="container rentals-body">
         <div className="rentals-toolbar">
@@ -54,7 +57,8 @@ const RentCars = () => {
           </div>
 
           <span className="rentals-count mono">
-            {visibleRentals.length} available
+            <CarIcon size={14} />
+            {visibleRentals.length} models
           </span>
         </div>
 

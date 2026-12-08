@@ -1,4 +1,5 @@
 .predictor-page {
+  width: 100%;
   min-height: 75vh;
   background-color: var(--paper);
 }
@@ -14,7 +15,8 @@
 
 .predictor-form-card {
   background-color: var(--surface);
-  border: 1.5px solid var(--ink);
+  border: var(--border-w-strong) solid var(--ink);
+  border-radius: var(--radius);
   padding: 28px;
 }
 
@@ -22,13 +24,15 @@
   display: flex;
   align-items: center;
   gap: 10px;
+  min-height: 40px;
   font-size: 11px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  padding: 10px 14px;
+  padding: 8px 14px;
   background-color: var(--cobalt-soft);
   color: var(--cobalt);
-  border: 1px solid rgba(31, 78, 121, 0.28);
+  border: var(--border-w) solid rgba(31, 78, 121, 0.3);
+  border-radius: var(--radius);
   margin-bottom: 22px;
 }
 
@@ -51,7 +55,9 @@
   padding: 12px 14px;
   margin-bottom: 20px;
   background-color: #fbf0ec;
+  border: var(--border-w) solid rgba(200, 62, 43, 0.3);
   border-left: 3px solid var(--vermilion);
+  border-radius: var(--radius);
   color: var(--vermilion-deep);
   font-size: 13px;
 }
@@ -63,7 +69,7 @@
 }
 
 .advanced-specs {
-  border-top: 1px solid var(--rule);
+  border-top: var(--border-w) solid var(--rule);
   padding-top: 14px;
 }
 
@@ -86,7 +92,7 @@
 
 .predict-submit {
   width: 100%;
-  padding: 15px 24px;
+  min-height: 48px;
 }
 
 .predictor-readout {
@@ -98,15 +104,21 @@
 }
 
 .readout-card {
+  min-height: 492px;
+  display: flex;
+  flex-direction: column;
   background-color: var(--petrol-deep);
   color: var(--sand);
-  border: 2px solid var(--ink);
-  border-top: 5px solid var(--ochre);
+  border: var(--border-w-strong) solid var(--ink);
+  border-radius: var(--radius);
   padding: 30px;
 }
 
 .readout-empty {
-  margin-top: 22px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .readout-empty h2 {
@@ -126,7 +138,7 @@
 }
 
 .readout-figure {
-  font-size: clamp(2.1rem, 3.6vw, 2.9rem);
+  font-size: clamp(2.1rem, 3.5vw, 2.8rem);
   font-weight: 600;
   color: var(--sand);
   line-height: 1.1;
@@ -142,7 +154,7 @@
 
 .factor-ledger {
   margin-top: 24px;
-  border-top: 1px solid var(--sand-rule);
+  border-top: var(--border-w) solid var(--sand-rule);
 }
 
 .factor-ledger div {
@@ -151,7 +163,7 @@
   align-items: baseline;
   gap: 12px;
   padding: 11px 0;
-  border-bottom: 1px solid var(--sand-rule);
+  border-bottom: var(--border-w) solid var(--sand-rule);
   font-size: 13px;
 }
 
@@ -174,9 +186,9 @@
 
 .arch-note {
   background-color: var(--surface);
-  border: 1.5px solid var(--rule);
-  border-left: 4px solid var(--cobalt);
-  padding: 20px 22px;
+  border: var(--border-w-strong) solid var(--rule);
+  border-radius: var(--radius);
+  padding: 18px 20px;
 }
 
 .arch-note p {
@@ -190,8 +202,8 @@
   font-family: var(--font-mono);
   font-size: 12px;
   background-color: var(--paper-deep);
-  padding: 1px 5px;
-  border-radius: 2px;
+  padding: 1px 6px;
+  border-radius: var(--radius);
   color: var(--ink);
 }
 
@@ -202,6 +214,10 @@
 
   .predictor-readout {
     position: static;
+  }
+
+  .readout-card {
+    min-height: 320px;
   }
 }
 

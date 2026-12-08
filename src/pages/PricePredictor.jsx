@@ -2,6 +2,7 @@ import { useState, useEffect, useMemo } from 'react'
 import { useLocation } from 'react-router-dom'
 import { mockCars, brands as fallbackBrands, fuelTypes as fallbackFuels, transmissions as fallbackTrans } from '../data/mockData'
 import { estimateLocally, formatLakhs, getModelYears } from '../utils/vehicle'
+import { CalculatorIcon, InfoIcon, CalendarIcon, GaugeIcon, FuelIcon, TransmissionIcon } from '../components/Icons'
 import './PricePredictor.css'
 
 const BACKEND_URL = (import.meta.env.VITE_BACKEND_URL || 'http://localhost:5000').replace(/\/$/, '')
@@ -29,7 +30,7 @@ const PricePredictor = () => {
     brand: prefill?.brand || 'Maruti',
     model: prefill?.model || 'Ciaz',
     year: prefill?.year || '2018',
-    mileage: prefill?.mileage || '35000',
+    mileage: prefill?.mileage ?? '35000',
     fuelType: prefill?.fuelType || 'Petrol',
     transmission: prefill?.transmission || 'Manual',
     location: 'Mumbai',
@@ -44,7 +45,7 @@ const PricePredictor = () => {
   const [models, setModels] = useState([])
   const [fuelTypes, setFuelTypes] = useState(fallbackFuels)
   const [transmissions, setTransmissions] = useState(fallbackTrans)
-  const [apiMode, setApiMode] = useState('checking') // 'live' | 'demo' | 'checking'
+  const [apiMode, setApiMode] = useState('checking')
   const [result, setResult] = useState(null)
   const [isCalculating, setIsCalculating] = useState(false)
   const [notice, setNotice] = useState(null)
@@ -58,7 +59,6 @@ const PricePredictor = () => {
     return map
   }, [])
 
-  // Probe live Flask backend once on mount; gracefully fall back to demo mode
   useEffect(() => {
     let active = true
     const loadMeta = async () => {
@@ -92,7 +92,6 @@ const PricePredictor = () => {
     }
   }, [])
 
-  // Update available models when brand changes
   useEffect(() => {
     if (!formData.brand) {
       setModels([])
@@ -171,7 +170,7 @@ const PricePredictor = () => {
             high: Math.round((val * 1.08) / 5000) * 5000,
             source: 'live',
             factors: [
-              { label: 'Model', value: 'Flask / scikit-learn' },
+              { label: 'Engine', value: 'Flask / scikit-learn' },
               { label: 'Vehicle', value: `${formData.year} ${formData.brand} ${formData.model}` },
               { label: 'Odometer', value: `${Number(formData.mileage).toLocaleString('en-IN')} km` },
               { label: 'Powertrain', value: `${formData.fuelType} / ${formData.transmission}` },
@@ -181,13 +180,12 @@ const PricePredictor = () => {
           setIsCalculating(false)
           return
         }
-        setNotice(data.error || 'ML API returned an error — showing reference estimate instead.')
+        setNotice(data.error || 'ML API returned an error — using offline curve.')
       } catch {
-        setNotice('ML API unreachable — showing client-side reference estimate.')
+        setNotice('ML API unreachable — using offline curve.')
       }
     }
 
-    // Client-side fallback estimate for standalone portfolio viewing
     setResult(estimateLocally(formData))
     setIsCalculating(false)
   }
@@ -213,26 +211,31 @@ const PricePredictor = () => {
       <header className="editorial-header">
         <div className="container editorial-header-inner">
           <div>
-            <span className="eyebrow eyebrow-light">ML &amp; Reference Pricing</span>
+            <span className="eyebrow eyebrow-light">Pricing Engine</span>
             <h1>
               Valuation <em>Studio</em>
             </h1>
           </div>
           <p>
-            Estimate indicative resale value in INR across heritage classics and
-            modern pre-owned vehicles using the Flask ML API or built-in demo
-            model.
+            Indicative resale ranges in INR using the local ML API or built-in
+            depreciation curve.
           </p>
         </div>
       </header>
+
+      <div className="racing-rule" aria-hidden="true" />
 
       <div className="container predictor-layout">
         <section className="predictor-form-card">
           <div className="mode-banner mono">
             <span className={`mode-dot ${apiMode === 'live' ? 'is-live' : 'is-demo'}`} />
-            {apiMode === 'live'
-              ? 'Connected to Flask / scikit-learn API'
-              : 'Demo Mode · Client-side reference curve active'}
+            <span>
+              {apiMode === 'live'
+                ? 'Live · Flask / scikit-learn API'
+                : apiMode === 'checking'
+                  ? 'Checking local ML API...'
+                  : 'Offline Curve · Client-side Estimator'}
+            </span>
           </div>
 
           {notice && <div className="predictor-notice">{notice}</div>}
@@ -274,7 +277,10 @@ const PricePredictor = () => {
               </div>
 
               <div className="field">
-                <label htmlFor="pred-year">Model Year *</label>
+                <label htmlFor="pred-year">
+                  <CalendarIcon size={12} />
+                  Model Year *
+                </label>
                 <select
                   id="pred-year"
                   name="year"
@@ -290,7 +296,10 @@ const PricePredictor = () => {
               </div>
 
               <div className="field">
-                <label htmlFor="pred-km">Kilometers Driven *</label>
+                <label htmlFor="pred-km">
+                  <GaugeIcon size={12} />
+                  Kilometers Driven *
+                </label>
                 <input
                   id="pred-km"
                   name="mileage"
@@ -304,7 +313,10 @@ const PricePredictor = () => {
               </div>
 
               <div className="field">
-                <label htmlFor="pred-fuel">Fuel Type *</label>
+                <label htmlFor="pred-fuel">
+                  <FuelIcon size={12} />
+                  Fuel *
+                </label>
                 <select
                   id="pred-fuel"
                   name="fuelType"
@@ -319,7 +331,10 @@ const PricePredictor = () => {
               </div>
 
               <div className="field">
-                <label htmlFor="pred-trans">Transmission *</label>
+                <label htmlFor="pred-trans">
+                  <TransmissionIcon size={12} />
+                  Transmission *
+                </label>
                 <select
                   id="pred-trans"
                   name="transmission"
@@ -363,7 +378,7 @@ const PricePredictor = () => {
             </div>
 
             <details className="advanced-specs">
-              <summary className="mono">Optional Technical Specs (for live ML API)</summary>
+              <summary className="mono">Optional technical inputs (live API)</summary>
               <div className="field-grid advanced-grid">
                 <div className="field">
                   <label htmlFor="pred-kmpl">Fuel Efficiency</label>
@@ -419,7 +434,8 @@ const PricePredictor = () => {
               disabled={!isValid || isCalculating}
               className="btn btn-primary predict-submit"
             >
-              {isCalculating ? 'Calculating Estimate...' : 'Compute Valuation'}
+              <CalculatorIcon size={15} />
+              {isCalculating ? 'Calculating...' : 'Compute Valuation'}
             </button>
           </form>
         </section>
@@ -429,7 +445,7 @@ const PricePredictor = () => {
             <span className="eyebrow eyebrow-light">
               {result
                 ? result.source === 'live'
-                  ? 'ML Inference Result'
+                  ? 'Model Output'
                   : 'Reference Estimate'
                 : 'Output Console'}
             </span>
@@ -454,28 +470,29 @@ const PricePredictor = () => {
 
                 <p className="readout-note">
                   {result.source === 'live'
-                    ? 'Produced by the local scikit-learn regression model trained on Indian used-car listings.'
-                    : 'Generated by an offline depreciation heuristic so the portfolio UI stays interactive without running the Python backend.'}
+                    ? 'Computed by your local scikit-learn regression model.'
+                    : 'Estimated via depreciation curve while the Python server is offline.'}
                 </p>
               </div>
             ) : (
               <div className="readout-empty">
-                <h2>Ready for valuation</h2>
+                <h2>Awaiting specs</h2>
                 <p>
-                  Select vehicle details on the left and run the estimator to
-                  see an indicative INR range and factor breakdown.
+                  Enter vehicle details and compute to display an indicative INR
+                  band and factor breakdown here.
                 </p>
               </div>
             )}
           </div>
 
           <div className="arch-note">
-            <span className="eyebrow eyebrow-cobalt">Backend Architecture</span>
+            <span className="eyebrow eyebrow-cobalt">
+              <InfoIcon size={13} />
+              API Integration
+            </span>
             <p>
-              The repository ships with a Flask API in <code>backend/app.py</code>{' '}
-              and training pipeline in <code>backend/model.py</code>. When started
-              locally, this page automatically upgrades from Demo Mode to live
-              model predictions.
+              Run <code>backend/app.py</code> locally to switch automatically
+              from the offline curve to scikit-learn predictions.
             </p>
           </div>
         </aside>

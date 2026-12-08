@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
+import { CalculatorIcon } from './Icons'
 import './Header.css'
 
 const Header = () => {
@@ -41,13 +42,14 @@ const Header = () => {
             Rentals
           </Link>
           <Link to="/sell" className={`nav-link ${isActive('/sell') ? 'is-active' : ''}`}>
-            List a Car
+            List
           </Link>
           <Link
             to="/price-predictor"
             className={`btn btn-petrol nav-cta ${isActive('/price-predictor') ? 'is-active' : ''}`}
           >
-            Price Predictor
+            <CalculatorIcon size={14} />
+            Valuation
           </Link>
         </nav>
 

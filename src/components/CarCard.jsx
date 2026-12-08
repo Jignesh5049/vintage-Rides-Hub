@@ -1,61 +1,87 @@
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import fallbackImg from '../assets/garage-banner.jpg'
+import { ArrowRightIcon, GaugeIcon, FuelIcon, TransmissionIcon, CalendarIcon } from './Icons'
+import ImageSlot from './ImageSlot'
 import './CarCard.css'
 
+function stripLeadingYear(name, year) {
+  if (!name) return ''
+  const yearStr = String(year || '')
+  if (yearStr && name.startsWith(`${yearStr} `)) {
+    return name.slice(yearStr.length + 1)
+  }
+  return name
+}
+
 const CarCard = ({ car, index, isRental = false, isPreview = false, onSelect }) => {
-  const primaryImg = car.images?.[0] || fallbackImg
-  const [imgSrc, setImgSrc] = useState(primaryImg)
+  const rawImg = car.images?.[0] || ''
+  const [imgFailed, setImgFailed] = useState(!rawImg)
   const lotLabel = typeof index === 'number' ? `LOT ${String(index + 1).padStart(2, '0')}` : null
+  const displayTitle = stripLeadingYear(car.name, car.year)
 
   useEffect(() => {
-    setImgSrc(car.images?.[0] || fallbackImg)
-  }, [car.images?.[0]])
+    setImgFailed(!rawImg)
+  }, [rawImg])
 
   const cardInner = (
     <>
       <div className="car-card-media">
-        <img
-          src={imgSrc}
-          alt={car.name}
-          loading="lazy"
-          onError={(e) => {
-            if (imgSrc !== fallbackImg) {
-              setImgSrc(fallbackImg)
-            } else {
-              e.currentTarget.onerror = null
-            }
-          }}
-        />
+        {imgFailed ? (
+          <ImageSlot
+            compact
+            ratio="4 / 3"
+            label="Photo Slot"
+          />
+        ) : (
+          <img
+            src={rawImg}
+            alt={car.name}
+            width="400"
+            height="300"
+            loading="lazy"
+            decoding="async"
+            onError={() => setImgFailed(true)}
+          />
+        )}
         <div className="car-card-tags">
           {lotLabel && <span className="tag-lot">{lotLabel}</span>}
-          <span className="tag-condition">{car.condition}</span>
+          {car.condition && <span className="tag-condition">{car.condition}</span>}
         </div>
       </div>
 
       <div className="car-card-body">
         <div className="car-card-kicker mono">
-          <span>{car.year}</span>
-          <span aria-hidden="true">/</span>
+          <span className="kicker-year">
+            <CalendarIcon size={12} />
+            {car.year}
+          </span>
+          <span aria-hidden="true">·</span>
           <span>{car.type}</span>
-          {car.color && (
-            <>
-              <span aria-hidden="true">/</span>
-              <span>{car.color}</span>
-            </>
-          )}
         </div>
 
-        <h3 className="car-card-title">{car.name}</h3>
+        <h3 className="car-card-title">{displayTitle}</h3>
 
         <div className="car-card-specs mono">
           {isRental ? (
             <span>Weekly ₹{car.weeklyRate?.toLocaleString('en-IN')}</span>
           ) : (
             <>
-              <span>{car.mileage?.toLocaleString('en-IN')} km</span>
-              <span>{car.fuelType}</span>
-              <span>{car.transmission}</span>
+              <span className="spec-pair">
+                <GaugeIcon size={12} />
+                {car.mileage?.toLocaleString('en-IN')} km
+              </span>
+              {car.fuelType && (
+                <span className="spec-pair">
+                  <FuelIcon size={12} />
+                  {car.fuelType}
+                </span>
+              )}
+              {car.transmission && (
+                <span className="spec-pair">
+                  <TransmissionIcon size={12} />
+                  {car.transmission}
+                </span>
+              )}
             </>
           )}
         </div>
@@ -76,10 +102,8 @@ const CarCard = ({ car, index, isRental = false, isPreview = false, onSelect }) 
               'Preview'
             ) : (
               <>
-                {isRental ? 'Estimate' : 'Inspect'}
-                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
-                  <path d="M2 8h11M9 4l4 4-4 4" />
-                </svg>
+                <span>{isRental ? 'Calculate' : 'Inspect'}</span>
+                <ArrowRightIcon size={14} className="action-arrow" />
               </>
             )}
           </span>
