@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { motion } from 'framer-motion'
 import { useCarContext } from '../context/CarContext'
 import { brands, conditions, fuelTypes, transmissions, carTypes } from '../data/mockData'
+import CarCard from '../components/CarCard'
+import fallbackImg from '../assets/garage-banner.jpg'
 import './SellCars.css'
 
 const SellCars = () => {
@@ -14,309 +15,311 @@ const SellCars = () => {
     model: '',
     year: '',
     price: '',
-    condition: '',
-    type: '',
+    condition: 'Very Good',
+    type: 'Sedan',
     mileage: '',
-    fuelType: '',
-    transmission: '',
+    fuelType: 'Petrol',
+    transmission: 'Manual',
     color: '',
     description: '',
-    images: []
+    imageUrl: ''
   })
-  const [imageUrls, setImageUrls] = useState(['', '', ''])
   const [submitted, setSubmitted] = useState(false)
 
   const handleChange = (e) => {
     const { name, value } = e.target
-    setFormData({ ...formData, [name]: value })
-  }
-
-  const handleImageUrlChange = (index, value) => {
-    const newUrls = [...imageUrls]
-    newUrls[index] = value
-    setImageUrls(newUrls)
-    setFormData({ ...formData, images: newUrls.filter(url => url.trim()) })
+    setFormData((prev) => ({ ...prev, [name]: value }))
   }
 
   const handleSubmit = (e) => {
     e.preventDefault()
-    const carData = {
-      ...formData,
-      year: parseInt(formData.year),
+    const newCar = {
+      name: formData.name.trim() || `${formData.year} ${formData.brand} ${formData.model}`,
+      brand: formData.brand,
+      model: formData.model.trim(),
+      year: parseInt(formData.year, 10),
       price: parseFloat(formData.price),
-      mileage: parseInt(formData.mileage),
-      images: formData.images.length > 0 ? formData.images : ['https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=800'],
-      features: [],
-      seller: {
-        name: 'You',
-        location: 'Your Location',
-        rating: 5.0
-      },
+      condition: formData.condition,
+      type: formData.type,
+      mileage: parseInt(formData.mileage, 10),
+      fuelType: formData.fuelType,
+      transmission: formData.transmission,
+      color: formData.color.trim() || 'Classic Finish',
+      description: formData.description.trim(),
+      images: [formData.imageUrl.trim() || fallbackImg],
+      features: ['Portfolio Submission'],
       reviews: []
     }
-    addCar(carData)
+    addCar(newCar)
     setSubmitted(true)
-    setTimeout(() => {
-      navigate('/buy')
-    }, 2000)
+    setTimeout(() => navigate('/buy'), 1400)
   }
 
   const currentYear = new Date().getFullYear()
-  const years = Array.from({ length: 100 }, (_, i) => currentYear - i)
+  const years = Array.from({ length: 65 }, (_, i) => currentYear - i)
 
-  if (submitted) {
-    return (
-      <div className="sell-cars">
-        <div className="submission-success">
-          <motion.div
-            initial={{ scale: 0 }}
-            animate={{ scale: 1 }}
-            transition={{ type: 'spring', stiffness: 200 }}
-            className="success-content"
-          >
-            <div className="success-icon">
-              <svg width="50" height="50" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z" fill="white"/>
-              </svg>
-            </div>
-            <h2>Listing Submitted Successfully!</h2>
-            <p>Your car has been added to our marketplace.</p>
-            <p>Redirecting to browse cars...</p>
-          </motion.div>
-        </div>
-      </div>
-    )
+  const previewCar = {
+    id: 'preview',
+    name:
+      formData.name.trim() ||
+      (formData.brand || formData.model
+        ? `${formData.year || '1992'} ${formData.brand} ${formData.model}`.trim()
+        : '1992 Hindustan Ambassador Classic'),
+    brand: formData.brand || 'Hindustan',
+    model: formData.model || 'Ambassador',
+    year: Number(formData.year) || 1992,
+    price: Number(formData.price) || 245000,
+    condition: formData.condition || 'Very Good',
+    type: formData.type || 'Sedan',
+    mileage: Number(formData.mileage) || 68000,
+    fuelType: formData.fuelType || 'Petrol',
+    transmission: formData.transmission || 'Manual',
+    color: formData.color || 'Cream',
+    images: [formData.imageUrl.trim() || fallbackImg]
   }
 
   return (
-    <div className="sell-cars">
-      <div className="page-header">
-        <div className="container">
-          <h1>Sell Your Vintage Car</h1>
-          <p>List your classic car and connect with passionate buyers</p>
+    <div className="sell-page">
+      <header className="editorial-header">
+        <div className="container editorial-header-inner">
+          <div>
+            <span className="eyebrow eyebrow-light">Interactive Catalog Demo</span>
+            <h1>
+              List a <em>Vehicle</em>
+            </h1>
+          </div>
+          <p>
+            Compose a listing and watch the live archive card update in real
+            time. Submissions are stored in browser state for this session only.
+          </p>
         </div>
-      </div>
+      </header>
 
-      <div className="container">
-        <div className="sell-form-container">
-          <motion.form
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            onSubmit={handleSubmit}
-            className="sell-form"
-          >
-            <div className="form-section">
-              <h3>Basic Information</h3>
-              <div className="form-grid">
-                <div className="form-group">
-                  <label>Car Name *</label>
+      <div className="container sell-layout">
+        {submitted ? (
+          <div className="sell-done">
+            <span className="eyebrow eyebrow-petrol">Added to Session Archive</span>
+            <h2>Listing created successfully.</h2>
+            <p>Redirecting you to the Archive so you can inspect your entry.</p>
+          </div>
+        ) : (
+          <form className="sell-form-panel" onSubmit={handleSubmit}>
+            <fieldset className="form-band">
+              <legend className="mono">01 — Identity</legend>
+              <div className="field-grid">
+                <div className="field span-2">
+                  <label htmlFor="sell-name">Display Title *</label>
                   <input
-                    type="text"
+                    id="sell-name"
                     name="name"
+                    type="text"
+                    required
                     value={formData.name}
                     onChange={handleChange}
-                    required
-                    placeholder="e.g., 1967 Ford Mustang"
+                    placeholder="e.g., 1991 Premier Padmini Deluxe"
                   />
                 </div>
-                <div className="form-group">
-                  <label>Brand *</label>
+                <div className="field">
+                  <label htmlFor="sell-brand">Marque *</label>
                   <select
+                    id="sell-brand"
                     name="brand"
+                    required
                     value={formData.brand}
                     onChange={handleChange}
-                    required
                   >
-                    <option value="">Select Brand</option>
-                    {brands.map(brand => (
+                    <option value="">Select marque</option>
+                    {brands.map((brand) => (
                       <option key={brand} value={brand}>{brand}</option>
                     ))}
                   </select>
                 </div>
-                <div className="form-group">
-                  <label>Model *</label>
+                <div className="field">
+                  <label htmlFor="sell-model">Model *</label>
                   <input
-                    type="text"
+                    id="sell-model"
                     name="model"
+                    type="text"
+                    required
                     value={formData.model}
                     onChange={handleChange}
-                    required
-                    placeholder="e.g., Mustang"
+                    placeholder="e.g., Padmini"
                   />
                 </div>
-                <div className="form-group">
-                  <label>Year *</label>
+                <div className="field">
+                  <label htmlFor="sell-year">Year *</label>
                   <select
+                    id="sell-year"
                     name="year"
+                    required
                     value={formData.year}
                     onChange={handleChange}
-                    required
                   >
-                    <option value="">Select Year</option>
-                    {years.map(year => (
+                    <option value="">Select year</option>
+                    {years.map((year) => (
                       <option key={year} value={year}>{year}</option>
                     ))}
                   </select>
                 </div>
-              </div>
-            </div>
-
-            <div className="form-section">
-              <h3>Pricing & Condition</h3>
-              <div className="form-grid">
-                <div className="form-group">
-                  <label>Price (INR) *</label>
-                  <input
-                    type="number"
-                    name="price"
-                    value={formData.price}
-                    onChange={handleChange}
-                    required
-                    min="0"
-                    step="10000"
-                    placeholder="500000"
-                  />
-                </div>
-                <div className="form-group">
-                  <label>Condition *</label>
+                <div className="field">
+                  <label htmlFor="sell-type">Body Style *</label>
                   <select
-                    name="condition"
-                    value={formData.condition}
-                    onChange={handleChange}
-                    required
-                  >
-                    <option value="">Select Condition</option>
-                    {conditions.map(condition => (
-                      <option key={condition} value={condition}>{condition}</option>
-                    ))}
-                  </select>
-                </div>
-                <div className="form-group">
-                  <label>Mileage *</label>
-                  <input
-                    type="number"
-                    name="mileage"
-                    value={formData.mileage}
-                    onChange={handleChange}
-                    required
-                    min="0"
-                    placeholder="45000"
-                  />
-                </div>
-                <div className="form-group">
-                  <label>Type *</label>
-                  <select
+                    id="sell-type"
                     name="type"
+                    required
                     value={formData.type}
                     onChange={handleChange}
-                    required
                   >
-                    <option value="">Select Type</option>
-                    {carTypes.map(type => (
+                    {carTypes.map((type) => (
                       <option key={type} value={type}>{type}</option>
                     ))}
                   </select>
                 </div>
               </div>
-            </div>
+            </fieldset>
 
-            <div className="form-section">
-              <h3>Specifications</h3>
-              <div className="form-grid">
-                <div className="form-group">
-                  <label>Fuel Type *</label>
+            <fieldset className="form-band">
+              <legend className="mono">02 — Specification &amp; Value</legend>
+              <div className="field-grid">
+                <div className="field">
+                  <label htmlFor="sell-price">Reference Price (₹) *</label>
+                  <input
+                    id="sell-price"
+                    name="price"
+                    type="number"
+                    required
+                    min="10000"
+                    step="5000"
+                    value={formData.price}
+                    onChange={handleChange}
+                    placeholder="250000"
+                  />
+                </div>
+                <div className="field">
+                  <label htmlFor="sell-mileage">Odometer (km) *</label>
+                  <input
+                    id="sell-mileage"
+                    name="mileage"
+                    type="number"
+                    required
+                    min="0"
+                    value={formData.mileage}
+                    onChange={handleChange}
+                    placeholder="62000"
+                  />
+                </div>
+                <div className="field">
+                  <label htmlFor="sell-condition">Condition *</label>
                   <select
+                    id="sell-condition"
+                    name="condition"
+                    required
+                    value={formData.condition}
+                    onChange={handleChange}
+                  >
+                    {conditions.map((c) => (
+                      <option key={c} value={c}>{c}</option>
+                    ))}
+                  </select>
+                </div>
+                <div className="field">
+                  <label htmlFor="sell-fuel">Fuel Type *</label>
+                  <select
+                    id="sell-fuel"
                     name="fuelType"
+                    required
                     value={formData.fuelType}
                     onChange={handleChange}
-                    required
                   >
-                    <option value="">Select Fuel Type</option>
-                    {fuelTypes.map(type => (
-                      <option key={type} value={type}>{type}</option>
+                    {fuelTypes.map((f) => (
+                      <option key={f} value={f}>{f}</option>
                     ))}
                   </select>
                 </div>
-                <div className="form-group">
-                  <label>Transmission *</label>
+                <div className="field">
+                  <label htmlFor="sell-trans">Transmission *</label>
                   <select
+                    id="sell-trans"
                     name="transmission"
+                    required
                     value={formData.transmission}
                     onChange={handleChange}
-                    required
                   >
-                    <option value="">Select Transmission</option>
-                    {transmissions.map(trans => (
-                      <option key={trans} value={trans}>{trans}</option>
+                    {transmissions.map((t) => (
+                      <option key={t} value={t}>{t}</option>
                     ))}
                   </select>
                 </div>
-                <div className="form-group">
-                  <label>Color *</label>
+                <div className="field">
+                  <label htmlFor="sell-color">Exterior Finish *</label>
                   <input
-                    type="text"
+                    id="sell-color"
                     name="color"
+                    type="text"
+                    required
                     value={formData.color}
                     onChange={handleChange}
-                    required
-                    placeholder="e.g., Red"
+                    placeholder="e.g., Racing Green"
                   />
                 </div>
               </div>
-            </div>
+            </fieldset>
 
-            <div className="form-section">
-              <h3>Images</h3>
-              <p className="form-help">Add image URLs (at least 1 recommended)</p>
-              <div className="image-inputs">
-                {imageUrls.map((url, index) => (
-                  <div key={index} className="form-group">
-                    <label>Image {index + 1} URL</label>
-                    <input
-                      type="url"
-                      value={url}
-                      onChange={(e) => handleImageUrlChange(index, e.target.value)}
-                      placeholder="https://example.com/image.jpg"
-                    />
-                  </div>
-                ))}
+            <fieldset className="form-band">
+              <legend className="mono">03 — Media &amp; Notes</legend>
+              <div className="field-grid">
+                <div className="field span-2">
+                  <label htmlFor="sell-image">Photo URL (optional)</label>
+                  <input
+                    id="sell-image"
+                    name="imageUrl"
+                    type="url"
+                    value={formData.imageUrl}
+                    onChange={handleChange}
+                    placeholder="https://..."
+                  />
+                </div>
+                <div className="field span-2">
+                  <label htmlFor="sell-desc">Description *</label>
+                  <textarea
+                    id="sell-desc"
+                    name="description"
+                    required
+                    value={formData.description}
+                    onChange={handleChange}
+                    placeholder="Share provenance, restoration details, and notable specs..."
+                  />
+                </div>
               </div>
-            </div>
+            </fieldset>
 
-            <div className="form-section">
-              <h3>Description</h3>
-              <div className="form-group">
-                <label>Detailed Description *</label>
-                <textarea
-                  name="description"
-                  value={formData.description}
-                  onChange={handleChange}
-                  required
-                  rows="6"
-                  placeholder="Describe your car's history, condition, features, and any special details..."
-                />
-              </div>
-            </div>
-
-            <div className="form-actions">
+            <div className="sell-submit-row">
               <button type="submit" className="btn btn-primary">
-                Submit Listing
+                Add to Archive
               </button>
               <button
                 type="button"
-                onClick={() => navigate('/buy')}
                 className="btn btn-outline"
+                onClick={() => navigate('/buy')}
               >
                 Cancel
               </button>
             </div>
-          </motion.form>
-        </div>
+          </form>
+        )}
+
+        <aside className="sell-preview-panel">
+          <span className="eyebrow eyebrow-petrol">Live Card Preview</span>
+          <p className="preview-caption">
+            Updates as you type — how your listing will appear in the Archive.
+          </p>
+          <div className="preview-card-wrap">
+            <CarCard car={previewCar} index={0} />
+          </div>
+        </aside>
       </div>
     </div>
   )
 }
 
 export default SellCars
-

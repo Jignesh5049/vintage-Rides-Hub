@@ -520,7 +520,7 @@ export const mockCars = [
     reviews: []
   },
   {
-    id: '17',
+    id: '21',
     name: '2014 Land Rover Range Rover 2.2L Pure',
     brand: 'Land Rover',
     model: 'Range Rover',
@@ -546,7 +546,7 @@ export const mockCars = [
     reviews: []
   },
   {
-    id: '18',
+    id: '22',
     name: '2010 Maruti Wagon R LXI CNG',
     brand: 'Maruti',
     model: 'Wagon R',
@@ -818,8 +818,8 @@ export const mockRentals = [
     color: 'Silver',
     description: 'Efficient sedan for daily use and budget-friendly rentals.',
     images: [
-      'https://imgd.aeplcdn.com/664x374/n/cw/ec/115025/amaze-exterior-right-front-three-quarter-70.jpeg?q=80',
-      'https://imgd.aeplcdn.com/664x374/n/cw/ec/115025/amaze-exterior-right-side-view.jpeg?q=80'
+      'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=800&h=600&fit=crop',
+      'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=600&h=400&fit=crop'
     ],
     features: ['Fuel Efficient', 'Budget Friendly', 'Reliable', 'Spacious Boot'],
     availability: true,
@@ -839,8 +839,8 @@ export const mockRentals = [
     color: 'White',
     description: 'Crossover SUV for versatile travel needs.',
     images: [
-      'https://imgd.aeplcdn.com/664x374/n/cw/ec/144681/s-cross-exterior-right-front-three-quarter-11.jpeg?q=80',
-      'https://imgd.aeplcdn.com/664x374/n/cw/ec/144681/s-cross-exterior-right-side-view.jpeg?q=80'
+      'https://images.unsplash.com/photo-1502877338535-766e1452684a?w=800&h=600&fit=crop',
+      'https://images.unsplash.com/photo-1502877338535-766e1452684a?w=600&h=400&fit=crop'
     ],
     features: ['Crossover', 'Versatile', 'Comfortable', 'Good Features'],
     availability: true,
@@ -860,8 +860,8 @@ export const mockRentals = [
     color: 'Brown',
     description: 'Rugged SUV for adventure trips and off-road experiences.',
     images: [
-      'https://imgd.aeplcdn.com/664x374/n/cw/ec/47051/duster-exterior-right-front-three-quarter-4.jpeg?q=80',
-      'https://imgd.aeplcdn.com/664x374/n/cw/ec/47051/duster-exterior-right-side-view.jpeg?q=80'
+      'https://images.unsplash.com/photo-1568844293986-8c5e6e7c8a0b?w=800&h=600&fit=crop',
+      'https://images.unsplash.com/photo-1568844293986-8c5e6e7c8a0b?w=600&h=400&fit=crop'
     ],
     features: ['Rugged', 'Off-Road Capable', 'Reliable', 'Adventure Ready'],
     availability: true,
@@ -881,8 +881,8 @@ export const mockRentals = [
     color: 'White',
     description: 'Premium sedan for business travel and special occasions.',
     images: [
-      'https://stimg.cardekho.com/images/carexteriorimages/930x620/Toyota/Corolla-Altis/9435/1605612295076/front-left-side-47.jpg',
-      'https://stimg.cardekho.com/images/carexteriorimages/630x420/Toyota/Corolla-Altis/9435/1605612295076/front-left-side-47.jpg'
+      'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=800&h=600&fit=crop',
+      'https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?w=600&h=400&fit=crop'
     ],
     features: ['Premium', 'Business Class', 'Reliable', 'Comfortable'],
     availability: true,
@@ -902,8 +902,8 @@ export const mockRentals = [
     color: 'Black',
     description: 'Ultimate luxury SUV for VIP events and premium experiences.',
     images: [
-      'https://stimg.cardekho.com/images/carexteriorimages/930x620/Land-Rover/Range-Rover/9721/1686831467937/front-left-side-47.jpg',
-      'https://stimg.cardekho.com/images/carexteriorimages/630x420/Land-Rover/Range-Rover/9721/1686831467937/front-left-side-47.jpg'
+      'https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=800&h=600&fit=crop',
+      'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=600&h=400&fit=crop'
     ],
     features: ['Ultimate Luxury', 'VIP Service', 'Premium Experience', 'Professional Driver'],
     availability: true,
@@ -912,7 +912,7 @@ export const mockRentals = [
   }
 ]
 
-export const brands = ['Maruti', 'Hyundai', 'Honda', 'Toyota', 'Mahindra', 'Tata', 'Ford', 'Volkswagen', 'Renault', 'Nissan', 'BMW', 'Mercedes-Benz', 'Audi', 'Land Rover']
+export const brands = ['Hindustan', 'Premier', 'Maruti', 'Hyundai', 'Honda', 'Toyota', 'Mahindra', 'Tata', 'Ford', 'Volkswagen', 'Renault', 'Nissan', 'BMW', 'Mercedes-Benz', 'Audi', 'Land Rover']
 export const conditions = ['Excellent', 'Very Good', 'Good', 'Fair']
 export const fuelTypes = ['Petrol', 'Diesel', 'CNG', 'LPG', 'Electric']
 export const transmissions = ['Manual', 'Automatic']

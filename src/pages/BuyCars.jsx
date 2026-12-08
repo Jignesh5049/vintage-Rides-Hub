@@ -1,15 +1,39 @@
-import { useState } from 'react'
-import { Link } from 'react-router-dom'
-import { motion } from 'framer-motion'
+import { useState, useMemo } from 'react'
 import { useCarContext } from '../context/CarContext'
-import { brands, conditions, fuelTypes, transmissions, carTypes } from '../data/mockData'
-import AnimatedCarCard from '../components/AnimatedCarCard'
+import { brands, conditions, carTypes } from '../data/mockData'
+import CarCard from '../components/CarCard'
 import './BuyCars.css'
+
+const SORT_OPTIONS = [
+  { id: 'featured', label: 'Catalog Order' },
+  { id: 'oldest', label: 'Oldest First' },
+  { id: 'newest', label: 'Newest First' },
+  { id: 'price-asc', label: 'Price: Low to High' },
+  { id: 'price-desc', label: 'Price: High to Low' }
+]
 
 const BuyCars = () => {
   const { filters, setFilters, getFilteredCars, searchQuery, setSearchQuery } = useCarContext()
-  const [showFilters, setShowFilters] = useState(false)
+  const [sortBy, setSortBy] = useState('featured')
+  const [filtersOpen, setFiltersOpen] = useState(false)
+
   const filteredCars = getFilteredCars()
+
+  const sortedCars = useMemo(() => {
+    const list = [...filteredCars]
+    switch (sortBy) {
+      case 'oldest':
+        return list.sort((a, b) => a.year - b.year)
+      case 'newest':
+        return list.sort((a, b) => b.year - a.year)
+      case 'price-asc':
+        return list.sort((a, b) => a.price - b.price)
+      case 'price-desc':
+        return list.sort((a, b) => b.price - a.price)
+      default:
+        return list
+    }
+  }, [filteredCars, sortBy])
 
   const handleFilterChange = (key, value) => {
     setFilters({ ...filters, [key]: value })
@@ -25,188 +49,176 @@ const BuyCars = () => {
       type: ''
     })
     setSearchQuery('')
+    setSortBy('featured')
   }
 
+  const activeFilterCount =
+    Object.values(filters).filter(Boolean).length + (searchQuery ? 1 : 0)
+
   const currentYear = new Date().getFullYear()
-  const years = Array.from({ length: 100 }, (_, i) => currentYear - i)
+  const years = Array.from({ length: 45 }, (_, i) => currentYear - i)
 
   return (
-    <div className="buy-cars">
-      <div className="page-header">
-        <div className="page-header-bg"></div>
-        <div className="container">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-          >
-            <span className="page-tag">Premium Collection</span>
-            <h1>Find Your <span className="gradient-text">Perfect Car</span></h1>
-            <p>Discover verified pre-owned vehicles from trusted sellers across India</p>
-          </motion.div>
+    <div className="archive-page">
+      <header className="editorial-header">
+        <div className="container editorial-header-inner">
+          <div>
+            <span className="eyebrow eyebrow-light">Complete Catalog</span>
+            <h1>
+              The <em>Archive</em>
+            </h1>
+          </div>
+          <p>
+            Browse classic Indian heritage icons and curated pre-owned models.
+            Filter by marque, body style, year, or price ceiling.
+          </p>
         </div>
-      </div>
+      </header>
 
-      <div className="container">
-        <div className="buy-cars-content">
-          {/* Filters Sidebar */}
-          <motion.aside
-            className={`filters-sidebar ${showFilters ? 'open' : ''}`}
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.5 }}
-          >
-            <div className="filters-header">
-              <h3>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" />
-                </svg>
-                Filters
-              </h3>
-              <button onClick={clearFilters} className="clear-filters">
-                Clear All
+      <div className="container archive-layout">
+        <aside className={`filter-panel ${filtersOpen ? 'is-open' : ''}`} aria-label="Catalog filters">
+          <div className="filter-panel-head">
+            <span className="mono filter-title">Filter Index</span>
+            {activeFilterCount > 0 && (
+              <button type="button" className="clear-link mono" onClick={clearFilters}>
+                Reset ({activeFilterCount})
               </button>
-            </div>
+            )}
+          </div>
 
-            <div className="filter-group">
-              <label>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <circle cx="11" cy="11" r="8" />
-                  <path d="m21 21-4.35-4.35" />
-                </svg>
-                Search
-              </label>
+          <div className="filter-stack">
+            <div className="field">
+              <label htmlFor="filter-search">Search</label>
               <input
+                id="filter-search"
                 type="text"
-                placeholder="Search by name, brand..."
+                placeholder="Model, brand..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="filter-input"
               />
             </div>
 
-            <div className="filter-group">
-              <label>Brand</label>
+            <div className="field">
+              <label htmlFor="filter-brand">Marque</label>
               <select
+                id="filter-brand"
                 value={filters.brand}
                 onChange={(e) => handleFilterChange('brand', e.target.value)}
-                className="filter-select"
               >
-                <option value="">All Brands</option>
-                {brands.map(brand => (
+                <option value="">All Marques</option>
+                {brands.map((brand) => (
                   <option key={brand} value={brand}>{brand}</option>
                 ))}
               </select>
             </div>
 
-            <div className="filter-group">
-              <label>Year</label>
+            <div className="field">
+              <label htmlFor="filter-type">Body Style</label>
               <select
-                value={filters.year}
-                onChange={(e) => handleFilterChange('year', e.target.value)}
-                className="filter-select"
-              >
-                <option value="">All Years</option>
-                {years.slice(0, 30).map(year => (
-                  <option key={year} value={year}>{year}</option>
-                ))}
-              </select>
-            </div>
-
-            <div className="filter-group">
-              <label>Condition</label>
-              <select
-                value={filters.condition}
-                onChange={(e) => handleFilterChange('condition', e.target.value)}
-                className="filter-select"
-              >
-                <option value="">All Conditions</option>
-                {conditions.map(condition => (
-                  <option key={condition} value={condition}>{condition}</option>
-                ))}
-              </select>
-            </div>
-
-            <div className="filter-group">
-              <label>Type</label>
-              <select
+                id="filter-type"
                 value={filters.type}
                 onChange={(e) => handleFilterChange('type', e.target.value)}
-                className="filter-select"
               >
-                <option value="">All Types</option>
-                {carTypes.map(type => (
+                <option value="">All Styles</option>
+                {carTypes.map((type) => (
                   <option key={type} value={type}>{type}</option>
                 ))}
               </select>
             </div>
 
-            <div className="filter-group">
+            <div className="field">
+              <label htmlFor="filter-condition">Condition</label>
+              <select
+                id="filter-condition"
+                value={filters.condition}
+                onChange={(e) => handleFilterChange('condition', e.target.value)}
+              >
+                <option value="">Any Condition</option>
+                {conditions.map((condition) => (
+                  <option key={condition} value={condition}>{condition}</option>
+                ))}
+              </select>
+            </div>
+
+            <div className="field">
+              <label htmlFor="filter-year">Model Year</label>
+              <select
+                id="filter-year"
+                value={filters.year}
+                onChange={(e) => handleFilterChange('year', e.target.value)}
+              >
+                <option value="">All Years</option>
+                {years.map((year) => (
+                  <option key={year} value={year}>{year}</option>
+                ))}
+              </select>
+            </div>
+
+            <div className="field">
               <label>Price Range (₹)</label>
-              <div className="price-range">
+              <div className="range-pair">
                 <input
                   type="number"
                   placeholder="Min"
+                  aria-label="Minimum price"
                   value={filters.minPrice}
                   onChange={(e) => handleFilterChange('minPrice', e.target.value)}
-                  className="filter-input"
                 />
-                <span className="price-separator">to</span>
                 <input
                   type="number"
                   placeholder="Max"
+                  aria-label="Maximum price"
                   value={filters.maxPrice}
                   onChange={(e) => handleFilterChange('maxPrice', e.target.value)}
-                  className="filter-input"
                 />
               </div>
             </div>
-          </motion.aside>
+          </div>
+        </aside>
 
-          {/* Results */}
-          <main className="results-section">
-            <div className="results-header">
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                className="results-count"
-              >
-                <span className="count">{filteredCars.length}</span>
-                <span>Cars Found</span>
-              </motion.div>
-              <button
-                className="mobile-filter-toggle"
-                onClick={() => setShowFilters(!showFilters)}
-              >
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" />
-                </svg>
-                {showFilters ? 'Hide' : 'Show'} Filters
-              </button>
+        <section className="archive-results">
+          <div className="results-toolbar">
+            <div className="results-meta mono">
+              <strong>{sortedCars.length}</strong>{' '}
+              {sortedCars.length === 1 ? 'vehicle' : 'vehicles'} indexed
             </div>
 
-            {filteredCars.length === 0 ? (
-              <motion.div
-                className="no-results"
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
+            <div className="results-controls">
+              <button
+                type="button"
+                className="btn btn-outline filter-drawer-btn"
+                onClick={() => setFiltersOpen((prev) => !prev)}
               >
-                <div className="no-results-icon">?</div>
-                <h3>No cars found</h3>
-                <p>Try adjusting your filters to find more cars</p>
-                <button onClick={clearFilters} className="btn btn-primary">
-                  Clear All Filters
-                </button>
-              </motion.div>
-            ) : (
-              <div className="cars-grid">
-                {filteredCars.map((car, index) => (
-                  <AnimatedCarCard key={car.id} car={car} index={index} />
-                ))}
-              </div>
-            )}
-          </main>
-        </div>
+                {filtersOpen ? 'Hide Filters' : `Filters${activeFilterCount ? ` (${activeFilterCount})` : ''}`}
+              </button>
+
+              <label className="sort-control">
+                <span className="mono">Sort</span>
+                <select value={sortBy} onChange={(e) => setSortBy(e.target.value)}>
+                  {SORT_OPTIONS.map((opt) => (
+                    <option key={opt.id} value={opt.id}>{opt.label}</option>
+                  ))}
+                </select>
+              </label>
+            </div>
+          </div>
+
+          {sortedCars.length === 0 ? (
+            <div className="empty-archive">
+              <h3>No matching vehicles</h3>
+              <p>Try widening your price range or clearing a few filters.</p>
+              <button type="button" className="btn btn-petrol" onClick={clearFilters}>
+                Clear All Filters
+              </button>
+            </div>
+          ) : (
+            <div className="archive-grid">
+              {sortedCars.map((car, index) => (
+                <CarCard key={car.id} car={car} index={index} />
+              ))}
+            </div>
+          )}
+        </section>
       </div>
     </div>
   )
