@@ -68,7 +68,7 @@
 }
 
 .preview-card-wrap {
-  pointer-events: none;
+  display: block;
 }
 
 .sell-done {

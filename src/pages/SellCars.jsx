@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useCarContext } from '../context/CarContext'
 import { brands, conditions, fuelTypes, transmissions, carTypes } from '../data/mockData'
+import { getModelYears, parseNonNegativeNumber } from '../utils/vehicle'
 import CarCard from '../components/CarCard'
 import fallbackImg from '../assets/garage-banner.jpg'
 import './SellCars.css'
@@ -55,8 +56,7 @@ const SellCars = () => {
     setTimeout(() => navigate('/buy'), 1400)
   }
 
-  const currentYear = new Date().getFullYear()
-  const years = Array.from({ length: 65 }, (_, i) => currentYear - i)
+  const years = getModelYears()
 
   const previewCar = {
     id: 'preview',
@@ -67,11 +67,11 @@ const SellCars = () => {
         : '1992 Hindustan Ambassador Classic'),
     brand: formData.brand || 'Hindustan',
     model: formData.model || 'Ambassador',
-    year: Number(formData.year) || 1992,
-    price: Number(formData.price) || 245000,
+    year: parseNonNegativeNumber(formData.year, 1992),
+    price: parseNonNegativeNumber(formData.price, 245000),
     condition: formData.condition || 'Very Good',
     type: formData.type || 'Sedan',
-    mileage: Number(formData.mileage) || 68000,
+    mileage: parseNonNegativeNumber(formData.mileage, 68000),
     fuelType: formData.fuelType || 'Petrol',
     transmission: formData.transmission || 'Manual',
     color: formData.color || 'Cream',
@@ -314,7 +314,7 @@ const SellCars = () => {
             Updates as you type — how your listing will appear in the Archive.
           </p>
           <div className="preview-card-wrap">
-            <CarCard car={previewCar} index={0} />
+            <CarCard car={previewCar} index={0} isPreview />
           </div>
         </aside>
       </div>

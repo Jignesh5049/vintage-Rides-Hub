@@ -1,6 +1,7 @@
 import { useState, useMemo } from 'react'
 import { useCarContext } from '../context/CarContext'
 import { brands, conditions, carTypes } from '../data/mockData'
+import { getModelYears } from '../utils/vehicle'
 import CarCard from '../components/CarCard'
 import './BuyCars.css'
 
@@ -13,7 +14,7 @@ const SORT_OPTIONS = [
 ]
 
 const BuyCars = () => {
-  const { filters, setFilters, getFilteredCars, searchQuery, setSearchQuery } = useCarContext()
+  const { cars, filters, setFilters, getFilteredCars, searchQuery, setSearchQuery } = useCarContext()
   const [sortBy, setSortBy] = useState('featured')
   const [filtersOpen, setFiltersOpen] = useState(false)
 
@@ -55,8 +56,7 @@ const BuyCars = () => {
   const activeFilterCount =
     Object.values(filters).filter(Boolean).length + (searchQuery ? 1 : 0)
 
-  const currentYear = new Date().getFullYear()
-  const years = Array.from({ length: 45 }, (_, i) => currentYear - i)
+  const years = useMemo(() => getModelYears(cars.map((car) => car.year)), [cars])
 
   return (
     <div className="archive-page">

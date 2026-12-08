@@ -15,9 +15,13 @@
   width: 100%;
 }
 
-.car-card:hover {
+.car-card:not(.car-card-preview):hover {
   border-color: var(--ink);
   transform: translateY(-3px);
+}
+
+.car-card-preview {
+  cursor: default;
 }
 
 .car-card-media {
@@ -35,7 +39,7 @@
   transition: transform 420ms var(--ease);
 }
 
-.car-card:hover .car-card-media img {
+.car-card:not(.car-card-preview):hover .car-card-media img {
   transform: scale(1.04);
 }
 
@@ -150,7 +154,7 @@
     gap var(--dur-fast) var(--ease);
 }
 
-.car-card:hover .car-card-action {
+.car-card:not(.car-card-preview):hover .car-card-action {
   color: var(--vermilion);
   gap: 8px;
 }
