@@ -141,6 +141,7 @@ const BookingModal = ({ rental, onClose }) => {
       <motion.div
         ref={dialogRef}
         className="estimator-dialog"
+        data-lenis-prevent=""
         role="dialog"
         aria-modal="true"
         aria-labelledby="estimator-title"
