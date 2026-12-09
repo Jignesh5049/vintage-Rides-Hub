@@ -93,22 +93,14 @@
   margin-bottom: 14px;
 }
 
-.estimator-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.spec-chip {
-  font-family: var(--font-mono);
-  font-size: 10px;
+.estimator-features {
+  font-size: 11px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  padding: 4px 8px;
-  border: var(--border-w) solid var(--rule);
-  border-radius: var(--radius);
-  background-color: var(--surface);
-  color: var(--ink-soft);
+  line-height: 1.7;
+  color: var(--ink-muted);
+  padding-top: 12px;
+  border-top: var(--border-w) solid var(--rule-light);
 }
 
 .estimator-controls {

@@ -1,8 +1,11 @@
 import { useState, useMemo } from 'react'
+import { motion } from 'framer-motion'
 import { useCarContext } from '../context/CarContext'
 import CarCard from '../components/CarCard'
 import BookingModal from '../components/BookingModal'
+import { MaskedLine, RevealBlock, DrawRule } from '../components/Reveal'
 import { CarIcon } from '../components/Icons'
+import { SPRING_SNAPPY } from '../utils/motion'
 import './RentCars.css'
 
 const RentCars = () => {
@@ -25,35 +28,48 @@ const RentCars = () => {
       <header className="editorial-header">
         <div className="container editorial-header-inner">
           <div>
-            <span className="eyebrow eyebrow-light">Touring Fleet</span>
+            <RevealBlock immediate y={8} className="eyebrow eyebrow-light">Touring Fleet</RevealBlock>
             <h1>
-              Event <em>Rentals</em>
+              <MaskedLine immediate delay={0.08}>
+                Event <em>Rentals</em>
+              </MaskedLine>
             </h1>
           </div>
-          <p>
+          <RevealBlock as="p" immediate delay={0.18} y={10}>
             Open any vehicle to compare daily, weekly bundle, and chauffeur
             rates in INR.
-          </p>
+          </RevealBlock>
         </div>
       </header>
 
-      <div className="racing-rule" aria-hidden="true" />
+      <DrawRule className="racing-rule" />
 
       <div className="container rentals-body">
         <div className="rentals-toolbar">
           <div className="type-tabs" role="tablist" aria-label="Filter rentals by body style">
-            {types.map((type) => (
-              <button
-                key={type}
-                type="button"
-                role="tab"
-                aria-selected={selectedType === type}
-                className={`type-tab mono ${selectedType === type ? 'is-active' : ''}`}
-                onClick={() => setSelectedType(type)}
-              >
-                {type}
-              </button>
-            ))}
+            {types.map((type) => {
+              const active = selectedType === type
+              return (
+                <button
+                  key={type}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  className={`type-tab mono ${active ? 'is-active' : ''}`}
+                  onClick={() => setSelectedType(type)}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId="rental-tab-fill"
+                      className="type-tab-fill"
+                      transition={SPRING_SNAPPY}
+                      aria-hidden="true"
+                    />
+                  )}
+                  <span className="type-tab-label">{type}</span>
+                </button>
+              )
+            })}
           </div>
 
           <span className="rentals-count mono">

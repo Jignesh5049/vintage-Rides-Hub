@@ -482,8 +482,8 @@ export const mockCars = [
     color: 'Brown',
     description: 'Rugged and reliable SUV. Perfect for both city and highway driving.',
     images: [
-      'https://images.unsplash.com/photo-1568844293986-8c5e6e7c8a0b?w=800&h=600&fit=crop',
-      'https://images.unsplash.com/photo-1568844293986-8c5e6e7c8a0b?w=600&h=400&fit=crop'
+      'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800&h=600&fit=crop',
+      'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=600&h=400&fit=crop'
     ],
     features: ['Rugged Build', 'Reliable', 'Good Performance', 'First Owner'],
     seller: {
@@ -860,8 +860,8 @@ export const mockRentals = [
     color: 'Brown',
     description: 'Rugged SUV for adventure trips and off-road experiences.',
     images: [
-      'https://images.unsplash.com/photo-1568844293986-8c5e6e7c8a0b?w=800&h=600&fit=crop',
-      'https://images.unsplash.com/photo-1568844293986-8c5e6e7c8a0b?w=600&h=400&fit=crop'
+      'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800&h=600&fit=crop',
+      'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=600&h=400&fit=crop'
     ],
     features: ['Rugged', 'Off-Road Capable', 'Reliable', 'Adventure Ready'],
     availability: true,

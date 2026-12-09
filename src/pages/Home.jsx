@@ -1,9 +1,12 @@
 import { useState, useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { useCarContext } from '../context/CarContext'
+import { useSmoothScroll } from '../components/SmoothScroll'
 import SearchBar from '../components/SearchBar'
 import CarCard from '../components/CarCard'
 import ImageSlot from '../components/ImageSlot'
+import LazyMedia from '../components/LazyMedia'
+import { MaskedLine, RevealBlock, DrawRule } from '../components/Reveal'
 import { ArrowRightIcon, ArrowDownIcon, CompassIcon, CalculatorIcon, LayersIcon } from '../components/Icons'
 import heroImage from '../assets/hero-vintage.jpg'
 import garageImage from '../assets/garage-banner.jpg'
@@ -42,6 +45,7 @@ const STORY_STEPS = [
 
 const Home = () => {
   const { cars, rentals } = useCarContext()
+  const { scrollTo } = useSmoothScroll()
   const [activeStep, setActiveStep] = useState(0)
   const stepRefs = useRef([])
 
@@ -73,21 +77,24 @@ const Home = () => {
 
   return (
     <div className="home-page">
-      {/* Opening Hero — Single Calm Focus */}
+      {/* Opening Hero — Masked Text Reveal + Curved Easing */}
       <section className="hero-band">
         <div className="container hero-grid">
           <div className="hero-copy">
-            <span className="eyebrow eyebrow-light">Motor Archive · India</span>
+            <RevealBlock immediate delay={0.05} y={10} className="eyebrow eyebrow-light">
+              Motor Archive · India
+            </RevealBlock>
             <h1 className="hero-title">
-              Timeless iron,
-              <br />
-              <em>indexed</em> cleanly.
+              <MaskedLine immediate delay={0.12}>Timeless iron,</MaskedLine>
+              <MaskedLine immediate delay={0.22}>
+                <em>indexed</em> cleanly.
+              </MaskedLine>
             </h1>
-            <p className="hero-lead">
+            <RevealBlock as="p" immediate delay={0.34} y={14} className="hero-lead">
               A quiet portfolio archive of classic Indian rides, rental rate
               estimation, and transparent INR valuation.
-            </p>
-            <div className="hero-actions">
+            </RevealBlock>
+            <RevealBlock immediate delay={0.44} y={14} className="hero-actions">
               <Link to="/buy" className="btn btn-primary">
                 <span>Browse Archive</span>
                 <ArrowRightIcon size={15} />
@@ -96,18 +103,21 @@ const Home = () => {
                 <span>Read Story</span>
                 <ArrowDownIcon size={15} />
               </a>
-            </div>
+            </RevealBlock>
           </div>
 
-          <figure className="hero-plate">
+          <RevealBlock as="figure" immediate delay={0.2} y={18} className="hero-plate">
             <div className="plate-frame plate-frame-dark">
-              <img
+              <LazyMedia
                 src={heroImage}
                 alt="Classic cream and vermilion sedan beside a teal Art Deco facade"
+                ratio="16 / 11"
                 width="1200"
                 height="825"
-                decoding="async"
+                loading="eager"
                 fetchPriority="high"
+                placeholderTone="dark"
+                placeholderLabel="Heritage Plate"
               />
             </div>
             <figcaption className="plate-caption mono">
@@ -118,11 +128,11 @@ const Home = () => {
                 <i className="sw-vermilion" />
               </span>
             </figcaption>
-          </figure>
+          </RevealBlock>
         </div>
       </section>
 
-      <div className="racing-rule" aria-hidden="true" />
+      <DrawRule className="racing-rule" />
 
       {/* Scrollytelling Sequence — Sticky Visual Stage + One Beat at a Time */}
       <section id="story" className="story-band">
@@ -163,13 +173,13 @@ const Home = () => {
             <div className="story-stage-sticky">
               <div className="story-stage-frame">
                 <div className={`story-slide ${activeStep === 0 ? 'is-active' : ''}`}>
-                  <img
+                  <LazyMedia
                     src={heroImage}
                     alt="Classic sedan representing Indian automotive heritage"
+                    ratio="16 / 10"
                     width="1200"
                     height="750"
-                    loading="lazy"
-                    decoding="async"
+                    placeholderLabel="Heritage Plate"
                   />
                 </div>
                 <div className={`story-slide ${activeStep === 1 ? 'is-active' : ''}`}>
@@ -181,19 +191,19 @@ const Home = () => {
                   />
                 </div>
                 <div className={`story-slide ${activeStep === 2 ? 'is-active' : ''}`}>
-                  <img
+                  <LazyMedia
                     src={garageImage}
                     alt="Restored dark petrol green coupe inside a sunlit timber garage"
+                    ratio="16 / 10"
                     width="1200"
                     height="750"
-                    loading="lazy"
-                    decoding="async"
+                    placeholderLabel="Garage Plate"
                   />
                 </div>
               </div>
 
               <div className="story-stage-foot mono">
-                <span>{STORY_STEPS[activeStep].caption}</span>
+                <span className="stage-caption">{STORY_STEPS[activeStep].caption}</span>
                 <div className="story-dots" role="tablist" aria-label="Story chapters">
                   {STORY_STEPS.map((step, index) => (
                     <button
@@ -205,7 +215,9 @@ const Home = () => {
                       className={`story-dot ${activeStep === index ? 'is-active' : ''}`}
                       onClick={() => {
                         setActiveStep(index)
-                        stepRefs.current[index]?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+                        if (stepRefs.current[index]) {
+                          scrollTo(stepRefs.current[index], { offset: -120 })
+                        }
                       }}
                     />
                   ))}
@@ -216,16 +228,18 @@ const Home = () => {
         </div>
       </section>
 
-      <hr className="hr-full" />
+      <DrawRule />
 
       {/* Selected Classics — Calm 3-Card Focus */}
       <section className="section">
         <div className="section-head-band">
           <div className="container section-head">
             <div>
-              <span className="eyebrow">Featured Selection</span>
+              <RevealBlock y={8} className="eyebrow">Featured Selection</RevealBlock>
               <h2>
-                Three early <em>classics</em>
+                <MaskedLine delay={0.05}>
+                  Three early <em>classics</em>
+                </MaskedLine>
               </h2>
             </div>
             <Link to="/buy" className="btn btn-ghost">
@@ -238,22 +252,26 @@ const Home = () => {
         <div className="container">
           <div className="card-grid-3">
             {vintageShowcase.map((car, index) => (
-              <CarCard key={car.id} car={car} index={index} />
+              <RevealBlock key={car.id} delay={index * 0.08} y={20}>
+                <CarCard car={car} index={index} />
+              </RevealBlock>
             ))}
           </div>
         </div>
       </section>
 
-      <hr className="hr-full" />
+      <DrawRule />
 
       {/* Reserved Gallery Plates — Intentional Zero-CLS Space for Future Images */}
       <section className="section gallery-band">
         <div className="section-head-band">
           <div className="container section-head">
             <div>
-              <span className="eyebrow eyebrow-petrol">Gallery Space</span>
+              <RevealBlock y={8} className="eyebrow eyebrow-petrol">Gallery Space</RevealBlock>
               <h2>
-                Reserved <em>photo plates</em>
+                <MaskedLine delay={0.05}>
+                  Reserved <em>photo plates</em>
+                </MaskedLine>
               </h2>
             </div>
             <span className="mono gallery-note">Drop-in slots · Zero layout shift</span>
@@ -261,44 +279,50 @@ const Home = () => {
         </div>
 
         <div className="container gallery-slots">
-          <ImageSlot
-            label="Plate A — Cockpit & Trim"
-            hint="Reserved for dashboard, steering wheel, or leather detail"
-            ratio="16 / 10"
-          />
-          <ImageSlot
-            label="Plate B — Engine & Restoration"
-            hint="Reserved for workshop progress or exterior profile"
-            ratio="16 / 10"
-          />
+          <RevealBlock delay={0.04} y={18}>
+            <ImageSlot
+              label="Plate A — Cockpit & Trim"
+              hint="Reserved for dashboard, steering wheel, or leather detail"
+              ratio="16 / 10"
+            />
+          </RevealBlock>
+          <RevealBlock delay={0.12} y={18}>
+            <ImageSlot
+              label="Plate B — Engine & Restoration"
+              hint="Reserved for workshop progress or exterior profile"
+              ratio="16 / 10"
+            />
+          </RevealBlock>
         </div>
       </section>
 
-      <hr className="hr-full" />
+      <DrawRule />
 
       {/* Quick Lookup */}
       <section className="lookup-band">
         <div className="container lookup-inner">
-          <div>
+          <RevealBlock y={12}>
             <span className="eyebrow eyebrow-cobalt">Quick Lookup</span>
             <p className="lookup-copy">Search the catalog by marque, model, or year.</p>
-          </div>
-          <div className="lookup-form">
+          </RevealBlock>
+          <RevealBlock delay={0.08} y={12} className="lookup-form">
             <SearchBar />
-          </div>
+          </RevealBlock>
         </div>
       </section>
 
-      <hr className="hr-full" />
+      <DrawRule />
 
       {/* Rental Fleet — Calm 3-Card Row */}
       <section className="section rental-band">
         <div className="section-head-band">
           <div className="container section-head">
             <div>
-              <span className="eyebrow eyebrow-cobalt">Weekend Fleet</span>
+              <RevealBlock y={8} className="eyebrow eyebrow-cobalt">Weekend Fleet</RevealBlock>
               <h2>
-                Ready to <em>calculate</em>
+                <MaskedLine delay={0.05}>
+                  Ready to <em>calculate</em>
+                </MaskedLine>
               </h2>
             </div>
             <Link to="/rent" className="btn btn-ghost">
@@ -311,12 +335,13 @@ const Home = () => {
         <div className="container">
           <div className="card-grid-3">
             {featuredRentals.map((rental, index) => (
-              <CarCard
-                key={rental.id}
-                car={rental}
-                index={index}
-                isRental
-              />
+              <RevealBlock key={rental.id} delay={index * 0.08} y={20}>
+                <CarCard
+                  car={rental}
+                  index={index}
+                  isRental
+                />
+              </RevealBlock>
             ))}
           </div>
         </div>

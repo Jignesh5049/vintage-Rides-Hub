@@ -1,7 +1,10 @@
 import { useState, useEffect, useMemo } from 'react'
 import { useLocation } from 'react-router-dom'
+import { motion } from 'framer-motion'
 import { mockCars, brands as fallbackBrands, fuelTypes as fallbackFuels, transmissions as fallbackTrans } from '../data/mockData'
 import { estimateLocally, formatLakhs, getModelYears } from '../utils/vehicle'
+import { MaskedLine, RevealBlock, DrawRule } from '../components/Reveal'
+import { EASE_OUT_EXPO } from '../utils/motion'
 import { CalculatorIcon, InfoIcon, CalendarIcon, GaugeIcon, FuelIcon, TransmissionIcon } from '../components/Icons'
 import './PricePredictor.css'
 
@@ -211,19 +214,21 @@ const PricePredictor = () => {
       <header className="editorial-header">
         <div className="container editorial-header-inner">
           <div>
-            <span className="eyebrow eyebrow-light">Pricing Engine</span>
+            <RevealBlock immediate y={8} className="eyebrow eyebrow-light">Pricing Engine</RevealBlock>
             <h1>
-              Valuation <em>Studio</em>
+              <MaskedLine immediate delay={0.08}>
+                Valuation <em>Studio</em>
+              </MaskedLine>
             </h1>
           </div>
-          <p>
+          <RevealBlock as="p" immediate delay={0.18} y={10}>
             Indicative resale ranges in INR using the local ML API or built-in
             depreciation curve.
-          </p>
+          </RevealBlock>
         </div>
       </header>
 
-      <div className="racing-rule" aria-hidden="true" />
+      <DrawRule className="racing-rule" />
 
       <div className="container predictor-layout">
         <section className="predictor-form-card">
@@ -451,7 +456,13 @@ const PricePredictor = () => {
             </span>
 
             {result ? (
-              <div className="readout-result">
+              <motion.div
+                key={`${result.price}-${result.source}-${formData.mileage}`}
+                className="readout-result"
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.45, ease: EASE_OUT_EXPO }}
+              >
                 <div className="readout-figure mono">
                   ₹{result.price.toLocaleString('en-IN')}
                 </div>
@@ -460,11 +471,16 @@ const PricePredictor = () => {
                 </div>
 
                 <dl className="factor-ledger">
-                  {result.factors.map((f) => (
-                    <div key={f.label}>
+                  {result.factors.map((f, idx) => (
+                    <motion.div
+                      key={f.label}
+                      initial={{ opacity: 0, x: -8 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ duration: 0.36, delay: 0.04 * idx, ease: EASE_OUT_EXPO }}
+                    >
                       <dt>{f.label}</dt>
                       <dd className="mono">{f.value}</dd>
-                    </div>
+                    </motion.div>
                   ))}
                 </dl>
 
@@ -473,7 +489,7 @@ const PricePredictor = () => {
                     ? 'Computed by your local scikit-learn regression model.'
                     : 'Estimated via depreciation curve while the Python server is offline.'}
                 </p>
-              </div>
+              </motion.div>
             ) : (
               <div className="readout-empty">
                 <h2>Awaiting specs</h2>

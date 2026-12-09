@@ -50,10 +50,13 @@
   --max-width: 1280px;
   --header-h: 72px;
 
-  /* Motion */
-  --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --dur-fast: 160ms;
-  --dur: 320ms;
+  /* Motion — strictly non-linear curved easing */
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quint: cubic-bezier(0.83, 0, 0.17, 1);
+  --ease-spring-soft: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --dur-fast: 220ms;
+  --dur: 420ms;
 }
 
 /* Reset */
@@ -66,7 +69,6 @@
 }
 
 html {
-  scroll-behavior: smooth;
   background-color: var(--paper);
   width: 100%;
   overflow-x: clip;
@@ -439,6 +441,110 @@ hr,
 
 ::-webkit-scrollbar-thumb:hover {
   background: var(--vermilion);
+}
+
+/* Masked Text Reveal Helpers (zero CLS) */
+.mask-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.mask-line-inner {
+  display: block;
+  will-change: transform;
+}
+
+/* Bespoke Animated Icons (curved easing, zero linear spin) */
+[data-icon] {
+  transition: transform 340ms var(--ease-spring-soft), color 220ms var(--ease-out-expo);
+  transform-origin: center;
+}
+
+[data-icon='compass'] .icon-needle {
+  transform-origin: 12px 12px;
+  transition: transform 520ms var(--ease-spring-soft);
+}
+
+a:hover [data-icon='compass'] .icon-needle,
+button:hover [data-icon='compass'] .icon-needle,
+.story-step.is-active [data-icon='compass'] .icon-needle {
+  transform: rotate(45deg);
+}
+
+a:hover [data-icon='car'],
+button:hover [data-icon='car'],
+.car-card:hover [data-icon='car'] {
+  transform: translateX(3px);
+}
+
+a:hover [data-icon='plus'],
+button:hover [data-icon='plus'] {
+  transform: rotate(90deg);
+}
+
+a:hover [data-icon='calc'],
+button:hover [data-icon='calc'],
+.story-step.is-active [data-icon='calc'] {
+  transform: rotate(-7deg) scale(1.06);
+}
+
+a:hover [data-icon='search'],
+button:hover [data-icon='search'],
+.archive-search:focus-within [data-icon='search'] {
+  transform: rotate(-10deg) scale(1.08);
+}
+
+a:hover [data-icon='x'],
+button:hover [data-icon='x'] {
+  transform: rotate(90deg);
+}
+
+a:hover [data-icon='arrow-right'],
+button:hover [data-icon='arrow-right'],
+.car-card:not(.car-card-preview):hover [data-icon='arrow-right'] {
+  transform: translateX(4px);
+}
+
+a:hover [data-icon='arrow-left'],
+button:hover [data-icon='arrow-left'] {
+  transform: translateX(-4px);
+}
+
+a:hover [data-icon='arrow-down'],
+button:hover [data-icon='arrow-down'] {
+  transform: translateY(3px);
+}
+
+[data-icon='gauge'] .icon-needle {
+  transform-origin: 12px 14px;
+  transition: transform 460ms var(--ease-spring-soft);
+}
+
+.car-card:not(.car-card-preview):hover [data-icon='gauge'] .icon-needle,
+.spec-table div:hover [data-icon='gauge'] .icon-needle {
+  transform: rotate(28deg);
+}
+
+a:hover [data-icon='sliders'],
+button:hover [data-icon='sliders'] {
+  transform: scale(1.08);
+}
+
+a:hover [data-icon='layers'],
+button:hover [data-icon='layers'],
+.story-step.is-active [data-icon='layers'] {
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }
 
 @media (max-width: 768px) {
