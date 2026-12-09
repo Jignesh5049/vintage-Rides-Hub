@@ -1,114 +1,136 @@
 import { useState, useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { motion } from 'framer-motion'
-import logo from '../assets/Logo.png'
+import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion'
+import { CompassIcon, CarIcon, PlusIcon, CalculatorIcon } from './Icons'
+import { SPRING_SNAPPY, SPRING_SCROLL, EASE_OUT_EXPO } from '../utils/motion'
 import './Header.css'
+
+const NAV_ITEMS = [
+  { to: '/', label: 'Home' },
+  { to: '/buy', label: 'Archive', icon: CompassIcon },
+  { to: '/rent', label: 'Rentals', icon: CarIcon },
+  { to: '/sell', label: 'List', icon: PlusIcon }
+]
 
 const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false)
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
+  const [menuOpen, setMenuOpen] = useState(false)
   const location = useLocation()
+  const { scrollYProgress } = useScroll()
+  const smoothProgress = useSpring(scrollYProgress, SPRING_SCROLL)
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50)
-    }
-    window.addEventListener('scroll', handleScroll)
-    return () => window.removeEventListener('scroll', handleScroll)
+    const onScroll = () => setIsScrolled(window.scrollY > 18)
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  const isActive = (path) => location.pathname === path
+  useEffect(() => {
+    setMenuOpen(false)
+  }, [location.pathname])
+
+  const isActive = (path) =>
+    path === '/'
+      ? location.pathname === '/'
+      : location.pathname.startsWith(path)
 
   return (
-    <header className={`header ${isScrolled ? 'scrolled' : ''}`}>
-      <div className="container">
-        <div className="header-content">
-          <Link to="/" className="logo">
-            <motion.div
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className="logo-container"
-            >
-              <img src={logo} alt="Vintage Riders Hub Logo" className="logo-image" />
-              <span className="logo-text">Vintage Riders Hub</span>
-            </motion.div>
-          </Link>
+    <header className={`site-header ${isScrolled ? 'is-scrolled' : ''}`}>
+      <div className="container header-inner">
+        <Link to="/" className="brand-mark" aria-label="Vintage Rides Hub home">
+          <span className="brand-monogram" aria-hidden="true">VR</span>
+          <span className="brand-name">Vintage Rides Hub</span>
+        </Link>
 
-          <nav className={`nav ${isMobileMenuOpen ? 'open' : ''}`}>
-            <Link 
-              to="/" 
-              className={`nav-link ${isActive('/') ? 'active' : ''}`}
-              onClick={() => setIsMobileMenuOpen(false)}
-            >
-              Home
-            </Link>
-            <Link 
-              to="/buy" 
-              className={`nav-link ${isActive('/buy') ? 'active' : ''}`}
-              onClick={() => setIsMobileMenuOpen(false)}
-            >
-              Buy Cars
-            </Link>
-            <Link 
-              to="/sell" 
-              className={`nav-link ${isActive('/sell') ? 'active' : ''}`}
-              onClick={() => setIsMobileMenuOpen(false)}
-            >
-              Sell Cars
-            </Link>
-            <Link 
-              to="/rent" 
-              className={`nav-link ${isActive('/rent') ? 'active' : ''}`}
-              onClick={() => setIsMobileMenuOpen(false)}
-            >
-              Rentals
-            </Link>
-            <Link 
-              to="/price-predictor" 
-              className={`nav-link ${isActive('/price-predictor') ? 'active' : ''}`}
-              onClick={() => setIsMobileMenuOpen(false)}
-            >
-              Price Predictor
-            </Link>
-            <Link 
-              to="/contact" 
-              className={`nav-link ${isActive('/contact') ? 'active' : ''}`}
-              onClick={() => setIsMobileMenuOpen(false)}
-            >
-              Contact
-            </Link>
-            <div className="auth-links">
-              <Link 
-                to="/login" 
-                className="btn btn-outline-small"
-                onClick={() => setIsMobileMenuOpen(false)}
+        <nav className="site-nav" aria-label="Primary navigation">
+          {NAV_ITEMS.map(({ to, label, icon: Icon }) => {
+            const active = isActive(to)
+            return (
+              <Link
+                key={to}
+                to={to}
+                className={`nav-link ${active ? 'is-active' : ''}`}
               >
-                Login
+                {Icon && <Icon size={13} />}
+                <span>{label}</span>
+                {active && (
+                  <motion.span
+                    layoutId="nav-active-rail"
+                    className="nav-active-rail"
+                    transition={SPRING_SNAPPY}
+                  />
+                )}
               </Link>
-              <Link 
-                to="/signup" 
-                className="btn btn-primary-small"
-                onClick={() => setIsMobileMenuOpen(false)}
-              >
-                Sign Up
-              </Link>
-            </div>
-          </nav>
+            )
+          })}
 
-          <button 
-            className="mobile-menu-toggle"
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            aria-label="Toggle menu"
+          <Link
+            to="/price-predictor"
+            className={`btn btn-petrol nav-cta ${isActive('/price-predictor') ? 'is-active' : ''}`}
           >
-            <span></span>
-            <span></span>
-            <span></span>
-          </button>
-        </div>
+            <CalculatorIcon size={14} />
+            <span>Valuation</span>
+          </Link>
+        </nav>
+
+        <button
+          type="button"
+          className={`nav-toggle ${menuOpen ? 'is-open' : ''}`}
+          onClick={() => setMenuOpen((prev) => !prev)}
+          aria-label="Toggle navigation menu"
+          aria-expanded={menuOpen}
+        >
+          <span />
+          <span />
+        </button>
       </div>
+
+      {/* Edge-to-edge spring-eased scroll progress hairline */}
+      <motion.div
+        className="scroll-progress-rail"
+        style={{ scaleX: smoothProgress }}
+        aria-hidden="true"
+      />
+
+      {/* Animated Mobile Drawer */}
+      <AnimatePresence>
+        {menuOpen && (
+          <motion.nav
+            className="mobile-drawer"
+            aria-label="Mobile navigation"
+            initial={{ opacity: 0, y: -12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.34, ease: EASE_OUT_EXPO }}
+          >
+            {NAV_ITEMS.map(({ to, label, icon: Icon }, idx) => (
+              <motion.div
+                key={to}
+                initial={{ opacity: 0, x: -10 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: idx * 0.045, duration: 0.35, ease: EASE_OUT_EXPO }}
+              >
+                <Link
+                  to={to}
+                  className={`mobile-nav-link ${isActive(to) ? 'is-active' : ''}`}
+                >
+                  {Icon && <Icon size={15} />}
+                  <span>{label}</span>
+                </Link>
+              </motion.div>
+            ))}
+            <Link
+              to="/price-predictor"
+              className={`btn btn-petrol mobile-nav-cta ${isActive('/price-predictor') ? 'is-active' : ''}`}
+            >
+              <CalculatorIcon size={15} />
+              <span>Valuation</span>
+            </Link>
+          </motion.nav>
+        )}
+      </AnimatePresence>
     </header>
   )
 }
 
 export default Header
-

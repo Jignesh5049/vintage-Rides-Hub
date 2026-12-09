@@ -1,220 +1,186 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useParams, useNavigate, Link } from 'react-router-dom'
-import { motion } from 'framer-motion'
 import { useCarContext } from '../context/CarContext'
+import ImageSlot from '../components/ImageSlot'
+import LazyMedia from '../components/LazyMedia'
+import { MaskedLine, RevealBlock } from '../components/Reveal'
+import {
+  ArrowLeftIcon,
+  ArrowRightIcon,
+  CalculatorIcon,
+  GaugeIcon,
+  FuelIcon,
+  TransmissionIcon,
+  PaletteIcon,
+  TagIcon,
+  InfoIcon
+} from '../components/Icons'
 import './CarDetail.css'
 
 const CarDetail = () => {
   const { id } = useParams()
   const navigate = useNavigate()
   const { cars } = useCarContext()
-  const car = cars.find(c => c.id === id)
+  const car = cars.find((c) => c.id === id)
   const [selectedImage, setSelectedImage] = useState(0)
-  const [showInquiryModal, setShowInquiryModal] = useState(false)
+
+  useEffect(() => {
+    setSelectedImage(0)
+  }, [id])
 
   if (!car) {
     return (
-      <div className="car-detail">
-        <div className="container">
-          <div className="not-found">
-            <h2>Car Not Found</h2>
-            <p>The car you're looking for doesn't exist.</p>
-            <Link to="/buy" className="btn btn-primary">Browse Cars</Link>
-          </div>
+      <div className="detail-page">
+        <div className="container detail-missing">
+          <span className="eyebrow">Archive Lookup</span>
+          <h1>Vehicle not found</h1>
+          <p>This lot is not in the current catalog.</p>
+          <Link to="/buy" className="btn btn-petrol">
+            <ArrowLeftIcon size={14} />
+            Return to Archive
+          </Link>
         </div>
       </div>
     )
   }
 
-  const averageRating = car.reviews.length > 0
-    ? (car.reviews.reduce((acc, r) => acc + r.rating, 0) / car.reviews.length).toFixed(1)
-    : null
+  const activeUrl = car.images?.[selectedImage] || car.images?.[0] || ''
+
+  const handleEstimate = () => {
+    navigate('/price-predictor', {
+      state: {
+        prefill: {
+          brand: car.brand,
+          model: car.model,
+          year: String(car.year),
+          mileage: String(car.mileage),
+          fuelType: car.fuelType,
+          transmission: car.transmission
+        }
+      }
+    })
+  }
 
   return (
-    <div className="car-detail">
-      <div className="container">
-        <button onClick={() => navigate(-1)} className="back-button">
-          ← Back
-        </button>
+    <div className="detail-page">
+      <div className="detail-breadcrumb">
+        <div className="container breadcrumb-inner mono">
+          <Link to="/buy" className="back-link">
+            <ArrowLeftIcon size={14} />
+            Back to Archive
+          </Link>
+          <span>{car.type}</span>
+        </div>
+      </div>
 
-        <div className="car-detail-content">
-          {/* Image Gallery */}
-          <div className="car-images">
-            <div className="main-image">
-              <img src={car.images[selectedImage] || car.images[0]} alt={car.name} />
+      <div className="container detail-layout">
+        {/* Gallery */}
+        <div className="detail-gallery">
+          <RevealBlock immediate y={14} className="gallery-stage">
+            <LazyMedia
+              src={activeUrl}
+              alt={car.name}
+              ratio="16 / 10"
+              width="960"
+              height="600"
+              loading="eager"
+              placeholderLabel="Vehicle Photo Slot"
+              placeholderHint="Reserved 16:10 frame for exterior study"
+            />
+          </RevealBlock>
+
+          <div className="gallery-thumbs">
+            {(car.images || []).map((img, idx) => (
+              <button
+                key={`${img}-${idx}`}
+                type="button"
+                className={`thumb-btn ${selectedImage === idx ? 'is-active' : ''}`}
+                onClick={() => setSelectedImage(idx)}
+                aria-label={`View image ${idx + 1}`}
+              >
+                <LazyMedia
+                  src={img}
+                  alt={`${car.name} view ${idx + 1}`}
+                  ratio="4 / 3"
+                  width="120"
+                  height="90"
+                  loading="eager"
+                  placeholderLabel="Slot"
+                />
+              </button>
+            ))}
+            <div className="thumb-slot-reserved" aria-label="Additional photo slot reserved">
+              <ImageSlot compact ratio="4 / 3" label="Add" />
             </div>
-            {car.images.length > 1 && (
-              <div className="image-thumbnails">
-                {car.images.map((img, index) => (
-                  <button
-                    key={index}
-                    onClick={() => setSelectedImage(index)}
-                    className={`thumbnail ${selectedImage === index ? 'active' : ''}`}
-                  >
-                    <img src={img} alt={`${car.name} ${index + 1}`} />
-                  </button>
-                ))}
-              </div>
-            )}
           </div>
 
-          {/* Car Info */}
-          <div className="car-info-section">
-            <div className="car-header">
-              <div>
-                <h1>{car.name}</h1>
-                <div className="car-meta">
-                  <span>{car.year}</span>
-                  <span>•</span>
-                  <span>{car.brand}</span>
-                  <span>•</span>
-                  <span>{car.model}</span>
-                </div>
-              </div>
-              <div className="car-price-large">₹{car.price.toLocaleString('en-IN')}</div>
-            </div>
-
-            <div className="car-badge-large">{car.condition}</div>
-
-            <div className="car-specs-grid">
-              <div className="spec-item">
-                <span className="spec-label">Mileage</span>
-                <span className="spec-value">{car.mileage.toLocaleString()} miles</span>
-              </div>
-              <div className="spec-item">
-                <span className="spec-label">Transmission</span>
-                <span className="spec-value">{car.transmission}</span>
-              </div>
-              <div className="spec-item">
-                <span className="spec-label">Fuel Type</span>
-                <span className="spec-value">{car.fuelType}</span>
-              </div>
-              <div className="spec-item">
-                <span className="spec-label">Color</span>
-                <span className="spec-value">{car.color}</span>
-              </div>
-              <div className="spec-item">
-                <span className="spec-label">Type</span>
-                <span className="spec-value">{car.type}</span>
-              </div>
-            </div>
-
-            <div className="car-description">
-              <h3>Description</h3>
-              <p>{car.description}</p>
-            </div>
+          <RevealBlock delay={0.14} y={14} className="detail-notes">
+            <span className="eyebrow eyebrow-petrol">Overview</span>
+            <p>{car.description}</p>
 
             {car.features && car.features.length > 0 && (
-              <div className="car-features">
-                <h3>Features</h3>
-                <div className="features-list">
-                  {car.features.map((feature, index) => (
-                    <span key={index} className="feature-badge">{feature}</span>
-                  ))}
-                </div>
-              </div>
+              <p className="detail-features-line mono">
+                {car.features.join(' · ')}
+              </p>
             )}
-
-            <div className="seller-info">
-              <h3>Seller Information</h3>
-              <div className="seller-details">
-                <div>
-                  <strong>{car.seller.name}</strong>
-                  <p><span className="location-icon-small"></span> {car.seller.location}</p>
-                  {car.seller.rating && (
-                    <div className="seller-rating">
-                      {'★'.repeat(Math.round(car.seller.rating))} {car.seller.rating}
-                    </div>
-                  )}
-                </div>
-              </div>
-            </div>
-
-            <div className="car-actions">
-              <button onClick={() => setShowInquiryModal(true)} className="btn btn-primary">
-                Contact Seller
-              </button>
-              <Link to="/price-predictor" className="btn btn-outline">
-                Get Price Estimate
-              </Link>
-            </div>
-          </div>
+          </RevealBlock>
         </div>
 
-        {/* Reviews Section */}
-        {car.reviews && car.reviews.length > 0 && (
-          <section className="reviews-section">
-            <h2>Customer Reviews</h2>
-            <div className="reviews-header">
-              {averageRating && (
-                <div className="average-rating">
-                  <div className="rating-large">{averageRating}</div>
-                  <div className="rating-stars">{'★'.repeat(Math.round(parseFloat(averageRating)))}</div>
-                  <div className="rating-count">{car.reviews.length} review{car.reviews.length !== 1 ? 's' : ''}</div>
-                </div>
-              )}
+        {/* Specification Sheet */}
+        <RevealBlock as="aside" immediate delay={0.08} y={16} className="detail-sheet">
+          <div className="sheet-header">
+            <span className="eyebrow">{car.brand} · {car.model}</span>
+            <h1>
+              <MaskedLine immediate delay={0.12}>{car.name}</MaskedLine>
+            </h1>
+            <div className="sheet-price mono">
+              <span className="price-label">Reference Value</span>
+              <strong>₹{car.price.toLocaleString('en-IN')}</strong>
             </div>
-            <div className="reviews-list">
-              {car.reviews.map((review) => (
-                <motion.div
-                  key={review.id}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="review-card"
-                >
-                  <div className="review-header">
-                    <strong>{review.user}</strong>
-                    <div className="review-rating">{'★'.repeat(review.rating)}</div>
-                  </div>
-                  <p className="review-date">{new Date(review.date).toLocaleDateString()}</p>
-                  <p className="review-comment">{review.comment}</p>
-                </motion.div>
-              ))}
-            </div>
-          </section>
-        )}
-
-        {showInquiryModal && (
-          <div className="modal-overlay" onClick={() => setShowInquiryModal(false)}>
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              onClick={(e) => e.stopPropagation()}
-              className="inquiry-modal"
-            >
-              <div className="modal-header">
-                <h3>Contact Seller</h3>
-                <button onClick={() => setShowInquiryModal(false)} className="close-button">×</button>
-              </div>
-              <form className="inquiry-form">
-                <div className="form-group">
-                  <label>Your Name *</label>
-                  <input type="text" required />
-                </div>
-                <div className="form-group">
-                  <label>Your Email *</label>
-                  <input type="email" required />
-                </div>
-                <div className="form-group">
-                  <label>Phone Number</label>
-                  <input type="tel" />
-                </div>
-                <div className="form-group">
-                  <label>Message *</label>
-                  <textarea rows="5" required placeholder="Ask about the car, schedule a viewing, etc." />
-                </div>
-                <div className="form-actions">
-                  <button type="submit" className="btn btn-primary">Send Inquiry</button>
-                  <button type="button" onClick={() => setShowInquiryModal(false)} className="btn btn-outline">Cancel</button>
-                </div>
-              </form>
-            </motion.div>
           </div>
-        )}
+
+          <dl className="spec-table">
+            <div>
+              <dt><GaugeIcon size={14} /> Odometer</dt>
+              <dd className="mono">{car.mileage.toLocaleString('en-IN')} km</dd>
+            </div>
+            <div>
+              <dt><TransmissionIcon size={14} /> Transmission</dt>
+              <dd>{car.transmission}</dd>
+            </div>
+            <div>
+              <dt><FuelIcon size={14} /> Fuel</dt>
+              <dd>{car.fuelType}</dd>
+            </div>
+            <div>
+              <dt><PaletteIcon size={14} /> Finish</dt>
+              <dd>{car.color}</dd>
+            </div>
+            <div>
+              <dt><TagIcon size={14} /> Condition</dt>
+              <dd>{car.condition}</dd>
+            </div>
+          </dl>
+
+          <div className="sheet-actions">
+            <button type="button" onClick={handleEstimate} className="btn btn-primary">
+              <CalculatorIcon size={15} />
+              <span>Run Price Valuation</span>
+              <ArrowRightIcon size={14} />
+            </button>
+            <Link to="/buy" className="btn btn-outline">
+              Browse Archive
+            </Link>
+          </div>
+
+          <p className="sheet-disclaimer">
+            <InfoIcon size={14} />
+            <span>Sample showcase record without seller details or checkout.</span>
+          </p>
+        </RevealBlock>
       </div>
     </div>
   )
 }
 
 export default CarDetail
-
