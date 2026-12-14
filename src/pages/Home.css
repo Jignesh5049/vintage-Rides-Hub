@@ -286,6 +286,25 @@
   gap: 28px;
 }
 
+.gallery-figure {
+  margin: 0;
+}
+
+.gallery-frame {
+  border: var(--border-w-strong) solid var(--ink);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background-color: var(--surface-alt);
+}
+
+.gallery-caption {
+  margin-top: 12px;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
 /* Lookup Band */
 .lookup-band {
   width: 100%;
