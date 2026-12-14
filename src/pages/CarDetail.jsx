@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react'
 import { useParams, useNavigate, Link } from 'react-router-dom'
 import { useCarContext } from '../context/CarContext'
-import ImageSlot from '../components/ImageSlot'
 import LazyMedia from '../components/LazyMedia'
 import { MaskedLine, RevealBlock } from '../components/Reveal'
 import {
@@ -109,9 +108,6 @@ const CarDetail = () => {
                 />
               </button>
             ))}
-            <div className="thumb-slot-reserved" aria-label="Additional photo slot reserved">
-              <ImageSlot compact ratio="4 / 3" label="Add" />
-            </div>
           </div>
 
           <RevealBlock delay={0.14} y={14} className="detail-notes">
