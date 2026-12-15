@@ -174,7 +174,7 @@ const BookingModal = ({ rental, onClose }) => {
             <div className="estimator-media">
               <LazyMedia
                 src={rental.images?.[0] || ''}
-                alt={rental.name}
+                alt={rental.photoAlt || rental.name}
                 ratio="4 / 3"
                 width="400"
                 height="300"

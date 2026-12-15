@@ -6,7 +6,6 @@ import { getModelYears, parseNonNegativeNumber } from '../utils/vehicle'
 import CarCard from '../components/CarCard'
 import { MaskedLine, RevealBlock, DrawRule } from '../components/Reveal'
 import { PlusIcon, ImageIcon, CheckIcon } from '../components/Icons'
-import fallbackImg from '../assets/garage-banner.jpg'
 import './SellCars.css'
 
 const SellCars = () => {
@@ -49,7 +48,7 @@ const SellCars = () => {
       transmission: formData.transmission,
       color: formData.color.trim() || 'Classic Finish',
       description: formData.description.trim(),
-      images: [formData.imageUrl.trim() || fallbackImg],
+      images: formData.imageUrl.trim() ? [formData.imageUrl.trim()] : [],
       features: ['Portfolio Submission'],
       reviews: []
     }
@@ -78,7 +77,7 @@ const SellCars = () => {
     fuelType: formData.fuelType || 'Petrol',
     transmission: formData.transmission || 'Manual',
     color: formData.color || 'Cream',
-    images: [trimmedImage || fallbackImg]
+    images: trimmedImage ? [trimmedImage] : []
   }
 
   return (
@@ -289,7 +288,7 @@ const SellCars = () => {
                     type="url"
                     value={formData.imageUrl}
                     onChange={handleChange}
-                    placeholder="Optional — uses studio photo if left blank"
+                    placeholder="Optional — leave blank if no vehicle photo is available"
                   />
                 </div>
                 <div className="field span-2">

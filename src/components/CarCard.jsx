@@ -22,7 +22,7 @@ const CarCard = ({ car, index, isRental = false, isPreview = false, onSelect }) 
       <div className="car-card-media">
         <LazyMedia
           src={rawImg}
-          alt={car.name}
+          alt={car.photoAlt || car.name}
           ratio="4 / 3"
           width="400"
           height="300"
