@@ -20,7 +20,7 @@ const Footer = () => {
           </Link>
           <p>
             Portfolio showcase exploring classic Indian automobiles, catalog
-            filtering, and valuation modeling. All listings use sample data.
+            filtering, and valuation modeling. All listings use sample data. Vehicle photos are representative; year, trim and colour may vary.
           </p>
         </div>
 
@@ -38,6 +38,9 @@ const Footer = () => {
             </li>
             <li>
               <Link to="/price-predictor"><CalculatorIcon size={14} /> Valuation</Link>
+            </li>
+            <li>
+              <a href="/assets/cars/credits.html">Vehicle photo credits</a>
             </li>
           </ul>
         </nav>

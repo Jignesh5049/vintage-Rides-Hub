@@ -13,10 +13,8 @@ export const mockCars = [
     transmission: 'Manual',
     color: 'White',
     description: 'Well-maintained Hyundai Creta with excellent fuel efficiency. First owner, full service history.',
-    images: [
-      'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=800&h=600&fit=crop',
-      'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=600&h=400&fit=crop'
-    ],
+    photoAlt: 'Representative photo of Hyundai Creta',
+    images: ['/assets/cars/hyundai-creta.webp'],
     features: ['First Owner', 'Full Service History', 'Sunroof', 'Leather Seats'],
     seller: {
       name: 'Pune Motors',
@@ -39,10 +37,8 @@ export const mockCars = [
     transmission: 'Automatic',
     color: 'Silver',
     description: 'Premium Toyota Innova Crysta with automatic transmission. Perfect family car with spacious interiors.',
-    images: [
-      'https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=800&h=600&fit=crop',
-      'https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=600&h=400&fit=crop'
-    ],
+    photoAlt: 'Representative photo of Toyota Innova Crysta',
+    images: ['/assets/cars/toyota-innova-crysta.webp'],
     features: ['8-Seater', 'Automatic', 'Premium Interior', 'First Owner'],
     seller: {
       name: 'Mumbai Auto',
@@ -65,10 +61,8 @@ export const mockCars = [
     transmission: 'Manual',
     color: 'Blue',
     description: 'Fuel-efficient Maruti Ciaz with premium features. Excellent condition with low mileage.',
-    images: [
-      'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=800&h=600&fit=crop',
-      'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=600&h=400&fit=crop'
-    ],
+    photoAlt: 'Representative photo of Maruti Suzuki Ciaz',
+    images: ['/assets/cars/maruti-ciaz.webp'],
     features: ['Low Mileage', 'Premium Features', 'Excellent Mileage', 'First Owner'],
     seller: {
       name: 'Kochi Motors',
@@ -91,10 +85,8 @@ export const mockCars = [
     transmission: 'Automatic',
     color: 'Black',
     description: 'Luxury BMW 3 Series with powerful diesel engine. Perfect blend of performance and comfort.',
-    images: [
-      'https://images.unsplash.com/photo-1555215695-3004980ad54e?w=800&h=600&fit=crop',
-      'https://images.unsplash.com/photo-1555215695-3004980ad54e?w=600&h=400&fit=crop'
-    ],
+    photoAlt: 'Representative photo of BMW 320d (F30)',
+    images: ['/assets/cars/bmw-320d.webp'],
     features: ['Luxury Interior', 'Powerful Engine', 'Advanced Features', 'Well Maintained'],
     seller: {
       name: 'Kochi Luxury Cars',
@@ -117,10 +109,8 @@ export const mockCars = [
     transmission: 'Automatic',
     color: 'White',
     description: 'Premium Mercedes C-Class with advanced safety features and luxurious interiors.',
-    images: [
-      'https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=800&h=600&fit=crop',
-      'https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=600&h=400&fit=crop'
-    ],
+    photoAlt: 'Representative photo of Mercedes-Benz C 220 CDI (W204)',
+    images: ['/assets/cars/mercedes-c220.webp'],
     features: ['Premium Interiors', 'Advanced Safety', 'Excellent Condition', 'Full Service'],
     seller: {
       name: 'Bangalore Luxury',
@@ -143,10 +133,8 @@ export const mockCars = [
     transmission: 'Automatic',
     color: 'Silver',
     description: 'Popular Honda City with sunroof and automatic transmission. Reliable and efficient.',
-    images: [
-      'https://images.unsplash.com/photo-1590362891991-f776e747a588?w=800&h=600&fit=crop',
-      'https://images.unsplash.com/photo-1590362891991-f776e747a588?w=600&h=400&fit=crop'
-    ],
+    photoAlt: 'Representative photo of Honda City',
+    images: ['/assets/cars/honda-city.webp'],
     features: ['Sunroof', 'Automatic', 'Well Maintained', 'Good Condition'],
     seller: {
       name: 'Kolkata Motors',
@@ -169,10 +157,8 @@ export const mockCars = [
     transmission: 'Manual',
     color: 'Red',
     description: 'Iconic Maruti 800 from the 90s. A piece of Indian automotive history. Perfect for collectors.',
-    images: [
-      'https://images.unsplash.com/photo-1609521263047-f8f205293f24?w=800&h=600&fit=crop',
-      'https://images.unsplash.com/photo-1609521263047-f8f205293f24?w=600&h=400&fit=crop'
-    ],
+    photoAlt: 'Representative photo of Maruti Suzuki 800',
+    images: ['/assets/cars/maruti-800.webp'],
     features: ['Classic Car', 'Well Maintained', 'Legendary Model', 'Collector\'s Item'],
     seller: {
       name: 'Delhi Vintage',
@@ -195,10 +181,8 @@ export const mockCars = [
     transmission: 'Manual',
     color: 'Red',
     description: 'Sporty Maruti Swift with excellent fuel economy. Low mileage, first owner.',
-    images: [
-      'https://images.unsplash.com/photo-1612825173281-9a193378527e?w=800&h=600&fit=crop',
-      'https://images.unsplash.com/photo-1612825173281-9a193378527e?w=600&h=400&fit=crop'
-    ],
+    photoAlt: 'Representative photo of Maruti Suzuki Swift',
+    images: ['/assets/cars/maruti-swift.webp'],
     features: ['Low Mileage', 'Excellent Mileage', 'Sporty Design', 'First Owner'],
     seller: {
       name: 'Jaipur Auto',
@@ -221,10 +205,8 @@ export const mockCars = [
     transmission: 'Manual',
     color: 'Blue',
     description: 'Classic Maruti Zen from the 90s. A true icon of Indian automotive history. Well-maintained collector\'s item.',
-    images: [
-      'https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?w=800&h=600&fit=crop',
-      'https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?w=600&h=400&fit=crop'
-    ],
+    photoAlt: 'Representative photo of Maruti Suzuki Zen',
+    images: ['/assets/cars/maruti-zen.webp'],
     features: ['Classic 90s Car', 'Vintage Icon', 'Original Parts', 'Collector\'s Item'],
     seller: {
       name: 'Retro Rides Delhi',
@@ -247,10 +229,8 @@ export const mockCars = [
     transmission: 'Manual',
     color: 'Black',
     description: 'Legendary Premier Padmini (Fiat 1100). Mumbai\'s iconic taxi turned vintage treasure. Fully restored.',
-    images: [
-      'https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=800&h=600&fit=crop',
-      'https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=600&h=400&fit=crop'
-    ],
+    photoAlt: 'Representative photo of Premier Padmini',
+    images: ['/assets/cars/premier-padmini.webp'],
     features: ['Fully Restored', 'Iconic Model', 'Mumbai Legend', 'Vintage Classic'],
     seller: {
       name: 'Classic Cars Mumbai',
@@ -273,10 +253,8 @@ export const mockCars = [
     transmission: 'Manual',
     color: 'White',
     description: 'Legendary Maruti Gypsy - The ultimate adventure vehicle. Used by Indian Army and adventurers.',
-    images: [
-      'https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=800&h=600&fit=crop',
-      'https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=600&h=400&fit=crop'
-    ],
+    photoAlt: 'Representative photo of Maruti Suzuki Gypsy',
+    images: ['/assets/cars/maruti-gypsy.webp'],
     features: ['4x4 Capability', 'Adventure Ready', 'Legendary SUV', 'Well Maintained'],
     seller: {
       name: 'Adventure Rides Bangalore',
@@ -299,10 +277,8 @@ export const mockCars = [
     transmission: 'Manual',
     color: 'Cream',
     description: 'The King of Indian roads. Hindustan Ambassador - A symbol of Indian automotive heritage.',
-    images: [
-      'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=800&h=600&fit=crop',
-      'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=600&h=400&fit=crop'
-    ],
+    photoAlt: 'Representative photo of Hindustan Ambassador',
+    images: ['/assets/cars/hindustan-ambassador.webp'],
     features: ['Indian Icon', 'Spacious', 'Heritage Car', 'Vintage Classic'],
     seller: {
       name: 'Heritage Motors Kolkata',
@@ -325,10 +301,8 @@ export const mockCars = [
     transmission: 'Manual',
     color: 'Orange',
     description: 'Compact SUV with great fuel efficiency and modern features. Perfect city car.',
-    images: [
-      'https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=800&h=600&fit=crop',
-      'https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=600&h=400&fit=crop'
-    ],
+    photoAlt: 'Representative photo of Maruti Suzuki Vitara Brezza',
+    images: ['/assets/cars/maruti-vitara-brezza.webp'],
     features: ['Compact SUV', 'Fuel Efficient', 'Modern Features', 'First Owner'],
     seller: {
       name: 'Kochi Motors',
@@ -351,10 +325,8 @@ export const mockCars = [
     transmission: 'Manual',
     color: 'White',
     description: 'Versatile Honda WRV with spacious interiors and reliable performance.',
-    images: [
-      'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800&h=600&fit=crop',
-      'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=600&h=400&fit=crop'
-    ],
+    photoAlt: 'Representative photo of Honda WR-V',
+    images: ['/assets/cars/honda-wrv.webp'],
     features: ['Spacious', 'Reliable', 'Good Ground Clearance', 'First Owner'],
     seller: {
       name: 'Kochi Auto',
@@ -377,10 +349,8 @@ export const mockCars = [
     transmission: 'Manual',
     color: 'Grey',
     description: 'German engineering with excellent build quality. Comfortable and reliable sedan.',
-    images: [
-      'https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?w=800&h=600&fit=crop',
-      'https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?w=600&h=400&fit=crop'
-    ],
+    photoAlt: 'Representative photo of Volkswagen Vento',
+    images: ['/assets/cars/volkswagen-vento.webp'],
     features: ['German Build', 'Comfortable', 'Diesel Engine', 'Well Maintained'],
     seller: {
       name: 'Pune Motors',
@@ -403,10 +373,8 @@ export const mockCars = [
     transmission: 'Automatic',
     color: 'Black',
     description: 'Premium sedan with automatic transmission and luxury features.',
-    images: [
-      'https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=800&h=600&fit=crop',
-      'https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=600&h=400&fit=crop'
-    ],
+    photoAlt: 'Representative photo of Hyundai Elantra',
+    images: ['/assets/cars/hyundai-elantra.webp'],
     features: ['Automatic', 'Premium Features', 'Comfortable', 'First Owner'],
     seller: {
       name: 'Bangalore Auto',
@@ -429,10 +397,8 @@ export const mockCars = [
     transmission: 'Manual',
     color: 'Silver',
     description: 'Efficient and reliable Honda Amaze. Perfect for daily commute.',
-    images: [
-      'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=800&h=600&fit=crop',
-      'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=600&h=400&fit=crop'
-    ],
+    photoAlt: 'Representative photo of Honda Amaze',
+    images: ['/assets/cars/honda-amaze.webp'],
     features: ['Fuel Efficient', 'Reliable', 'Spacious Boot', 'First Owner'],
     seller: {
       name: 'Kochi Motors',
@@ -455,10 +421,8 @@ export const mockCars = [
     transmission: 'Manual',
     color: 'White',
     description: 'Crossover SUV with premium features and excellent road presence.',
-    images: [
-      'https://images.unsplash.com/photo-1502877338535-766e1452684a?w=800&h=600&fit=crop',
-      'https://images.unsplash.com/photo-1502877338535-766e1452684a?w=600&h=400&fit=crop'
-    ],
+    photoAlt: 'Representative photo of Maruti Suzuki S-Cross',
+    images: ['/assets/cars/maruti-s-cross.webp'],
     features: ['Crossover', 'Premium Features', 'Good Ground Clearance', 'Second Owner'],
     seller: {
       name: 'Bangalore Motors',
@@ -481,10 +445,8 @@ export const mockCars = [
     transmission: 'Manual',
     color: 'Brown',
     description: 'Rugged and reliable SUV. Perfect for both city and highway driving.',
-    images: [
-      'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800&h=600&fit=crop',
-      'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=600&h=400&fit=crop'
-    ],
+    photoAlt: 'Representative photo of Renault Duster',
+    images: ['/assets/cars/renault-duster.webp'],
     features: ['Rugged Build', 'Reliable', 'Good Performance', 'First Owner'],
     seller: {
       name: 'Kochi Auto',
@@ -507,10 +469,8 @@ export const mockCars = [
     transmission: 'Automatic',
     color: 'White',
     description: 'Premium sedan with automatic transmission. Known for reliability and comfort.',
-    images: [
-      'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=800',
-      'https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?w=800'
-    ],
+    photoAlt: 'Representative photo of Toyota Corolla Altis',
+    images: ['/assets/cars/toyota-corolla-altis.webp'],
     features: ['Automatic', 'Premium Sedan', 'Reliable', 'First Owner'],
     seller: {
       name: 'Mumbai Motors',
@@ -533,10 +493,8 @@ export const mockCars = [
     transmission: 'Automatic',
     color: 'Black',
     description: 'Luxury SUV with commanding presence. Perfect blend of comfort and capability.',
-    images: [
-      'https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=800',
-      'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=800'
-    ],
+    photoAlt: 'Representative photo of Range Rover Evoque',
+    images: ['/assets/cars/range-rover-evoque.webp'],
     features: ['Luxury SUV', 'Powerful Engine', 'Premium Interior', 'First Owner'],
     seller: {
       name: 'Delhi Luxury Cars',
@@ -559,10 +517,8 @@ export const mockCars = [
     transmission: 'Manual',
     color: 'Silver',
     description: 'Budget-friendly CNG car with low running costs. Great for city commute.',
-    images: [
-      'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=800',
-      'https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?w=800'
-    ],
+    photoAlt: 'Representative photo of Maruti Suzuki Wagon R',
+    images: ['/assets/cars/maruti-wagon-r.webp'],
     features: ['CNG', 'Low Running Cost', 'Fuel Efficient', 'First Owner'],
     seller: {
       name: 'Mumbai Auto',
@@ -586,10 +542,8 @@ export const mockRentals = [
     type: 'SUV',
     color: 'White',
     description: 'Premium SUV perfect for family trips and weddings. Fully insured and professionally maintained.',
-    images: [
-      'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=800&h=600&fit=crop',
-      'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=600&h=400&fit=crop'
-    ],
+    photoAlt: 'Representative photo of Hyundai Creta',
+    images: ['/assets/cars/hyundai-creta.webp'],
     features: ['Wedding Ready', 'Family Friendly', 'Fully Insured', 'Professional Driver Available'],
     availability: true,
     location: 'Mumbai, India',
@@ -607,10 +561,8 @@ export const mockRentals = [
     type: 'SUV',
     color: 'Silver',
     description: 'Spacious 8-seater perfect for group travel and events. Available with professional driver.',
-    images: [
-      'https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=800&h=600&fit=crop',
-      'https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=600&h=400&fit=crop'
-    ],
+    photoAlt: 'Representative photo of Toyota Innova Crysta',
+    images: ['/assets/cars/toyota-innova-crysta.webp'],
     features: ['8-Seater', 'Driver Available', 'Fully Insured', 'Event Ready'],
     availability: true,
     location: 'Mumbai, India',
@@ -628,10 +580,8 @@ export const mockRentals = [
     type: 'Sedan',
     color: 'Black',
     description: 'Luxury sedan for special occasions and corporate events. Premium experience guaranteed.',
-    images: [
-      'https://images.unsplash.com/photo-1555215695-3004980ad54e?w=800&h=600&fit=crop',
-      'https://images.unsplash.com/photo-1555215695-3004980ad54e?w=600&h=400&fit=crop'
-    ],
+    photoAlt: 'Representative photo of BMW 320d (F30)',
+    images: ['/assets/cars/bmw-320d.webp'],
     features: ['Luxury', 'Corporate Events', 'Professional Service', 'Full Insurance'],
     availability: true,
     location: 'Kochi, India',
@@ -649,10 +599,8 @@ export const mockRentals = [
     type: 'Sedan',
     color: 'White',
     description: 'Premium Mercedes for weddings and special events. Experience luxury and elegance.',
-    images: [
-      'https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=800&h=600&fit=crop',
-      'https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=600&h=400&fit=crop'
-    ],
+    photoAlt: 'Representative photo of Mercedes-Benz C 220 CDI (W204)',
+    images: ['/assets/cars/mercedes-c220.webp'],
     features: ['Wedding Car', 'Luxury Interior', 'Professional Driver', 'Decorations Available'],
     availability: true,
     location: 'Bangalore, India',
@@ -670,10 +618,8 @@ export const mockRentals = [
     type: 'Sedan',
     color: 'Grey',
     description: 'Executive class sedan for corporate events and VIP transport.',
-    images: [
-      'https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=800&h=600&fit=crop',
-      'https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=600&h=400&fit=crop'
-    ],
+    photoAlt: 'Representative photo of Audi A6 (C7)',
+    images: ['/assets/cars/audi-a6.webp'],
     features: ['Executive Class', 'VIP Service', 'Premium Audio', 'Corporate Ready'],
     availability: true,
     location: 'Mumbai, India',
@@ -691,10 +637,8 @@ export const mockRentals = [
     type: 'Sedan',
     color: 'Blue',
     description: 'Comfortable sedan for daily rentals and short trips.',
-    images: [
-      'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=800&h=600&fit=crop',
-      'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=600&h=400&fit=crop'
-    ],
+    photoAlt: 'Representative photo of Maruti Suzuki Ciaz',
+    images: ['/assets/cars/maruti-ciaz.webp'],
     features: ['Comfortable', 'Fuel Efficient', 'Clean Interior', 'Well Maintained'],
     availability: true,
     location: 'Kochi, India',
@@ -712,10 +656,8 @@ export const mockRentals = [
     type: 'Sedan',
     color: 'Silver',
     description: 'Reliable and comfortable sedan for city travel and short trips.',
-    images: [
-      'https://images.unsplash.com/photo-1590362891991-f776e747a588?w=800&h=600&fit=crop',
-      'https://images.unsplash.com/photo-1590362891991-f776e747a588?w=600&h=400&fit=crop'
-    ],
+    photoAlt: 'Representative photo of Honda City',
+    images: ['/assets/cars/honda-city.webp'],
     features: ['Reliable', 'Comfortable', 'Good Condition', 'City Friendly'],
     availability: true,
     location: 'Kolkata, India',
@@ -733,10 +675,8 @@ export const mockRentals = [
     type: 'Hatchback',
     color: 'Red',
     description: 'Sporty hatchback for fun drives and city exploration.',
-    images: [
-      'https://images.unsplash.com/photo-1612825173281-9a193378527e?w=800&h=600&fit=crop',
-      'https://images.unsplash.com/photo-1612825173281-9a193378527e?w=600&h=400&fit=crop'
-    ],
+    photoAlt: 'Representative photo of Maruti Suzuki Swift',
+    images: ['/assets/cars/maruti-swift.webp'],
     features: ['Sporty', 'Fuel Efficient', 'Easy to Drive', 'Perfect for City'],
     availability: true,
     location: 'Jaipur, India',
@@ -754,10 +694,8 @@ export const mockRentals = [
     type: 'SUV',
     color: 'Orange',
     description: 'Compact SUV perfect for weekend getaways and adventure trips.',
-    images: [
-      'https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=800&h=600&fit=crop',
-      'https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=600&h=400&fit=crop'
-    ],
+    photoAlt: 'Representative photo of Maruti Suzuki Vitara Brezza',
+    images: ['/assets/cars/maruti-vitara-brezza.webp'],
     features: ['Compact SUV', 'Adventure Ready', 'Spacious', 'Modern Features'],
     availability: true,
     location: 'Kochi, India',
@@ -775,10 +713,8 @@ export const mockRentals = [
     type: 'SUV',
     color: 'White',
     description: 'Versatile crossover for family trips and outdoor adventures.',
-    images: [
-      'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800&h=600&fit=crop',
-      'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=600&h=400&fit=crop'
-    ],
+    photoAlt: 'Representative photo of Honda WR-V',
+    images: ['/assets/cars/honda-wrv.webp'],
     features: ['Versatile', 'Family Friendly', 'Good Ground Clearance', 'Spacious'],
     availability: true,
     location: 'Kochi, India',
@@ -796,10 +732,8 @@ export const mockRentals = [
     type: 'Sedan',
     color: 'Black',
     description: 'Premium sedan for comfortable long-distance travel.',
-    images: [
-      'https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=800&h=600&fit=crop',
-      'https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=600&h=400&fit=crop'
-    ],
+    photoAlt: 'Representative photo of Hyundai Elantra',
+    images: ['/assets/cars/hyundai-elantra.webp'],
     features: ['Premium Sedan', 'Comfortable', 'Long Distance', 'Automatic'],
     availability: true,
     location: 'Bangalore, India',
@@ -817,10 +751,8 @@ export const mockRentals = [
     type: 'Sedan',
     color: 'Silver',
     description: 'Efficient sedan for daily use and budget-friendly rentals.',
-    images: [
-      'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=800&h=600&fit=crop',
-      'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=600&h=400&fit=crop'
-    ],
+    photoAlt: 'Representative photo of Honda Amaze',
+    images: ['/assets/cars/honda-amaze.webp'],
     features: ['Fuel Efficient', 'Budget Friendly', 'Reliable', 'Spacious Boot'],
     availability: true,
     location: 'Kochi, India',
@@ -838,10 +770,8 @@ export const mockRentals = [
     type: 'SUV',
     color: 'White',
     description: 'Crossover SUV for versatile travel needs.',
-    images: [
-      'https://images.unsplash.com/photo-1502877338535-766e1452684a?w=800&h=600&fit=crop',
-      'https://images.unsplash.com/photo-1502877338535-766e1452684a?w=600&h=400&fit=crop'
-    ],
+    photoAlt: 'Representative photo of Maruti Suzuki S-Cross',
+    images: ['/assets/cars/maruti-s-cross.webp'],
     features: ['Crossover', 'Versatile', 'Comfortable', 'Good Features'],
     availability: true,
     location: 'Bangalore, India',
@@ -859,10 +789,8 @@ export const mockRentals = [
     type: 'SUV',
     color: 'Brown',
     description: 'Rugged SUV for adventure trips and off-road experiences.',
-    images: [
-      'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800&h=600&fit=crop',
-      'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=600&h=400&fit=crop'
-    ],
+    photoAlt: 'Representative photo of Renault Duster',
+    images: ['/assets/cars/renault-duster.webp'],
     features: ['Rugged', 'Off-Road Capable', 'Reliable', 'Adventure Ready'],
     availability: true,
     location: 'Kochi, India',
@@ -880,10 +808,8 @@ export const mockRentals = [
     type: 'Sedan',
     color: 'White',
     description: 'Premium sedan for business travel and special occasions.',
-    images: [
-      'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=800&h=600&fit=crop',
-      'https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?w=600&h=400&fit=crop'
-    ],
+    photoAlt: 'Representative photo of Toyota Corolla Altis',
+    images: ['/assets/cars/toyota-corolla-altis.webp'],
     features: ['Premium', 'Business Class', 'Reliable', 'Comfortable'],
     availability: true,
     location: 'Mumbai, India',
@@ -901,10 +827,8 @@ export const mockRentals = [
     type: 'SUV',
     color: 'Black',
     description: 'Ultimate luxury SUV for VIP events and premium experiences.',
-    images: [
-      'https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=800&h=600&fit=crop',
-      'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=600&h=400&fit=crop'
-    ],
+    photoAlt: 'Representative photo of Range Rover Evoque',
+    images: ['/assets/cars/range-rover-evoque.webp'],
     features: ['Ultimate Luxury', 'VIP Service', 'Premium Experience', 'Professional Driver'],
     availability: true,
     location: 'Delhi, India',

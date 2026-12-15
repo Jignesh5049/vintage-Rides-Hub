@@ -78,7 +78,7 @@ const CarDetail = () => {
           <RevealBlock immediate y={14} className="gallery-stage">
             <LazyMedia
               src={activeUrl}
-              alt={car.name}
+              alt={car.photoAlt || car.name}
               ratio="16 / 10"
               width="960"
               height="600"
@@ -99,7 +99,7 @@ const CarDetail = () => {
               >
                 <LazyMedia
                   src={img}
-                  alt={`${car.name} view ${idx + 1}`}
+                  alt={`${car.photoAlt || car.name} — view ${idx + 1}`}
                   ratio="4 / 3"
                   width="120"
                   height="90"
