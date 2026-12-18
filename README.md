@@ -10,7 +10,7 @@
 
 **A modern car marketplace platform for buying, selling, renting, and AI-powered price estimation**
 
-[Features](#-features) • [Tech Stack](#-tech-stack) • [Setup](#-quick-start) • [API](#-api-endpoints) • [Contributing](#-contributing)
+[Tech Stack](#-tech-stack) • [Setup](#-quick-start) • [Contributing](#-contributing)
 
 </div>
 
@@ -28,34 +28,6 @@ The project combines a responsive React frontend with a Flask API backend and a 
 - Modern responsive interface with animations
 - Environment-variable driven runtime configuration
 - Public-repo ready secret management approach
-
----
-
-## Features
-
-### For Buyers
-
-| Feature | Description |
-|---------|-------------|
-| Search & Filters | Find cars by brand, model, fuel type, transmission, and more |
-| Car Detail View | Inspect specs, images, and listing details |
-| Responsive UI | Optimized layout for desktop, tablet, and mobile |
-
-### For Sellers and Renters
-
-| Feature | Description |
-|---------|-------------|
-| Sell Listing Flow | Submit vehicle details via form-driven UI |
-| Rental Listings | Browse and engage with rental inventory |
-| Booking Modal | Interactive booking and inquiry experience |
-
-### AI Price Predictor
-
-| Feature | Description |
-|---------|-------------|
-| ML Prediction API | Flask endpoint for valuation predictions |
-| Dynamic Dropdown Data | Brands/models/fuel/transmission sourced from dataset |
-| Model Artifacts | Supports persisted model, encoders, scaler, and metadata |
 
 ---
 
@@ -165,32 +137,6 @@ Vinatge Rides Hub/
 
 ---
 
-## API Endpoints
-
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| GET | `/api/health` | Service health check |
-| POST | `/api/predict` | Predict vehicle price |
-| GET | `/api/brands` | Get available brands |
-| GET | `/api/models/<brand>` | Get models for selected brand |
-| GET | `/api/fuel-types` | Get available fuel types |
-| GET | `/api/transmissions` | Get available transmission types |
-
-Example prediction request:
-
-```json
-{
-  "brand": "Ford",
-  "model": "Mustang",
-  "model_year": 1967,
-  "milage": "45000",
-  "fuel_type": "Gasoline",
-  "transmission": "Manual"
-}
-```
-
----
-
 ## Security Checklist
 
 ✅ Environment-variable based configuration  
@@ -218,19 +164,6 @@ python app.py
 ```bash
 npm run build
 ```
-
----
-
-## Environment Variables
-
-| Variable | Required | Description |
-|----------|----------|-------------|
-| `VITE_BACKEND_URL` | Yes | Frontend target backend URL |
-| `VITE_DEV_PORT` | No | Frontend dev server port |
-| `VITE_DEV_OPEN` | No | Open browser automatically on dev start |
-| `FLASK_PORT` | No | Backend API port |
-| `FLASK_DEBUG` | No | Backend debug mode |
-| `CORS_ORIGINS` | Yes | Allowed frontend origins for CORS |
 
 ---
 
