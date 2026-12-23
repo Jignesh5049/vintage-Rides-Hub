@@ -1,4 +1,5 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
+import { createPortal } from 'react-dom'
 import fallbackImg from '../assets/garage-banner.jpg'
 import './BookingModal.css'
 
@@ -9,19 +10,105 @@ const EVENT_PRESETS = [
   { id: 'tour', label: 'Extended Tour', defaultDays: 7 }
 ]
 
+const FOCUSABLE_SELECTOR = [
+  'a[href]',
+  'button:not([disabled])',
+  'input:not([disabled]):not([type="hidden"])',
+  'select:not([disabled])',
+  'textarea:not([disabled])',
+  '[tabindex]:not([tabindex="-1"])'
+].join(', ')
+
 const BookingModal = ({ rental, onClose }) => {
   const [days, setDays] = useState(2)
   const [eventType, setEventType] = useState('weekend')
   const [includeChauffeur, setIncludeChauffeur] = useState(false)
   const [imgSrc, setImgSrc] = useState(rental.images?.[0] || fallbackImg)
 
+  const dialogRef = useRef(null)
+  const closeButtonRef = useRef(null)
+  const onCloseRef = useRef(onClose)
+
   useEffect(() => {
-    const onKeyDown = (e) => {
-      if (e.key === 'Escape') onClose()
-    }
-    window.addEventListener('keydown', onKeyDown)
-    return () => window.removeEventListener('keydown', onKeyDown)
+    onCloseRef.current = onClose
   }, [onClose])
+
+  useEffect(() => {
+    const previouslyFocused =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null
+    const rootEl = document.getElementById('root')
+    const hadInert = rootEl ? rootEl.hasAttribute('inert') : false
+    const previousAriaHidden = rootEl ? rootEl.getAttribute('aria-hidden') : null
+    const previousOverflow = document.body.style.overflow
+
+    if (rootEl) {
+      rootEl.setAttribute('inert', '')
+      rootEl.setAttribute('aria-hidden', 'true')
+    }
+    document.body.style.overflow = 'hidden'
+
+    const focusTarget = closeButtonRef.current || dialogRef.current
+    focusTarget?.focus({ preventScroll: true })
+
+    const getFocusableElements = () => {
+      if (!dialogRef.current) return []
+      return Array.from(dialogRef.current.querySelectorAll(FOCUSABLE_SELECTOR)).filter(
+        (el) => el.offsetParent !== null || el === document.activeElement
+      )
+    }
+
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        e.preventDefault()
+        e.stopPropagation()
+        onCloseRef.current()
+        return
+      }
+
+      if (e.key !== 'Tab') return
+
+      const focusable = getFocusableElements()
+      if (focusable.length === 0) {
+        e.preventDefault()
+        dialogRef.current?.focus()
+        return
+      }
+
+      const first = focusable[0]
+      const last = focusable[focusable.length - 1]
+      const active = document.activeElement
+
+      if (e.shiftKey) {
+        if (!dialogRef.current?.contains(active) || active === first || active === dialogRef.current) {
+          e.preventDefault()
+          last.focus()
+        }
+      } else if (!dialogRef.current?.contains(active) || active === last) {
+        e.preventDefault()
+        first.focus()
+      }
+    }
+
+    document.addEventListener('keydown', handleKeyDown, true)
+
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown, true)
+      document.body.style.overflow = previousOverflow
+      if (rootEl) {
+        if (!hadInert) {
+          rootEl.removeAttribute('inert')
+        }
+        if (previousAriaHidden === null) {
+          rootEl.removeAttribute('aria-hidden')
+        } else {
+          rootEl.setAttribute('aria-hidden', previousAriaHidden)
+        }
+      }
+      if (previouslyFocused && previouslyFocused.isConnected) {
+        previouslyFocused.focus({ preventScroll: true })
+      }
+    }
+  }, [])
 
   const validDays = Math.max(1, Math.min(60, Number(days) || 1))
   const fullWeeks = Math.floor(validDays / 7)
@@ -37,15 +124,32 @@ const BookingModal = ({ rental, onClose }) => {
     setDays(preset.defaultDays)
   }
 
-  return (
-    <div className="modal-backdrop" onClick={onClose} role="dialog" aria-modal="true" aria-labelledby="estimator-title">
-      <div className="estimator-dialog" onClick={(e) => e.stopPropagation()}>
+  return createPortal(
+    <div
+      className="modal-backdrop"
+      onClick={onClose}
+    >
+      <div
+        ref={dialogRef}
+        className="estimator-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="estimator-title"
+        tabIndex={-1}
+        onClick={(e) => e.stopPropagation()}
+      >
         <div className="estimator-head">
           <div>
             <span className="eyebrow eyebrow-light">Interactive Rate Calculator</span>
             <h2 id="estimator-title">{rental.name}</h2>
           </div>
-          <button type="button" className="estimator-close" onClick={onClose} aria-label="Close estimator">
+          <button
+            ref={closeButtonRef}
+            type="button"
+            className="estimator-close"
+            onClick={onClose}
+            aria-label="Close estimator"
+          >
             ×
           </button>
         </div>
@@ -55,7 +159,13 @@ const BookingModal = ({ rental, onClose }) => {
             <img
               src={imgSrc}
               alt={rental.name}
-              onError={() => setImgSrc(fallbackImg)}
+              onError={(e) => {
+                if (imgSrc !== fallbackImg) {
+                  setImgSrc(fallbackImg)
+                } else {
+                  e.currentTarget.onerror = null
+                }
+              }}
             />
             <div className="estimator-preview-meta mono">
               <span>{rental.year}</span>
@@ -154,7 +264,8 @@ const BookingModal = ({ rental, onClose }) => {
           </div>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   )
 }
 

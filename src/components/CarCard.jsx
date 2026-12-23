@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import fallbackImg from '../assets/garage-banner.jpg'
 import './CarCard.css'
 
-const CarCard = ({ car, index, isRental = false, onSelect }) => {
+const CarCard = ({ car, index, isRental = false, isPreview = false, onSelect }) => {
   const primaryImg = car.images?.[0] || fallbackImg
   const [imgSrc, setImgSrc] = useState(primaryImg)
   const lotLabel = typeof index === 'number' ? `LOT ${String(index + 1).padStart(2, '0')}` : null
@@ -72,15 +72,29 @@ const CarCard = ({ car, index, isRental = false, onSelect }) => {
             )}
           </div>
           <span className="car-card-action mono">
-            {isRental ? 'Estimate' : 'Inspect'}
-            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
-              <path d="M2 8h11M9 4l4 4-4 4" />
-            </svg>
+            {isPreview ? (
+              'Preview'
+            ) : (
+              <>
+                {isRental ? 'Estimate' : 'Inspect'}
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+                  <path d="M2 8h11M9 4l4 4-4 4" />
+                </svg>
+              </>
+            )}
           </span>
         </div>
       </div>
     </>
   )
+
+  if (isPreview) {
+    return (
+      <article className="car-card car-card-preview" aria-label="Listing preview">
+        {cardInner}
+      </article>
+    )
+  }
 
   if (isRental && onSelect) {
     return (

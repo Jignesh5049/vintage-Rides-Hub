@@ -1,6 +1,7 @@
 import { useState, useEffect, useMemo } from 'react'
 import { useLocation } from 'react-router-dom'
 import { mockCars, brands as fallbackBrands, fuelTypes as fallbackFuels, transmissions as fallbackTrans } from '../data/mockData'
+import { estimateLocally, formatLakhs, getModelYears } from '../utils/vehicle'
 import './PricePredictor.css'
 
 const BACKEND_URL = (import.meta.env.VITE_BACKEND_URL || 'http://localhost:5000').replace(/\/$/, '')
@@ -11,83 +12,6 @@ const LOCATIONS = [
   'Kolkata', 'Hyderabad', 'Ahmedabad', 'Kochi', 'Jaipur', 'Coimbatore'
 ]
 const OWNER_TYPES = ['First', 'Second', 'Third', 'Fourth & Above']
-
-const BRAND_BASE_VALUE = {
-  'Mercedes-Benz': 3800000,
-  'Land Rover': 4500000,
-  BMW: 3400000,
-  Audi: 3600000,
-  Toyota: 1650000,
-  Hyundai: 1150000,
-  Honda: 1100000,
-  Volkswagen: 1050000,
-  Mahindra: 1250000,
-  Tata: 950000,
-  Renault: 900000,
-  Ford: 950000,
-  Nissan: 900000,
-  Maruti: 650000,
-  Premier: 340000,
-  Hindustan: 380000
-}
-
-function formatLakhs(amount) {
-  if (!Number.isFinite(amount)) return ''
-  if (amount >= 10000000) return `₹${(amount / 10000000).toFixed(2)} Cr`
-  return `₹${(amount / 100000).toFixed(2)} Lakh`
-}
-
-function estimateLocally(data) {
-  const currentYear = new Date().getFullYear()
-  const year = parseInt(data.year, 10) || 2015
-  const age = Math.max(0, currentYear - year)
-  const km = Math.max(0, parseFloat(data.mileage) || 40000)
-
-  const base = BRAND_BASE_VALUE[data.brand] || 900000
-
-  // Vintage classics appreciate slightly once past 25 years
-  let ageFactor
-  let eraLabel
-  if (age >= 25) {
-    ageFactor = 0.42 + Math.min(0.28, (age - 25) * 0.015)
-    eraLabel = 'Heritage / Collector Floor'
-  } else {
-    ageFactor = Math.max(0.22, Math.pow(0.905, age))
-    eraLabel = `Age Depreciation (${age} yrs)`
-  }
-
-  const kmPenalty = Math.max(0.58, 1 - km / 280000)
-  const fuelFactor =
-    data.fuelType === 'Diesel' ? 1.07
-      : data.fuelType === 'Electric' ? 1.12
-        : data.fuelType === 'CNG' ? 0.96
-          : 1.0
-
-  const transFactor = data.transmission === 'Automatic' ? 1.1 : 1.0
-
-  const ownerFactor =
-    data.ownerType === 'First' ? 1.05
-      : data.ownerType === 'Second' ? 0.96
-        : data.ownerType === 'Third' ? 0.87
-          : 0.78
-
-  const raw = base * ageFactor * kmPenalty * fuelFactor * transFactor * ownerFactor
-  const rounded = Math.max(75000, Math.round(raw / 5000) * 5000)
-
-  return {
-    price: rounded,
-    low: Math.round((rounded * 0.92) / 5000) * 5000,
-    high: Math.round((rounded * 1.08) / 5000) * 5000,
-    source: 'demo',
-    factors: [
-      { label: 'Marque baseline', value: formatLakhs(base) },
-      { label: eraLabel, value: `×${ageFactor.toFixed(2)}` },
-      { label: `Odometer (${km.toLocaleString('en-IN')} km)`, value: `×${kmPenalty.toFixed(2)}` },
-      { label: `Powertrain (${data.fuelType} / ${data.transmission})`, value: `×${(fuelFactor * transFactor).toFixed(2)}` },
-      { label: `Ownership (${data.ownerType})`, value: `×${ownerFactor.toFixed(2)}` }
-    ]
-  }
-}
 
 const fetchWithTimeout = (url, options = {}, timeoutMs = 2200) => {
   const controller = new AbortController()
@@ -268,13 +192,19 @@ const PricePredictor = () => {
     setIsCalculating(false)
   }
 
-  const currentYear = new Date().getFullYear()
-  const years = Array.from({ length: 50 }, (_, i) => currentYear - i)
+  const years = useMemo(
+    () => getModelYears(prefill?.year ? [prefill.year] : []),
+    [prefill?.year]
+  )
   const isValid =
     formData.brand &&
     formData.model &&
     formData.year &&
-    formData.mileage &&
+    formData.mileage !== '' &&
+    formData.mileage !== null &&
+    formData.mileage !== undefined &&
+    Number.isFinite(Number(formData.mileage)) &&
+    Number(formData.mileage) >= 0 &&
     formData.fuelType &&
     formData.transmission
 
