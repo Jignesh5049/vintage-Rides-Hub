@@ -1,4 +1,5 @@
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
+import { useEffect } from 'react'
+import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import { CarProvider } from './context/CarContext'
 import Header from './components/Header'
 import Footer from './components/Footer'
@@ -8,28 +9,33 @@ import SellCars from './pages/SellCars'
 import RentCars from './pages/RentCars'
 import CarDetail from './pages/CarDetail'
 import PricePredictor from './pages/PricePredictor'
-import Contact from './pages/Contact'
-import Login from './pages/Login'
-import Signup from './pages/Signup'
 import './App.css'
+
+function ScrollToTop() {
+  const { pathname } = useLocation()
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [pathname])
+  return null
+}
 
 function App() {
   return (
     <CarProvider>
       <Router>
-        <div className="App">
+        <ScrollToTop />
+        <div className="app-shell">
           <Header />
-          <main>
+          <main className="app-main">
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/buy" element={<BuyCars />} />
               <Route path="/sell" element={<SellCars />} />
               <Route path="/rent" element={<RentCars />} />
+              <Route path="/rentals" element={<Navigate to="/rent" replace />} />
               <Route path="/car/:id" element={<CarDetail />} />
               <Route path="/price-predictor" element={<PricePredictor />} />
-              <Route path="/contact" element={<Contact />} />
-              <Route path="/login" element={<Login />} />
-              <Route path="/signup" element={<Signup />} />
+              <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
           </main>
           <Footer />
@@ -40,4 +46,3 @@ function App() {
 }
 
 export default App
-

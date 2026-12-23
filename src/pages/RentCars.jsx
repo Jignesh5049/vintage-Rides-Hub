@@ -1,126 +1,80 @@
-import { useState } from 'react'
-import { motion } from 'framer-motion'
+import { useState, useMemo } from 'react'
 import { useCarContext } from '../context/CarContext'
+import CarCard from '../components/CarCard'
 import BookingModal from '../components/BookingModal'
 import './RentCars.css'
 
 const RentCars = () => {
   const { rentals } = useCarContext()
+  const [selectedType, setSelectedType] = useState('All')
   const [selectedRental, setSelectedRental] = useState(null)
-  const [showBookingModal, setShowBookingModal] = useState(false)
 
-  const handleBookNow = (rental) => {
-    setSelectedRental(rental)
-    setShowBookingModal(true)
-  }
+  const types = useMemo(() => {
+    const unique = Array.from(new Set(rentals.map((r) => r.type)))
+    return ['All', ...unique]
+  }, [rentals])
+
+  const visibleRentals = useMemo(() => {
+    if (selectedType === 'All') return rentals
+    return rentals.filter((r) => r.type === selectedType)
+  }, [rentals, selectedType])
 
   return (
-    <div className="rent-cars">
-      <div className="page-header">
-        <div className="container">
-          <h1>Rent Vintage Cars</h1>
-          <p>Make your special occasion unforgettable with our classic car rentals</p>
+    <div className="rentals-page">
+      <header className="editorial-header">
+        <div className="container editorial-header-inner">
+          <div>
+            <span className="eyebrow eyebrow-light">Event &amp; Touring Fleet</span>
+            <h1>
+              Classic <em>Rentals</em>
+            </h1>
+          </div>
+          <p>
+            Select any vehicle to launch the interactive rate calculator —
+            explore daily, weekly bundle, and chauffeur cost breakdowns in INR.
+          </p>
         </div>
-      </div>
+      </header>
 
-      <div className="container">
-        <div className="rental-info-section">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="info-card"
-          >
-            <h3>Why Rent from Us?</h3>
-            <ul>
-              <li><span className="check-icon"></span> Fully insured vehicles</li>
-              <li><span className="check-icon"></span> Professional drivers available</li>
-              <li><span className="check-icon"></span> Perfect for weddings, photo shoots, and events</li>
-              <li><span className="check-icon"></span> Flexible rental periods</li>
-              <li><span className="check-icon"></span> Competitive pricing</li>
-            </ul>
-          </motion.div>
+      <div className="container rentals-body">
+        <div className="rentals-toolbar">
+          <div className="type-tabs" role="tablist" aria-label="Filter rentals by body style">
+            {types.map((type) => (
+              <button
+                key={type}
+                type="button"
+                role="tab"
+                aria-selected={selectedType === type}
+                className={`type-tab mono ${selectedType === type ? 'is-active' : ''}`}
+                onClick={() => setSelectedType(type)}
+              >
+                {type}
+              </button>
+            ))}
+          </div>
+
+          <span className="rentals-count mono">
+            {visibleRentals.length} available
+          </span>
         </div>
 
         <div className="rentals-grid">
-          {rentals.map((rental, index) => (
-            <motion.div
+          {visibleRentals.map((rental, index) => (
+            <CarCard
               key={rental.id}
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: index * 0.1 }}
-              whileHover={{ y: -10 }}
-              className="rental-card"
-            >
-              <div className="rental-image">
-                <img src={rental.images[0]} alt={rental.name} />
-                <div className={`rental-badge ${rental.availability ? 'available' : 'unavailable'}`}>
-                  {rental.availability ? 'Available' : 'Unavailable'}
-                </div>
-              </div>
-              <div className="rental-info">
-                <h3>{rental.name}</h3>
-                <div className="rental-details">
-                  <span>{rental.year}</span>
-                  <span>•</span>
-                  <span>{rental.type}</span>
-                  <span>•</span>
-                  <span>{rental.color}</span>
-                </div>
-                <p className="rental-description">{rental.description}</p>
-                <div className="rental-features">
-                  {rental.features.map((feature, idx) => (
-                    <span key={idx} className="feature-tag">{feature}</span>
-                  ))}
-                </div>
-                <div className="rental-rates">
-                  <div className="rate-item">
-                    <span className="rate-label">Daily Rate</span>
-                    <span className="rate-value">₹{rental.dailyRate}/day</span>
-                  </div>
-                  <div className="rate-item">
-                    <span className="rate-label">Weekly Rate</span>
-                    <span className="rate-value">₹{rental.weeklyRate}/week</span>
-                  </div>
-                </div>
-                <div className="rental-location">
-                  <span className="location-icon-small"></span> {rental.location}
-                </div>
-                {rental.reviews.length > 0 && (
-                  <div className="rental-reviews-preview">
-                    <div className="rating">
-                      {'★'.repeat(Math.round(rental.reviews.reduce((acc, r) => acc + r.rating, 0) / rental.reviews.length))}
-                    </div>
-                    <span>{rental.reviews.length} review{rental.reviews.length !== 1 ? 's' : ''}</span>
-                  </div>
-                )}
-                <button
-                  onClick={() => handleBookNow(rental)}
-                  className="btn btn-primary"
-                  disabled={!rental.availability}
-                >
-                  {rental.availability ? 'Book Now' : 'Unavailable'}
-                </button>
-              </div>
-            </motion.div>
+              car={rental}
+              index={index}
+              isRental
+              onSelect={setSelectedRental}
+            />
           ))}
         </div>
-
-        {rentals.length === 0 && (
-          <div className="no-rentals">
-            <p>No rental cars available at the moment.</p>
-            <p>Check back soon for new listings!</p>
-          </div>
-        )}
       </div>
 
-      {showBookingModal && selectedRental && (
+      {selectedRental && (
         <BookingModal
           rental={selectedRental}
-          onClose={() => {
-            setShowBookingModal(false)
-            setSelectedRental(null)
-          }}
+          onClose={() => setSelectedRental(null)}
         />
       )}
     </div>
@@ -128,4 +82,3 @@ const RentCars = () => {
 }
 
 export default RentCars
-
