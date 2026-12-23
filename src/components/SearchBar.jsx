@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useCarContext } from '../context/CarContext'
+import { SearchIcon } from './Icons'
 import './SearchBar.css'
 
 const SearchBar = () => {
@@ -10,27 +11,31 @@ const SearchBar = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault()
-    if (query.trim()) {
-      setSearchQuery(query)
-      navigate('/buy')
-    }
+    setSearchQuery(query.trim())
+    navigate('/buy')
   }
 
   return (
-    <form className="search-bar" onSubmit={handleSubmit}>
+    <form className="archive-search" onSubmit={handleSubmit} role="search">
+      <span className="archive-search-icon" aria-hidden="true">
+        <SearchIcon size={17} />
+      </span>
+      <label htmlFor="hero-search-input" className="sr-only">
+        Search vehicles
+      </label>
       <input
+        id="hero-search-input"
         type="text"
-        placeholder="Search for vintage cars, brands, models..."
+        placeholder="Ambassador, Creta, 1988..."
         value={query}
         onChange={(e) => setQuery(e.target.value)}
-        className="search-input"
+        className="archive-search-input"
       />
-      <button type="submit" className="search-button">
-        Search
+      <button type="submit" className="btn btn-primary archive-search-btn">
+        Find Car
       </button>
     </form>
   )
 }
 
 export default SearchBar
-

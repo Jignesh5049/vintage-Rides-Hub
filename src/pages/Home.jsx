@@ -1,302 +1,349 @@
-import { motion } from 'framer-motion'
+import { useState, useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { useCarContext } from '../context/CarContext'
+import { useSmoothScroll } from '../components/SmoothScroll'
 import SearchBar from '../components/SearchBar'
-import AnimatedCarCard from '../components/AnimatedCarCard'
-import AnimatedCounter from '../components/AnimatedCounter'
-import FloatingParticles from '../components/FloatingParticles'
-import GlowButton from '../components/GlowButton'
+import CarCard from '../components/CarCard'
+import ImageSlot from '../components/ImageSlot'
+import LazyMedia from '../components/LazyMedia'
+import { MaskedLine, RevealBlock, DrawRule } from '../components/Reveal'
+import { ArrowRightIcon, ArrowDownIcon, CompassIcon, CalculatorIcon, LayersIcon } from '../components/Icons'
+import heroImage from '../assets/hero-vintage.jpg'
+import garageImage from '../assets/garage-banner.jpg'
 import './Home.css'
+
+const STORY_STEPS = [
+  {
+    id: 'icons',
+    index: '01',
+    label: 'Indian Icons',
+    title: 'Everyday legends preserved in one calm catalog.',
+    body: 'From the 1988 Premier Padmini to the Hindustan Ambassador and Maruti Gypsy, each entry focuses on verifiable core specs instead of cluttered sales noise.',
+    icon: CompassIcon,
+    caption: 'Plate 01 — Classic Sedan Study'
+  },
+  {
+    id: 'plates',
+    index: '02',
+    label: 'Reserved Plates',
+    title: 'Built with quiet space for your own photography.',
+    body: 'Every media frame locks its aspect ratio ahead of time, so you can drop in restoration shots or cockpit details later with zero layout shift.',
+    icon: LayersIcon,
+    caption: 'Plate 02 — Reserved Editorial Frame'
+  },
+  {
+    id: 'valuation',
+    index: '03',
+    label: 'Valuation Studio',
+    title: 'Transparent INR estimates, factor by factor.',
+    body: 'Run depreciation curves across age, odometer, fuel, transmission, and ownership. Connects to the local Flask ML API when available or falls back smoothly to an offline reference model.',
+    icon: CalculatorIcon,
+    caption: 'Plate 03 — Garage Restoration Study',
+    cta: { to: '/price-predictor', label: 'Open Valuation' }
+  }
+]
 
 const Home = () => {
   const { cars, rentals } = useCarContext()
-  const featuredCars = cars.slice(0, 6)
+  const { scrollTo } = useSmoothScroll()
+  const [activeStep, setActiveStep] = useState(0)
+  const stepRefs = useRef([])
+
+  useEffect(() => {
+    const nodes = stepRefs.current.filter(Boolean)
+    if (!nodes.length || typeof IntersectionObserver === 'undefined') return
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const idx = Number(entry.target.dataset.stepIndex)
+            if (!Number.isNaN(idx)) setActiveStep(idx)
+          }
+        })
+      },
+      { rootMargin: '-38% 0px -38% 0px', threshold: 0.1 }
+    )
+
+    nodes.forEach((node) => observer.observe(node))
+    return () => observer.disconnect()
+  }, [])
+
+  const vintageShowcase = [...cars]
+    .sort((a, b) => a.year - b.year)
+    .slice(0, 3)
+
   const featuredRentals = rentals.slice(0, 3)
 
-  const staggerContainer = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: { staggerChildren: 0.15 }
-    }
-  }
-
-  const fadeInUp = {
-    hidden: { opacity: 0, y: 40 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: "easeOut" } }
-  }
-
   return (
-    <div className="home">
-      {/* Hero Section */}
-      <section className="hero">
-        <FloatingParticles />
-        <div className="hero-overlay"></div>
-
-        <motion.div
-          className="hero-content"
-          initial="hidden"
-          animate="visible"
-          variants={staggerContainer}
-        >
-          <motion.div variants={fadeInUp} className="hero-badge">
-            <span className="badge-icon">★</span>
-            India's Trusted Vintage Car Marketplace
-          </motion.div>
-
-          <motion.div variants={fadeInUp} className="hero-text">
-            <h1>
-              Discover Timeless
-              <span className="gradient-text">Classic Automobiles</span>
+    <div className="home-page">
+      {/* Opening Hero — Masked Text Reveal + Curved Easing */}
+      <section className="hero-band">
+        <div className="container hero-grid">
+          <div className="hero-copy">
+            <RevealBlock immediate delay={0.05} y={10} className="eyebrow eyebrow-light">
+              Motor Archive · India
+            </RevealBlock>
+            <h1 className="hero-title">
+              <MaskedLine immediate delay={0.12}>Timeless iron,</MaskedLine>
+              <MaskedLine immediate delay={0.22}>
+                <em>indexed</em> cleanly.
+              </MaskedLine>
             </h1>
-            <p>
-              Explore our curated collection of pre-owned vehicles. From everyday
-              sedans to rare vintage classics, find your perfect ride with complete
-              transparency and trusted seller verification.
-            </p>
-          </motion.div>
+            <RevealBlock as="p" immediate delay={0.34} y={14} className="hero-lead">
+              A quiet portfolio archive of classic Indian rides, rental rate
+              estimation, and transparent INR valuation.
+            </RevealBlock>
+            <RevealBlock immediate delay={0.44} y={14} className="hero-actions">
+              <Link to="/buy" className="btn btn-primary">
+                <span>Browse Archive</span>
+                <ArrowRightIcon size={15} />
+              </Link>
+              <a href="#story" className="btn btn-outline-light">
+                <span>Read Story</span>
+                <ArrowDownIcon size={15} />
+              </a>
+            </RevealBlock>
+          </div>
 
-          <motion.div variants={fadeInUp} className="hero-buttons">
-            <Link to="/buy">
-              <GlowButton variant="primary" size="large">
-                Browse Collection
-              </GlowButton>
-            </Link>
-            <Link to="/sell">
-              <GlowButton variant="outline" size="large">
-                Sell Your Car
-              </GlowButton>
-            </Link>
-          </motion.div>
-
-          <motion.div variants={fadeInUp} className="hero-stats">
-            <div className="stat-item">
-              <span className="stat-number">
-                <AnimatedCounter end={500} suffix="+" />
-              </span>
-              <span className="stat-label">Premium Vehicles</span>
+          <RevealBlock as="figure" immediate delay={0.2} y={18} className="hero-plate">
+            <div className="plate-frame plate-frame-dark">
+              <LazyMedia
+                src={heroImage}
+                alt="Classic cream and vermilion sedan beside a teal Art Deco facade"
+                ratio="16 / 11"
+                width="1200"
+                height="825"
+                loading="eager"
+                fetchPriority="high"
+                placeholderTone="dark"
+                placeholderLabel="Heritage Plate"
+              />
             </div>
-            <div className="stat-item">
-              <span className="stat-number">
-                <AnimatedCounter end={150} suffix="+" />
+            <figcaption className="plate-caption mono">
+              <span>Heritage Study</span>
+              <span className="caption-swatches" aria-hidden="true">
+                <i className="sw-petrol" />
+                <i className="sw-ochre" />
+                <i className="sw-vermilion" />
               </span>
-              <span className="stat-label">Verified Dealers</span>
-            </div>
-            <div className="stat-item">
-              <span className="stat-number">
-                <AnimatedCounter end={10} suffix="K+" />
-              </span>
-              <span className="stat-label">Happy Customers</span>
-            </div>
-            <div className="stat-item">
-              <span className="stat-number">
-                <AnimatedCounter end={25} suffix="+" />
-              </span>
-              <span className="stat-label">Cities Covered</span>
-            </div>
-          </motion.div>
-        </motion.div>
-
-        <motion.div
-          className="hero-search"
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.8 }}
-        >
-          <SearchBar />
-        </motion.div>
+            </figcaption>
+          </RevealBlock>
+        </div>
       </section>
 
-      {/* Featured Collection */}
-      <section className="section featured-section">
-        <div className="container">
-          <motion.div
-            className="section-header"
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-          >
-            <span className="section-tag">Featured Collection</span>
-            <h2>Handpicked <span className="gradient-text-dark">Premium Cars</span></h2>
-            <p>Each vehicle is thoroughly inspected and verified for quality and authenticity</p>
-          </motion.div>
+      <DrawRule className="racing-rule" />
 
-          <motion.div
-            className="cars-grid"
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={staggerContainer}
-          >
-            {featuredCars.map((car, index) => (
-              <AnimatedCarCard key={car.id} car={car} index={index} />
+      {/* Scrollytelling Sequence — Sticky Visual Stage + One Beat at a Time */}
+      <section id="story" className="story-band">
+        <div className="container story-grid">
+          <div className="story-steps">
+            {STORY_STEPS.map((step, index) => {
+              const Icon = step.icon
+              const isActive = activeStep === index
+              return (
+                <article
+                  key={step.id}
+                  data-step-index={index}
+                  ref={(el) => {
+                    stepRefs.current[index] = el
+                  }}
+                  className={`story-step ${isActive ? 'is-active' : ''}`}
+                  onClick={() => setActiveStep(index)}
+                >
+                  <div className="story-step-meta mono">
+                    <span className="step-num">{step.index}</span>
+                    <Icon size={14} />
+                    <span>{step.label}</span>
+                  </div>
+                  <h2>{step.title}</h2>
+                  <p>{step.body}</p>
+                  {step.cta && (
+                    <Link to={step.cta.to} className="btn btn-petrol story-cta">
+                      <span>{step.cta.label}</span>
+                      <ArrowRightIcon size={14} />
+                    </Link>
+                  )}
+                </article>
+              )
+            })}
+          </div>
+
+          <div className="story-stage-wrap">
+            <div className="story-stage-sticky">
+              <div className="story-stage-frame">
+                <div className={`story-slide ${activeStep === 0 ? 'is-active' : ''}`}>
+                  <LazyMedia
+                    src={heroImage}
+                    alt="Classic sedan representing Indian automotive heritage"
+                    ratio="16 / 10"
+                    width="1200"
+                    height="750"
+                    placeholderLabel="Heritage Plate"
+                  />
+                </div>
+                <div className={`story-slide ${activeStep === 1 ? 'is-active' : ''}`}>
+                  <ImageSlot
+                    label="Your Feature Shot"
+                    hint="Reserved zero-CLS frame for cockpit or restoration photo"
+                    ratio="16 / 10"
+                    compact
+                  />
+                </div>
+                <div className={`story-slide ${activeStep === 2 ? 'is-active' : ''}`}>
+                  <LazyMedia
+                    src={garageImage}
+                    alt="Restored dark petrol green coupe inside a sunlit timber garage"
+                    ratio="16 / 10"
+                    width="1200"
+                    height="750"
+                    placeholderLabel="Garage Plate"
+                  />
+                </div>
+              </div>
+
+              <div className="story-stage-foot mono">
+                <span className="stage-caption">{STORY_STEPS[activeStep].caption}</span>
+                <div className="story-dots" role="tablist" aria-label="Story chapters">
+                  {STORY_STEPS.map((step, index) => (
+                    <button
+                      key={step.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={activeStep === index}
+                      aria-label={`Jump to chapter ${step.index}: ${step.label}`}
+                      className={`story-dot ${activeStep === index ? 'is-active' : ''}`}
+                      onClick={() => {
+                        setActiveStep(index)
+                        if (stepRefs.current[index]) {
+                          scrollTo(stepRefs.current[index], { offset: -120 })
+                        }
+                      }}
+                    />
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <DrawRule />
+
+      {/* Selected Classics — Calm 3-Card Focus */}
+      <section className="section">
+        <div className="section-head-band">
+          <div className="container section-head">
+            <div>
+              <RevealBlock y={8} className="eyebrow">Featured Selection</RevealBlock>
+              <h2>
+                <MaskedLine delay={0.05}>
+                  Three early <em>classics</em>
+                </MaskedLine>
+              </h2>
+            </div>
+            <Link to="/buy" className="btn btn-ghost">
+              <span>All {cars.length} lots</span>
+              <ArrowRightIcon size={14} />
+            </Link>
+          </div>
+        </div>
+
+        <div className="container">
+          <div className="card-grid-3">
+            {vintageShowcase.map((car, index) => (
+              <RevealBlock key={car.id} delay={index * 0.08} y={20}>
+                <CarCard car={car} index={index} />
+              </RevealBlock>
             ))}
-          </motion.div>
+          </div>
+        </div>
+      </section>
 
-          <div className="section-footer">
-            <Link to="/buy">
-              <GlowButton variant="secondary">
-                View Complete Collection
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M5 12h14M12 5l7 7-7 7" />
-                </svg>
-              </GlowButton>
+      <DrawRule />
+
+      {/* Reserved Gallery Plates — Intentional Zero-CLS Space for Future Images */}
+      <section className="section gallery-band">
+        <div className="section-head-band">
+          <div className="container section-head">
+            <div>
+              <RevealBlock y={8} className="eyebrow eyebrow-petrol">Gallery Space</RevealBlock>
+              <h2>
+                <MaskedLine delay={0.05}>
+                  Reserved <em>photo plates</em>
+                </MaskedLine>
+              </h2>
+            </div>
+            <span className="mono gallery-note">Drop-in slots · Zero layout shift</span>
+          </div>
+        </div>
+
+        <div className="container gallery-slots">
+          <RevealBlock delay={0.04} y={18}>
+            <ImageSlot
+              label="Plate A — Cockpit & Trim"
+              hint="Reserved for dashboard, steering wheel, or leather detail"
+              ratio="16 / 10"
+            />
+          </RevealBlock>
+          <RevealBlock delay={0.12} y={18}>
+            <ImageSlot
+              label="Plate B — Engine & Restoration"
+              hint="Reserved for workshop progress or exterior profile"
+              ratio="16 / 10"
+            />
+          </RevealBlock>
+        </div>
+      </section>
+
+      <DrawRule />
+
+      {/* Quick Lookup */}
+      <section className="lookup-band">
+        <div className="container lookup-inner">
+          <RevealBlock y={12}>
+            <span className="eyebrow eyebrow-cobalt">Quick Lookup</span>
+            <p className="lookup-copy">Search the catalog by marque, model, or year.</p>
+          </RevealBlock>
+          <RevealBlock delay={0.08} y={12} className="lookup-form">
+            <SearchBar />
+          </RevealBlock>
+        </div>
+      </section>
+
+      <DrawRule />
+
+      {/* Rental Fleet — Calm 3-Card Row */}
+      <section className="section rental-band">
+        <div className="section-head-band">
+          <div className="container section-head">
+            <div>
+              <RevealBlock y={8} className="eyebrow eyebrow-cobalt">Weekend Fleet</RevealBlock>
+              <h2>
+                <MaskedLine delay={0.05}>
+                  Ready to <em>calculate</em>
+                </MaskedLine>
+              </h2>
+            </div>
+            <Link to="/rent" className="btn btn-ghost">
+              <span>All {rentals.length} rentals</span>
+              <ArrowRightIcon size={14} />
             </Link>
           </div>
         </div>
-      </section>
 
-      {/* Why Choose Us */}
-      <section className="section why-section">
         <div className="container">
-          <motion.div
-            className="section-header"
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-          >
-            <span className="section-tag">Why Vintage Rides</span>
-            <h2>Trusted by <span className="gradient-text-dark">Thousands</span></h2>
-            <p>We've built our reputation on transparency, quality, and exceptional service</p>
-          </motion.div>
-
-          <div className="features-grid">
-            <motion.div
-              className="feature-card"
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.1 }}
-            >
-              <span className="feature-icon">
-                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-                  <path d="M9 12l2 2 4-4" />
-                  <path d="M21 12c0 4.97-4.03 9-9 9s-9-4.03-9-9 4.03-9 9-9c2.12 0 4.07.74 5.6 1.97" />
-                </svg>
-              </span>
-              <h3>Verified Listings</h3>
-              <p>Every vehicle undergoes a 150-point inspection by certified mechanics</p>
-            </motion.div>
-
-            <motion.div
-              className="feature-card"
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.2 }}
-            >
-              <span className="feature-icon">
-                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-                  <path d="M12 22s-8-4.5-8-11.8A8 8 0 0112 2a8 8 0 018 8.2c0 7.3-8 11.8-8 11.8z" />
-                  <circle cx="12" cy="10" r="3" />
-                </svg>
-              </span>
-              <h3>Pan-India Network</h3>
-              <p>Trusted dealer network spanning across 25+ major cities nationwide</p>
-            </motion.div>
-
-            <motion.div
-              className="feature-card"
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.3 }}
-            >
-              <span className="feature-icon">
-                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-                  <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
-                </svg>
-              </span>
-              <h3>Transparent Pricing</h3>
-              <p>No hidden charges. What you see is exactly what you pay</p>
-            </motion.div>
-
-            <motion.div
-              className="feature-card"
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.4 }}
-            >
-              <span className="feature-icon">
-                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-                  <path d="M22 6l-10 7L2 6" />
-                </svg>
-              </span>
-              <h3>Expert Support</h3>
-              <p>Dedicated team available 7 days a week to assist you</p>
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
-      {/* Rentals Section */}
-      <section className="section rental-section">
-        <div className="container">
-          <motion.div
-            className="section-header"
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-          >
-            <span className="section-tag">Premium Rentals</span>
-            <h2>Rent for <span className="gradient-text-dark">Special Occasions</span></h2>
-            <p>Perfect vehicles for weddings, corporate events, and weekend getaways</p>
-          </motion.div>
-
-          <motion.div
-            className="rentals-grid"
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={staggerContainer}
-          >
+          <div className="card-grid-3">
             {featuredRentals.map((rental, index) => (
-              <AnimatedCarCard key={rental.id} car={rental} index={index} isRental />
+              <RevealBlock key={rental.id} delay={index * 0.08} y={20}>
+                <CarCard
+                  car={rental}
+                  index={index}
+                  isRental
+                />
+              </RevealBlock>
             ))}
-          </motion.div>
-
-          <div className="section-footer">
-            <Link to="/rentals">
-              <GlowButton variant="secondary">
-                Explore All Rentals
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M5 12h14M12 5l7 7-7 7" />
-                </svg>
-              </GlowButton>
-            </Link>
           </div>
-        </div>
-      </section>
-
-      {/* CTA Section */}
-      <section className="cta-section">
-        <div className="container">
-          <motion.div
-            className="cta-content"
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-          >
-            <span className="cta-icon">
-              <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-                <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 002 12v4c0 .6.4 1 1 1h2" />
-                <circle cx="7" cy="17" r="2" />
-                <circle cx="17" cy="17" r="2" />
-              </svg>
-            </span>
-            <h2>Ready to Find Your Perfect Car?</h2>
-            <p>
-              Join thousands of satisfied customers who found their dream vehicle
-              through Vintage Rides Hub. Start your journey today.
-            </p>
-            <Link to="/buy">
-              <GlowButton variant="outline" size="large">
-                Start Exploring
-              </GlowButton>
-            </Link>
-          </motion.div>
         </div>
       </section>
     </div>
