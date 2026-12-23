@@ -1,0 +1,97 @@
+.image-slot {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius);
+  border: var(--border-w-strong) dashed var(--rule);
+  background-color: var(--surface-alt);
+  background-image:
+    linear-gradient(var(--rule-light) 1px, transparent 1px),
+    linear-gradient(90deg, var(--rule-light) 1px, transparent 1px);
+  background-size: 32px 32px;
+  color: var(--ink-muted);
+  position: relative;
+  overflow: hidden;
+}
+
+.image-slot.tone-dark {
+  background-color: var(--petrol-deep);
+  border-color: var(--sand-rule);
+  background-image:
+    linear-gradient(rgba(244, 239, 230, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(244, 239, 230, 0.06) 1px, transparent 1px);
+  color: var(--sand-muted);
+}
+
+.image-slot.is-compact {
+  border-radius: 0;
+  border: none;
+  background-size: 24px 24px;
+}
+
+.slot-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  padding: 20px;
+  background-color: var(--surface-alt);
+  border: var(--border-w) solid var(--rule);
+  border-radius: var(--radius);
+}
+
+.image-slot.tone-dark .slot-inner {
+  background-color: var(--petrol-deep);
+  border-color: var(--sand-rule);
+}
+
+.image-slot.is-compact .slot-inner {
+  padding: 14px 18px;
+  gap: 6px;
+}
+
+.slot-icon {
+  display: inline-flex;
+  color: var(--petrol);
+}
+
+.image-slot.tone-dark .slot-icon {
+  color: var(--ochre);
+}
+
+.slot-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.image-slot.tone-dark .slot-label {
+  color: var(--sand);
+}
+
+.slot-hint {
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.image-slot.tone-dark .slot-hint {
+  color: var(--sand-muted);
+}
+
+.slot-ratio {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  padding: 2px 8px;
+  border: var(--border-w) solid var(--rule);
+  border-radius: var(--radius);
+  color: var(--ink-muted);
+}
+
+.image-slot.tone-dark .slot-ratio {
+  border-color: var(--sand-rule);
+  color: var(--ochre);
+}

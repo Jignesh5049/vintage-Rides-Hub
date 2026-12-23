@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { CompassIcon, CarIcon, PlusIcon, CalculatorIcon } from './Icons'
 import './Footer.css'
 
 const Footer = () => {
@@ -12,37 +13,44 @@ const Footer = () => {
             <span>Vintage Rides Hub</span>
           </div>
           <p>
-            A portfolio showcase exploring classic and pre-owned Indian
-            automobiles, interactive catalog filtering, and ML-backed price
-            estimation. All listings and rates are sample data.
+            Portfolio showcase exploring classic Indian automobiles, catalog
+            filtering, and valuation modeling. All listings use sample data.
           </p>
         </div>
 
         <nav className="footer-nav" aria-label="Footer navigation">
-          <span className="footer-heading">Explore</span>
+          <span className="footer-heading">Pages</span>
           <ul>
-            <li><Link to="/">Home</Link></li>
-            <li><Link to="/buy">Car Archive</Link></li>
-            <li><Link to="/rent">Rentals</Link></li>
-            <li><Link to="/sell">List a Car</Link></li>
-            <li><Link to="/price-predictor">Price Predictor</Link></li>
+            <li>
+              <Link to="/buy"><CompassIcon size={14} /> Archive</Link>
+            </li>
+            <li>
+              <Link to="/rent"><CarIcon size={14} /> Rentals</Link>
+            </li>
+            <li>
+              <Link to="/sell"><PlusIcon size={14} /> List a Car</Link>
+            </li>
+            <li>
+              <Link to="/price-predictor"><CalculatorIcon size={14} /> Valuation</Link>
+            </li>
           </ul>
         </nav>
 
         <div className="footer-meta">
-          <span className="footer-heading">Project Notes</span>
+          <span className="footer-heading">Stack</span>
           <p>
-            Built with React, Vite, and a Flask / scikit-learn valuation API.
-            No personal data, contact forms, or backend accounts are active in
-            this demo.
+            React, Vite, and an optional Flask / scikit-learn backend. No user
+            accounts, contact forms, or personal data collection.
           </p>
         </div>
       </div>
 
+      <hr className="hr-dark" />
+
       <div className="footer-bottom">
-        <div className="container footer-bottom-inner">
-          <span className="mono">VINTAGE RIDES HUB</span>
-          <span className="mono">PORTFOLIO EDITION · SAMPLE CATALOG</span>
+        <div className="container footer-bottom-inner mono">
+          <span>PORTFOLIO EDITION</span>
+          <span>SAMPLE DATA · INDIA</span>
         </div>
       </div>
     </footer>

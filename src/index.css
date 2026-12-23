@@ -1,6 +1,7 @@
 /* ==========================================================================
    Vintage Rides Hub — Editorial Design System
    Palette: Petrol Racing Teal, Vermilion Lacquer, Ochre Brass, Warm Parchment
+   Standardized Borders (--border-w / --border-w-strong) & Radius (--radius)
    ========================================================================== */
 
 :root {
@@ -17,7 +18,7 @@
 
   /* Rules */
   --rule: #cfc2ad;
-  --rule-light: #e0d6c5;
+  --rule-light: #e2d9ca;
   --rule-strong: #191816;
 
   /* Signature Creative Palette */
@@ -34,28 +35,25 @@
   /* On-Dark Text */
   --sand: #f4efe6;
   --sand-muted: #b8c7c2;
-  --sand-rule: rgba(244, 239, 230, 0.18);
-
-  /* Semantic */
-  --status-ok: #1a635d;
-  --status-warn: #b87314;
-  --status-err: #a02f20;
+  --sand-rule: rgba(244, 239, 230, 0.22);
 
   /* Typography */
   --font-display: 'Fraunces', Georgia, serif;
   --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
-  /* Spacing & Shape */
-  --radius: 2px;
-  --radius-sm: 2px;
-  --max-width: 1320px;
+  /* Standardized Geometry */
+  --radius: 4px;
+  --radius-sm: 4px;
+  --border-w: 1px;
+  --border-w-strong: 1.5px;
+  --max-width: 1280px;
   --header-h: 72px;
 
   /* Motion */
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --dur-fast: 160ms;
-  --dur: 260ms;
+  --dur: 320ms;
 }
 
 /* Reset */
@@ -70,6 +68,8 @@
 html {
   scroll-behavior: smooth;
   background-color: var(--paper);
+  width: 100%;
+  overflow-x: clip;
 }
 
 body {
@@ -78,7 +78,8 @@ body {
   line-height: 1.6;
   color: var(--ink);
   background-color: var(--paper);
-  overflow-x: hidden;
+  width: 100%;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -126,6 +127,53 @@ img {
   max-width: 100%;
 }
 
+/* Edge-to-Edge Horizontal Rules */
+hr,
+.hr-full {
+  display: block;
+  width: 100%;
+  height: var(--border-w);
+  border: 0;
+  margin: 0;
+  background-color: var(--rule);
+}
+
+.hr-strong {
+  display: block;
+  width: 100%;
+  height: var(--border-w-strong);
+  border: 0;
+  margin: 0;
+  background-color: var(--ink);
+}
+
+.hr-dark {
+  display: block;
+  width: 100%;
+  height: var(--border-w);
+  border: 0;
+  margin: 0;
+  background-color: var(--sand-rule);
+}
+
+/* Racing Stripe Divider (Full Width) */
+.racing-rule {
+  display: block;
+  height: 3px;
+  width: 100%;
+  border: 0;
+  margin: 0;
+  background: linear-gradient(
+    90deg,
+    var(--petrol) 0%,
+    var(--petrol) 64%,
+    var(--ochre) 64%,
+    var(--ochre) 78%,
+    var(--vermilion) 78%,
+    var(--vermilion) 100%
+  );
+}
+
 /* Layout */
 .container {
   width: 100%;
@@ -135,11 +183,7 @@ img {
 }
 
 .section {
-  padding: 88px 0;
-}
-
-.section-tight {
-  padding: 56px 0;
+  padding: 96px 0;
 }
 
 .mono {
@@ -171,29 +215,25 @@ img {
   color: var(--cobalt);
 }
 
-/* Buttons */
+/* Standardized Buttons (zero layout shift on hover) */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  padding: 13px 26px;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 22px;
   font-family: var(--font-mono);
   font-size: 12px;
   font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   border-radius: var(--radius);
-  border: 1.5px solid transparent;
+  border: var(--border-w-strong) solid transparent;
   transition: background-color var(--dur-fast) var(--ease),
     color var(--dur-fast) var(--ease),
-    border-color var(--dur-fast) var(--ease),
-    transform var(--dur-fast) var(--ease);
+    border-color var(--dur-fast) var(--ease);
   white-space: nowrap;
-}
-
-.btn:active {
-  transform: translateY(1px);
 }
 
 .btn:disabled {
@@ -223,17 +263,6 @@ img {
   border-color: var(--petrol-deep);
 }
 
-.btn-ink {
-  background-color: var(--ink);
-  color: var(--paper);
-  border-color: var(--ink);
-}
-
-.btn-ink:hover:not(:disabled) {
-  background-color: var(--petrol);
-  border-color: var(--petrol);
-}
-
 .btn-outline {
   background-color: transparent;
   color: var(--ink);
@@ -258,24 +287,24 @@ img {
 }
 
 .btn-ghost {
-  padding: 0;
+  min-height: 0;
+  padding: 0 0 4px;
   border: none;
   background: none;
   color: var(--ink);
-  border-bottom: 1.5px solid var(--vermilion);
+  border-bottom: var(--border-w-strong) solid var(--vermilion);
   border-radius: 0;
-  padding-bottom: 4px;
 }
 
 .btn-ghost:hover {
   color: var(--vermilion);
 }
 
-/* Shared Editorial Page Header */
+/* Shared Editorial Page Header (Edge-to-Edge Band) */
 .editorial-header {
+  width: 100%;
   background-color: var(--petrol-deep);
   color: var(--sand);
-  border-bottom: 4px solid var(--vermilion);
   padding: 56px 0 48px;
 }
 
@@ -289,7 +318,7 @@ img {
 
 .editorial-header h1 {
   color: var(--sand);
-  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-size: clamp(2.4rem, 4.8vw, 3.8rem);
   margin-top: 10px;
 }
 
@@ -300,40 +329,29 @@ img {
 
 .editorial-header p {
   color: var(--sand-muted);
-  max-width: 460px;
-  font-size: 16px;
-  line-height: 1.6;
+  max-width: 440px;
+  font-size: 15px;
+  line-height: 1.65;
 }
 
-/* Racing Stripe Divider */
-.racing-rule {
-  height: 4px;
+/* Section Head (border spans full band wrapper where used) */
+.section-head-band {
   width: 100%;
-  background: linear-gradient(
-    90deg,
-    var(--petrol) 0%,
-    var(--petrol) 62%,
-    var(--ochre) 62%,
-    var(--ochre) 76%,
-    var(--vermilion) 76%,
-    var(--vermilion) 100%
-  );
+  border-bottom: var(--border-w) solid var(--rule);
+  padding-bottom: 24px;
+  margin-bottom: 44px;
 }
 
-/* Section Head */
 .section-head {
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
   gap: 24px;
-  padding-bottom: 24px;
-  border-bottom: 1.5px solid var(--ink);
-  margin-bottom: 40px;
   flex-wrap: wrap;
 }
 
 .section-head h2 {
-  font-size: clamp(2rem, 3.6vw, 3rem);
+  font-size: clamp(2rem, 3.4vw, 2.8rem);
   margin-top: 8px;
 }
 
@@ -342,24 +360,21 @@ img {
   color: var(--petrol);
 }
 
-.section-head-meta {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-}
-
-/* Forms */
+/* Standardized Forms */
 .field {
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 6px;
 }
 
 .field label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 500;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ink-soft);
 }
@@ -368,9 +383,10 @@ img {
 .field select,
 .field textarea {
   width: 100%;
-  padding: 11px 13px;
+  min-height: 44px;
+  padding: 10px 12px;
   background-color: var(--surface);
-  border: 1.5px solid var(--rule);
+  border: var(--border-w-strong) solid var(--rule);
   border-radius: var(--radius);
   color: var(--ink);
   font-size: 15px;
@@ -380,7 +396,7 @@ img {
 
 .field input::placeholder,
 .field textarea::placeholder {
-  color: #9b9385;
+  color: #938b7d;
 }
 
 .field input:focus,
@@ -391,16 +407,9 @@ img {
   background-color: #fff;
 }
 
-.field input:disabled,
-.field select:disabled {
-  background-color: var(--paper-deep);
-  color: var(--ink-muted);
-  cursor: not-allowed;
-}
-
 .field textarea {
   resize: vertical;
-  min-height: 110px;
+  min-height: 112px;
 }
 
 /* Selection & Focus */
@@ -416,7 +425,7 @@ img {
 
 /* Scrollbar */
 ::-webkit-scrollbar {
-  width: 9px;
+  width: 8px;
 }
 
 ::-webkit-scrollbar-track {
@@ -425,6 +434,7 @@ img {
 
 ::-webkit-scrollbar-thumb {
   background: var(--petrol);
+  border-radius: var(--radius);
 }
 
 ::-webkit-scrollbar-thumb:hover {
@@ -437,19 +447,14 @@ img {
   }
 
   .container {
-    padding: 0 18px;
+    padding: 0 20px;
   }
 
   .section {
-    padding: 60px 0;
+    padding: 64px 0;
   }
 
   .editorial-header {
     padding: 40px 0 36px;
-  }
-
-  .section-head {
-    margin-bottom: 28px;
-    padding-bottom: 18px;
   }
 }

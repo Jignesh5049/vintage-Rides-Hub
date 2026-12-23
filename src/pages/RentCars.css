@@ -1,4 +1,5 @@
 .rentals-page {
+  width: 100%;
   min-height: 75vh;
   background-color: var(--paper);
 }
@@ -13,9 +14,10 @@
   justify-content: space-between;
   align-items: center;
   gap: 20px;
-  padding-bottom: 20px;
+  min-height: 44px;
+  padding-bottom: 18px;
   margin-bottom: 36px;
-  border-bottom: 1.5px solid var(--ink);
+  border-bottom: var(--border-w-strong) solid var(--ink);
   flex-wrap: wrap;
 }
 
@@ -26,11 +28,12 @@
 }
 
 .type-tab {
-  padding: 9px 16px;
+  min-height: 38px;
+  padding: 8px 16px;
   font-size: 11px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  border: 1.5px solid var(--rule);
+  border: var(--border-w-strong) solid var(--rule);
   background-color: var(--surface);
   color: var(--ink-soft);
   border-radius: var(--radius);
@@ -51,6 +54,9 @@
 }
 
 .rentals-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   font-size: 12px;
   letter-spacing: 0.1em;
   text-transform: uppercase;

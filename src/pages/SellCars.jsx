@@ -4,6 +4,7 @@ import { useCarContext } from '../context/CarContext'
 import { brands, conditions, fuelTypes, transmissions, carTypes } from '../data/mockData'
 import { getModelYears, parseNonNegativeNumber } from '../utils/vehicle'
 import CarCard from '../components/CarCard'
+import { PlusIcon, ImageIcon, CheckIcon } from '../components/Icons'
 import fallbackImg from '../assets/garage-banner.jpg'
 import './SellCars.css'
 
@@ -58,6 +59,7 @@ const SellCars = () => {
 
   const years = getModelYears()
 
+  const trimmedImage = formData.imageUrl.trim()
   const previewCar = {
     id: 'preview',
     name:
@@ -75,7 +77,7 @@ const SellCars = () => {
     fuelType: formData.fuelType || 'Petrol',
     transmission: formData.transmission || 'Manual',
     color: formData.color || 'Cream',
-    images: [formData.imageUrl.trim() || fallbackImg]
+    images: trimmedImage ? [trimmedImage] : []
   }
 
   return (
@@ -83,29 +85,34 @@ const SellCars = () => {
       <header className="editorial-header">
         <div className="container editorial-header-inner">
           <div>
-            <span className="eyebrow eyebrow-light">Interactive Catalog Demo</span>
+            <span className="eyebrow eyebrow-light">Session Sandbox</span>
             <h1>
               List a <em>Vehicle</em>
             </h1>
           </div>
           <p>
-            Compose a listing and watch the live archive card update in real
-            time. Submissions are stored in browser state for this session only.
+            Compose an entry and watch the preview card update as you type.
+            Stored only in browser state for this session.
           </p>
         </div>
       </header>
 
+      <div className="racing-rule" aria-hidden="true" />
+
       <div className="container sell-layout">
         {submitted ? (
           <div className="sell-done">
-            <span className="eyebrow eyebrow-petrol">Added to Session Archive</span>
-            <h2>Listing created successfully.</h2>
-            <p>Redirecting you to the Archive so you can inspect your entry.</p>
+            <span className="sell-done-icon" aria-hidden="true">
+              <CheckIcon size={24} />
+            </span>
+            <span className="eyebrow eyebrow-petrol">Added to Session</span>
+            <h2>Listing created.</h2>
+            <p>Redirecting to the catalog...</p>
           </div>
         ) : (
           <form className="sell-form-panel" onSubmit={handleSubmit}>
             <fieldset className="form-band">
-              <legend className="mono">01 — Identity</legend>
+              <legend className="mono">01 · Identity</legend>
               <div className="field-grid">
                 <div className="field span-2">
                   <label htmlFor="sell-name">Display Title *</label>
@@ -179,10 +186,10 @@ const SellCars = () => {
             </fieldset>
 
             <fieldset className="form-band">
-              <legend className="mono">02 — Specification &amp; Value</legend>
+              <legend className="mono">02 · Specs &amp; Price</legend>
               <div className="field-grid">
                 <div className="field">
-                  <label htmlFor="sell-price">Reference Price (₹) *</label>
+                  <label htmlFor="sell-price">Price (₹) *</label>
                   <input
                     id="sell-price"
                     name="price"
@@ -223,7 +230,7 @@ const SellCars = () => {
                   </select>
                 </div>
                 <div className="field">
-                  <label htmlFor="sell-fuel">Fuel Type *</label>
+                  <label htmlFor="sell-fuel">Fuel *</label>
                   <select
                     id="sell-fuel"
                     name="fuelType"
@@ -251,7 +258,7 @@ const SellCars = () => {
                   </select>
                 </div>
                 <div className="field">
-                  <label htmlFor="sell-color">Exterior Finish *</label>
+                  <label htmlFor="sell-color">Finish *</label>
                   <input
                     id="sell-color"
                     name="color"
@@ -266,28 +273,31 @@ const SellCars = () => {
             </fieldset>
 
             <fieldset className="form-band">
-              <legend className="mono">03 — Media &amp; Notes</legend>
+              <legend className="mono">03 · Photo &amp; Notes</legend>
               <div className="field-grid">
                 <div className="field span-2">
-                  <label htmlFor="sell-image">Photo URL (optional)</label>
+                  <label htmlFor="sell-image">
+                    <ImageIcon size={12} />
+                    Photo URL (optional)
+                  </label>
                   <input
                     id="sell-image"
                     name="imageUrl"
                     type="url"
                     value={formData.imageUrl}
                     onChange={handleChange}
-                    placeholder="https://..."
+                    placeholder="Leave blank to show reserved slot"
                   />
                 </div>
                 <div className="field span-2">
-                  <label htmlFor="sell-desc">Description *</label>
+                  <label htmlFor="sell-desc">Notes *</label>
                   <textarea
                     id="sell-desc"
                     name="description"
                     required
                     value={formData.description}
                     onChange={handleChange}
-                    placeholder="Share provenance, restoration details, and notable specs..."
+                    placeholder="Provenance, restoration history, notable features..."
                   />
                 </div>
               </div>
@@ -295,7 +305,8 @@ const SellCars = () => {
 
             <div className="sell-submit-row">
               <button type="submit" className="btn btn-primary">
-                Add to Archive
+                <PlusIcon size={15} />
+                Add to Catalog
               </button>
               <button
                 type="button"
@@ -309,9 +320,9 @@ const SellCars = () => {
         )}
 
         <aside className="sell-preview-panel">
-          <span className="eyebrow eyebrow-petrol">Live Card Preview</span>
+          <span className="eyebrow eyebrow-petrol">Live Preview</span>
           <p className="preview-caption">
-            Updates as you type — how your listing will appear in the Archive.
+            Updates in place with zero shift. Non-clickable while drafting.
           </p>
           <div className="preview-card-wrap">
             <CarCard car={previewCar} index={0} isPreview />

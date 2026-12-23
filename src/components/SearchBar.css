@@ -1,17 +1,27 @@
 .archive-search {
   display: flex;
-  align-items: stretch;
+  align-items: center;
   background-color: var(--surface);
-  border: 1.5px solid var(--ink);
+  border: var(--border-w-strong) solid var(--ink);
   border-radius: var(--radius);
-  overflow: hidden;
+  padding: 4px;
+  gap: 8px;
   width: 100%;
+}
+
+.archive-search-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink-muted);
+  padding-left: 12px;
 }
 
 .archive-search-input {
   flex: 1;
   min-width: 0;
-  padding: 15px 18px;
+  min-height: 44px;
+  padding: 8px 6px;
   border: none;
   background: transparent;
   color: var(--ink);
@@ -24,14 +34,11 @@
 
 .archive-search-input:focus {
   outline: none;
-  background-color: #fff;
 }
 
 .archive-search-btn {
-  border-radius: 0;
-  border: none;
-  border-left: 1.5px solid var(--ink);
-  padding: 15px 24px;
+  min-height: 44px;
+  padding: 10px 22px;
 }
 
 .sr-only {
@@ -46,13 +53,13 @@
   border: 0;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 560px) {
   .archive-search {
-    flex-direction: column;
+    flex-wrap: wrap;
+    padding: 8px;
   }
 
   .archive-search-btn {
-    border-left: none;
-    border-top: 1.5px solid var(--ink);
+    width: 100%;
   }
 }

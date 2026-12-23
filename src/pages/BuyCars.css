@@ -1,11 +1,12 @@
 .archive-page {
+  width: 100%;
   min-height: 75vh;
   background-color: var(--paper);
 }
 
 .archive-layout {
   display: grid;
-  grid-template-columns: 280px 1fr;
+  grid-template-columns: 272px 1fr;
   gap: 44px;
   padding-top: 48px;
   padding-bottom: 88px;
@@ -16,7 +17,7 @@
   position: sticky;
   top: calc(var(--header-h) + 24px);
   background-color: var(--surface);
-  border: 1.5px solid var(--ink);
+  border: var(--border-w-strong) solid var(--ink);
   border-radius: var(--radius);
   padding: 22px;
 }
@@ -25,12 +26,16 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  min-height: 28px;
   padding-bottom: 14px;
   margin-bottom: 18px;
-  border-bottom: 1.5px solid var(--rule);
+  border-bottom: var(--border-w) solid var(--rule);
 }
 
 .filter-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.14em;
@@ -39,10 +44,18 @@
 }
 
 .clear-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   font-size: 11px;
   color: var(--vermilion);
   text-transform: uppercase;
   letter-spacing: 0.08em;
+}
+
+.clear-link.is-hidden {
+  visibility: hidden;
+  pointer-events: none;
 }
 
 .clear-link:hover {
@@ -66,9 +79,10 @@
   justify-content: space-between;
   align-items: center;
   gap: 16px;
-  padding-bottom: 18px;
+  min-height: 44px;
+  padding-bottom: 16px;
   margin-bottom: 28px;
-  border-bottom: 1.5px solid var(--ink);
+  border-bottom: var(--border-w-strong) solid var(--ink);
   flex-wrap: wrap;
 }
 
@@ -104,9 +118,10 @@
 }
 
 .sort-control select {
-  padding: 8px 12px;
+  min-height: 40px;
+  padding: 6px 12px;
   background-color: var(--surface);
-  border: 1.5px solid var(--rule);
+  border: var(--border-w-strong) solid var(--rule);
   border-radius: var(--radius);
   font-size: 13px;
   color: var(--ink);
@@ -119,7 +134,8 @@
 
 .results-controls .filter-drawer-btn {
   display: none;
-  padding: 8px 14px;
+  min-height: 40px;
+  padding: 6px 14px;
   font-size: 11px;
 }
 
@@ -130,10 +146,15 @@
 }
 
 .empty-archive {
-  padding: 72px 24px;
+  min-height: 360px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 56px 24px;
   text-align: center;
   background-color: var(--surface);
-  border: 1.5px dashed var(--rule);
+  border: var(--border-w-strong) dashed var(--rule);
   border-radius: var(--radius);
 }
 
