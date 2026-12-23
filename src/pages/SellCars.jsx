@@ -78,7 +78,7 @@ const SellCars = () => {
     fuelType: formData.fuelType || 'Petrol',
     transmission: formData.transmission || 'Manual',
     color: formData.color || 'Cream',
-    images: trimmedImage ? [trimmedImage] : []
+    images: [trimmedImage || fallbackImg]
   }
 
   return (
@@ -289,7 +289,7 @@ const SellCars = () => {
                     type="url"
                     value={formData.imageUrl}
                     onChange={handleChange}
-                    placeholder="Leave blank to show reserved slot"
+                    placeholder="Optional — uses studio photo if left blank"
                   />
                 </div>
                 <div className="field span-2">

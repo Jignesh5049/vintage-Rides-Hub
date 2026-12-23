@@ -13,29 +13,25 @@
   padding-bottom: 56px;
 }
 
-.footer-wordmark {
+.footer-logo-plate {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
-  font-family: var(--font-display);
-  font-size: 22px;
-  font-weight: 600;
-  color: var(--sand);
-  margin-bottom: 16px;
+  background-color: var(--surface);
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  margin-bottom: 18px;
+  transition: transform 360ms var(--ease-spring-soft);
 }
 
-.footer-monogram {
-  width: 32px;
-  height: 32px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background-color: var(--vermilion);
-  color: #fff;
-  font-family: var(--font-display);
-  font-size: 14px;
-  font-weight: 700;
-  border-radius: var(--radius);
+.footer-logo-plate:hover {
+  transform: translateY(-2px);
+}
+
+.footer-logo-img {
+  height: 44px;
+  width: auto;
+  aspect-ratio: 434 / 205;
+  object-fit: contain;
 }
 
 .footer-brand p,
