@@ -4,12 +4,14 @@ import { useCarContext } from '../context/CarContext'
 import { useSmoothScroll } from '../components/SmoothScroll'
 import SearchBar from '../components/SearchBar'
 import CarCard from '../components/CarCard'
-import ImageSlot from '../components/ImageSlot'
 import LazyMedia from '../components/LazyMedia'
 import { MaskedLine, RevealBlock, DrawRule } from '../components/Reveal'
 import { ArrowRightIcon, ArrowDownIcon, CompassIcon, CalculatorIcon, LayersIcon } from '../components/Icons'
 import heroImage from '../assets/hero-vintage.jpg'
 import garageImage from '../assets/garage-banner.jpg'
+import plateDetail from '../assets/plate-detail.jpg'
+import plateCockpit from '../assets/plate-cockpit.jpg'
+import plateEngine from '../assets/plate-engine.jpg'
 import './Home.css'
 
 const STORY_STEPS = [
@@ -25,11 +27,11 @@ const STORY_STEPS = [
   {
     id: 'plates',
     index: '02',
-    label: 'Reserved Plates',
-    title: 'Built with quiet space for your own photography.',
-    body: 'Every media frame locks its aspect ratio ahead of time, so you can drop in restoration shots or cockpit details later with zero layout shift.',
+    label: 'Coachwork & Cabin',
+    title: 'Honest craft in leather, wood, and chrome.',
+    body: 'Every photograph sits inside a locked aspect-ratio frame with drafting-shimmer lazy loading, so interiors and exterior details settle cleanly without shifting the page.',
     icon: LayersIcon,
-    caption: 'Plate 02 — Reserved Editorial Frame'
+    caption: 'Plate 02 — Cockpit & Trim Study'
   },
   {
     id: 'valuation',
@@ -174,8 +176,8 @@ const Home = () => {
               <div className="story-stage-frame">
                 <div className={`story-slide ${activeStep === 0 ? 'is-active' : ''}`}>
                   <LazyMedia
-                    src={heroImage}
-                    alt="Classic sedan representing Indian automotive heritage"
+                    src={plateDetail}
+                    alt="Rear fender, chrome bumper, and spoked wheel of a classic cream and vermilion sedan"
                     ratio="16 / 10"
                     width="1200"
                     height="750"
@@ -183,11 +185,13 @@ const Home = () => {
                   />
                 </div>
                 <div className={`story-slide ${activeStep === 1 ? 'is-active' : ''}`}>
-                  <ImageSlot
-                    label="Your Feature Shot"
-                    hint="Reserved zero-CLS frame for cockpit or restoration photo"
+                  <LazyMedia
+                    src={plateCockpit}
+                    alt="Restored classic sedan interior with tan leather, mahogany dash, and ivory steering wheel"
                     ratio="16 / 10"
-                    compact
+                    width="1200"
+                    height="750"
+                    placeholderLabel="Cockpit Plate"
                   />
                 </div>
                 <div className={`story-slide ${activeStep === 2 ? 'is-active' : ''}`}>
@@ -262,36 +266,56 @@ const Home = () => {
 
       <DrawRule />
 
-      {/* Reserved Gallery Plates — Intentional Zero-CLS Space for Future Images */}
+      {/* Restoration & Detail Gallery */}
       <section className="section gallery-band">
         <div className="section-head-band">
           <div className="container section-head">
             <div>
-              <RevealBlock y={8} className="eyebrow eyebrow-petrol">Gallery Space</RevealBlock>
+              <RevealBlock y={8} className="eyebrow eyebrow-petrol">Studio Studies</RevealBlock>
               <h2>
                 <MaskedLine delay={0.05}>
-                  Reserved <em>photo plates</em>
+                  Detail <em>plates</em>
                 </MaskedLine>
               </h2>
             </div>
-            <span className="mono gallery-note">Drop-in slots · Zero layout shift</span>
+            <span className="mono gallery-note">Interior &amp; mechanical studies</span>
           </div>
         </div>
 
         <div className="container gallery-slots">
           <RevealBlock delay={0.04} y={18}>
-            <ImageSlot
-              label="Plate A — Cockpit & Trim"
-              hint="Reserved for dashboard, steering wheel, or leather detail"
-              ratio="16 / 10"
-            />
+            <figure className="gallery-figure">
+              <div className="gallery-frame">
+                <LazyMedia
+                  src={plateCockpit}
+                  alt="Restored classic sedan cabin with saddle tan leather and mahogany dashboard"
+                  ratio="16 / 10"
+                  width="1200"
+                  height="750"
+                  placeholderLabel="Cockpit & Trim"
+                />
+              </div>
+              <figcaption className="gallery-caption mono">
+                Plate A — Cockpit &amp; Trim
+              </figcaption>
+            </figure>
           </RevealBlock>
           <RevealBlock delay={0.12} y={18}>
-            <ImageSlot
-              label="Plate B — Engine & Restoration"
-              hint="Reserved for workshop progress or exterior profile"
-              ratio="16 / 10"
-            />
+            <figure className="gallery-figure">
+              <div className="gallery-frame">
+                <LazyMedia
+                  src={plateEngine}
+                  alt="Meticulously restored classic car inline engine bay with aluminum valve cover and brass fittings"
+                  ratio="16 / 10"
+                  width="1200"
+                  height="750"
+                  placeholderLabel="Engine & Restoration"
+                />
+              </div>
+              <figcaption className="gallery-caption mono">
+                Plate B — Engine &amp; Restoration
+              </figcaption>
+            </figure>
           </RevealBlock>
         </div>
       </section>

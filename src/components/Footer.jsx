@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { CompassIcon, CarIcon, PlusIcon, CalculatorIcon } from './Icons'
+import logoMark from '../assets/logo-trimmed.png'
 import './Footer.css'
 
 const Footer = () => {
@@ -8,10 +9,15 @@ const Footer = () => {
       <div className="racing-rule" aria-hidden="true" />
       <div className="container footer-inner">
         <div className="footer-brand">
-          <div className="footer-wordmark">
-            <span className="footer-monogram" aria-hidden="true">VR</span>
-            <span>Vintage Rides Hub</span>
-          </div>
+          <Link to="/" className="footer-logo-plate" aria-label="Vintage Rides Hub home">
+            <img
+              src={logoMark}
+              alt="Vintage Rides Hub"
+              width="434"
+              height="205"
+              className="footer-logo-img"
+            />
+          </Link>
           <p>
             Portfolio showcase exploring classic Indian automobiles, catalog
             filtering, and valuation modeling. All listings use sample data.

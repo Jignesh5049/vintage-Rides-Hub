@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom'
 import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion'
 import { CompassIcon, CarIcon, PlusIcon, CalculatorIcon } from './Icons'
 import { SPRING_SNAPPY, SPRING_SCROLL, EASE_OUT_EXPO } from '../utils/motion'
+import logoMark from '../assets/logo-trimmed.png'
 import './Header.css'
 
 const NAV_ITEMS = [
@@ -38,8 +39,13 @@ const Header = () => {
     <header className={`site-header ${isScrolled ? 'is-scrolled' : ''}`}>
       <div className="container header-inner">
         <Link to="/" className="brand-mark" aria-label="Vintage Rides Hub home">
-          <span className="brand-monogram" aria-hidden="true">VR</span>
-          <span className="brand-name">Vintage Rides Hub</span>
+          <img
+            src={logoMark}
+            alt="Vintage Rides Hub"
+            width="434"
+            height="205"
+            className="brand-logo-img"
+          />
         </Link>
 
         <nav className="site-nav" aria-label="Primary navigation">
