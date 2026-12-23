@@ -28,6 +28,7 @@
 }
 
 .type-tab {
+  position: relative;
   min-height: 38px;
   padding: 8px 16px;
   font-size: 11px;
@@ -37,9 +38,9 @@
   background-color: var(--surface);
   color: var(--ink-soft);
   border-radius: var(--radius);
-  transition: background-color var(--dur-fast) var(--ease),
-    border-color var(--dur-fast) var(--ease),
-    color var(--dur-fast) var(--ease);
+  overflow: hidden;
+  transition: border-color 240ms var(--ease-out-expo),
+    color 240ms var(--ease-out-expo);
 }
 
 .type-tab:hover {
@@ -48,9 +49,20 @@
 }
 
 .type-tab.is-active {
-  background-color: var(--petrol);
   border-color: var(--petrol);
   color: var(--sand);
+}
+
+.type-tab-fill {
+  position: absolute;
+  inset: 0;
+  background-color: var(--petrol);
+  z-index: 0;
+}
+
+.type-tab-label {
+  position: relative;
+  z-index: 1;
 }
 
 .rentals-count {

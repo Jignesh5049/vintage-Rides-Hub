@@ -1,7 +1,6 @@
-import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRightIcon, GaugeIcon, FuelIcon, TransmissionIcon, CalendarIcon } from './Icons'
-import ImageSlot from './ImageSlot'
+import LazyMedia from './LazyMedia'
 import './CarCard.css'
 
 function stripLeadingYear(name, year) {
@@ -15,48 +14,35 @@ function stripLeadingYear(name, year) {
 
 const CarCard = ({ car, index, isRental = false, isPreview = false, onSelect }) => {
   const rawImg = car.images?.[0] || ''
-  const [imgFailed, setImgFailed] = useState(!rawImg)
-  const lotLabel = typeof index === 'number' ? `LOT ${String(index + 1).padStart(2, '0')}` : null
+  const indexLabel = typeof index === 'number' ? String(index + 1).padStart(2, '0') : null
   const displayTitle = stripLeadingYear(car.name, car.year)
-
-  useEffect(() => {
-    setImgFailed(!rawImg)
-  }, [rawImg])
 
   const cardInner = (
     <>
       <div className="car-card-media">
-        {imgFailed ? (
-          <ImageSlot
-            compact
-            ratio="4 / 3"
-            label="Photo Slot"
-          />
-        ) : (
-          <img
-            src={rawImg}
-            alt={car.name}
-            width="400"
-            height="300"
-            loading="lazy"
-            decoding="async"
-            onError={() => setImgFailed(true)}
-          />
-        )}
-        <div className="car-card-tags">
-          {lotLabel && <span className="tag-lot">{lotLabel}</span>}
-          {car.condition && <span className="tag-condition">{car.condition}</span>}
-        </div>
+        <LazyMedia
+          src={rawImg}
+          alt={car.name}
+          ratio="4 / 3"
+          width="400"
+          height="300"
+          placeholderLabel="Photo Slot"
+        />
       </div>
 
       <div className="car-card-body">
         <div className="car-card-kicker mono">
-          <span className="kicker-year">
-            <CalendarIcon size={12} />
-            {car.year}
+          <span className="kicker-left">
+            {indexLabel && <span className="kicker-index">{indexLabel}</span>}
+            {indexLabel && <span aria-hidden="true">/</span>}
+            <span className="kicker-year">
+              <CalendarIcon size={12} />
+              {car.year}
+            </span>
+            <span aria-hidden="true">·</span>
+            <span>{car.type}</span>
           </span>
-          <span aria-hidden="true">·</span>
-          <span>{car.type}</span>
+          {car.condition && <span className="kicker-condition">{car.condition}</span>}
         </div>
 
         <h3 className="car-card-title">{displayTitle}</h3>
@@ -103,7 +89,7 @@ const CarCard = ({ car, index, isRental = false, isPreview = false, onSelect }) 
             ) : (
               <>
                 <span>{isRental ? 'Calculate' : 'Inspect'}</span>
-                <ArrowRightIcon size={14} className="action-arrow" />
+                <ArrowRightIcon size={14} />
               </>
             )}
           </span>

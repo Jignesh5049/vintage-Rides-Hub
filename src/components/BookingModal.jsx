@@ -1,7 +1,10 @@
 import { useState, useEffect, useRef } from 'react'
 import { createPortal } from 'react-dom'
+import { motion } from 'framer-motion'
+import { useSmoothScroll } from './SmoothScroll'
 import { XIcon, UserIcon, InfoIcon } from './Icons'
-import ImageSlot from './ImageSlot'
+import LazyMedia from './LazyMedia'
+import { EASE_OUT_EXPO } from '../utils/motion'
 import './BookingModal.css'
 
 const EVENT_PRESETS = [
@@ -24,8 +27,7 @@ const BookingModal = ({ rental, onClose }) => {
   const [days, setDays] = useState(2)
   const [eventType, setEventType] = useState('weekend')
   const [includeChauffeur, setIncludeChauffeur] = useState(false)
-  const rawImg = rental.images?.[0] || ''
-  const [imgFailed, setImgFailed] = useState(!rawImg)
+  const { stop, start } = useSmoothScroll()
 
   const dialogRef = useRef(null)
   const closeButtonRef = useRef(null)
@@ -34,10 +36,6 @@ const BookingModal = ({ rental, onClose }) => {
   useEffect(() => {
     onCloseRef.current = onClose
   }, [onClose])
-
-  useEffect(() => {
-    setImgFailed(!rawImg)
-  }, [rawImg])
 
   useEffect(() => {
     const previouslyFocused =
@@ -52,6 +50,7 @@ const BookingModal = ({ rental, onClose }) => {
       rootEl.setAttribute('aria-hidden', 'true')
     }
     document.body.style.overflow = 'hidden'
+    stop()
 
     const focusTarget = closeButtonRef.current || dialogRef.current
     focusTarget?.focus({ preventScroll: true })
@@ -100,6 +99,7 @@ const BookingModal = ({ rental, onClose }) => {
     return () => {
       document.removeEventListener('keydown', handleKeyDown, true)
       document.body.style.overflow = previousOverflow
+      start()
       if (rootEl) {
         if (!hadInert) {
           rootEl.removeAttribute('inert')
@@ -114,7 +114,7 @@ const BookingModal = ({ rental, onClose }) => {
         previouslyFocused.focus({ preventScroll: true })
       }
     }
-  }, [])
+  }, [stop, start])
 
   const validDays = Math.max(1, Math.min(60, Number(days) || 1))
   const fullWeeks = Math.floor(validDays / 7)
@@ -131,8 +131,14 @@ const BookingModal = ({ rental, onClose }) => {
   }
 
   return createPortal(
-    <div className="modal-backdrop" onClick={onClose}>
-      <div
+    <motion.div
+      className="modal-backdrop"
+      onClick={onClose}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.28, ease: EASE_OUT_EXPO }}
+    >
+      <motion.div
         ref={dialogRef}
         className="estimator-dialog"
         role="dialog"
@@ -140,6 +146,9 @@ const BookingModal = ({ rental, onClose }) => {
         aria-labelledby="estimator-title"
         tabIndex={-1}
         onClick={(e) => e.stopPropagation()}
+        initial={{ opacity: 0, y: 18, scale: 0.985 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{ duration: 0.42, ease: EASE_OUT_EXPO }}
       >
         <div className="estimator-head">
           <div>
@@ -162,17 +171,15 @@ const BookingModal = ({ rental, onClose }) => {
         <div className="estimator-body">
           <div className="estimator-preview">
             <div className="estimator-media">
-              {imgFailed ? (
-                <ImageSlot compact ratio="4 / 3" label="Photo Slot" />
-              ) : (
-                <img
-                  src={rawImg}
-                  alt={rental.name}
-                  width="400"
-                  height="300"
-                  onError={() => setImgFailed(true)}
-                />
-              )}
+              <LazyMedia
+                src={rental.images?.[0] || ''}
+                alt={rental.name}
+                ratio="4 / 3"
+                width="400"
+                height="300"
+                loading="eager"
+                placeholderLabel="Photo Slot"
+              />
             </div>
             <div className="estimator-preview-meta mono">
               <span>{rental.year}</span>
@@ -183,11 +190,9 @@ const BookingModal = ({ rental, onClose }) => {
             </div>
             <p>{rental.description}</p>
             {rental.features?.length > 0 && (
-              <div className="estimator-tags">
-                {rental.features.map((feat) => (
-                  <span key={feat} className="spec-chip">{feat}</span>
-                ))}
-              </div>
+              <p className="estimator-features mono">
+                {rental.features.join(' · ')}
+              </p>
             )}
           </div>
 
@@ -276,8 +281,8 @@ const BookingModal = ({ rental, onClose }) => {
             </p>
           </div>
         </div>
-      </div>
-    </div>,
+      </motion.div>
+    </motion.div>,
     document.body
   )
 }

@@ -3,6 +3,7 @@ import { useCarContext } from '../context/CarContext'
 import { brands, conditions, carTypes } from '../data/mockData'
 import { getModelYears } from '../utils/vehicle'
 import CarCard from '../components/CarCard'
+import { MaskedLine, RevealBlock, DrawRule } from '../components/Reveal'
 import { SearchIcon, SlidersIcon, XIcon } from '../components/Icons'
 import './BuyCars.css'
 
@@ -64,19 +65,21 @@ const BuyCars = () => {
       <header className="editorial-header">
         <div className="container editorial-header-inner">
           <div>
-            <span className="eyebrow eyebrow-light">Catalog</span>
+            <RevealBlock immediate y={8} className="eyebrow eyebrow-light">Catalog</RevealBlock>
             <h1>
-              The <em>Archive</em>
+              <MaskedLine immediate delay={0.08}>
+                The <em>Archive</em>
+              </MaskedLine>
             </h1>
           </div>
-          <p>
+          <RevealBlock as="p" immediate delay={0.18} y={10}>
             Classic Indian icons and pre-owned models. Filter by marque, body
             style, year, or price range.
-          </p>
+          </RevealBlock>
         </div>
       </header>
 
-      <div className="racing-rule" aria-hidden="true" />
+      <DrawRule className="racing-rule" />
 
       <div className="container archive-layout">
         <aside className={`filter-panel ${filtersOpen ? 'is-open' : ''}`} aria-label="Catalog filters">

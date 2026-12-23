@@ -2,6 +2,8 @@ import { useState, useEffect } from 'react'
 import { useParams, useNavigate, Link } from 'react-router-dom'
 import { useCarContext } from '../context/CarContext'
 import ImageSlot from '../components/ImageSlot'
+import LazyMedia from '../components/LazyMedia'
+import { MaskedLine, RevealBlock } from '../components/Reveal'
 import {
   ArrowLeftIcon,
   ArrowRightIcon,
@@ -21,11 +23,9 @@ const CarDetail = () => {
   const { cars } = useCarContext()
   const car = cars.find((c) => c.id === id)
   const [selectedImage, setSelectedImage] = useState(0)
-  const [brokenImages, setBrokenImages] = useState({})
 
   useEffect(() => {
     setSelectedImage(0)
-    setBrokenImages({})
   }, [id])
 
   if (!car) {
@@ -45,7 +45,6 @@ const CarDetail = () => {
   }
 
   const activeUrl = car.images?.[selectedImage] || car.images?.[0] || ''
-  const isMainBroken = !activeUrl || brokenImages[selectedImage]
 
   const handleEstimate = () => {
     navigate('/price-predictor', {
@@ -77,27 +76,18 @@ const CarDetail = () => {
       <div className="container detail-layout">
         {/* Gallery */}
         <div className="detail-gallery">
-          <div className="gallery-stage">
-            {isMainBroken ? (
-              <ImageSlot
-                label="Vehicle Photo Slot"
-                hint="Reserved 16:10 frame for exterior study"
-                ratio="16 / 10"
-                compact
-              />
-            ) : (
-              <img
-                src={activeUrl}
-                alt={car.name}
-                width="960"
-                height="600"
-                decoding="async"
-                onError={() =>
-                  setBrokenImages((prev) => ({ ...prev, [selectedImage]: true }))
-                }
-              />
-            )}
-          </div>
+          <RevealBlock immediate y={14} className="gallery-stage">
+            <LazyMedia
+              src={activeUrl}
+              alt={car.name}
+              ratio="16 / 10"
+              width="960"
+              height="600"
+              loading="eager"
+              placeholderLabel="Vehicle Photo Slot"
+              placeholderHint="Reserved 16:10 frame for exterior study"
+            />
+          </RevealBlock>
 
           <div className="gallery-thumbs">
             {(car.images || []).map((img, idx) => (
@@ -108,19 +98,15 @@ const CarDetail = () => {
                 onClick={() => setSelectedImage(idx)}
                 aria-label={`View image ${idx + 1}`}
               >
-                {brokenImages[idx] ? (
-                  <ImageSlot compact ratio="4 / 3" label="Slot" />
-                ) : (
-                  <img
-                    src={img}
-                    alt={`${car.name} view ${idx + 1}`}
-                    width="120"
-                    height="90"
-                    onError={() =>
-                      setBrokenImages((prev) => ({ ...prev, [idx]: true }))
-                    }
-                  />
-                )}
+                <LazyMedia
+                  src={img}
+                  alt={`${car.name} view ${idx + 1}`}
+                  ratio="4 / 3"
+                  width="120"
+                  height="90"
+                  loading="eager"
+                  placeholderLabel="Slot"
+                />
               </button>
             ))}
             <div className="thumb-slot-reserved" aria-label="Additional photo slot reserved">
@@ -128,27 +114,25 @@ const CarDetail = () => {
             </div>
           </div>
 
-          <div className="detail-notes">
+          <RevealBlock delay={0.14} y={14} className="detail-notes">
             <span className="eyebrow eyebrow-petrol">Overview</span>
             <p>{car.description}</p>
 
             {car.features && car.features.length > 0 && (
-              <div className="detail-highlights">
-                {car.features.map((feature) => (
-                  <span key={feature} className="highlight-chip mono">
-                    {feature}
-                  </span>
-                ))}
-              </div>
+              <p className="detail-features-line mono">
+                {car.features.join(' · ')}
+              </p>
             )}
-          </div>
+          </RevealBlock>
         </div>
 
-        {/* Specification Sheet (deduplicated) */}
-        <aside className="detail-sheet">
+        {/* Specification Sheet */}
+        <RevealBlock as="aside" immediate delay={0.08} y={16} className="detail-sheet">
           <div className="sheet-header">
             <span className="eyebrow">{car.brand} · {car.model}</span>
-            <h1>{car.name}</h1>
+            <h1>
+              <MaskedLine immediate delay={0.12}>{car.name}</MaskedLine>
+            </h1>
             <div className="sheet-price mono">
               <span className="price-label">Reference Value</span>
               <strong>₹{car.price.toLocaleString('en-IN')}</strong>
@@ -193,7 +177,7 @@ const CarDetail = () => {
             <InfoIcon size={14} />
             <span>Sample showcase record without seller details or checkout.</span>
           </p>
-        </aside>
+        </RevealBlock>
       </div>
     </div>
   )

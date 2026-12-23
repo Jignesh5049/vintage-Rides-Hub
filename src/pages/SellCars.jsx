@@ -4,6 +4,7 @@ import { useCarContext } from '../context/CarContext'
 import { brands, conditions, fuelTypes, transmissions, carTypes } from '../data/mockData'
 import { getModelYears, parseNonNegativeNumber } from '../utils/vehicle'
 import CarCard from '../components/CarCard'
+import { MaskedLine, RevealBlock, DrawRule } from '../components/Reveal'
 import { PlusIcon, ImageIcon, CheckIcon } from '../components/Icons'
 import fallbackImg from '../assets/garage-banner.jpg'
 import './SellCars.css'
@@ -85,19 +86,21 @@ const SellCars = () => {
       <header className="editorial-header">
         <div className="container editorial-header-inner">
           <div>
-            <span className="eyebrow eyebrow-light">Session Sandbox</span>
+            <RevealBlock immediate y={8} className="eyebrow eyebrow-light">Session Sandbox</RevealBlock>
             <h1>
-              List a <em>Vehicle</em>
+              <MaskedLine immediate delay={0.08}>
+                List a <em>Vehicle</em>
+              </MaskedLine>
             </h1>
           </div>
-          <p>
+          <RevealBlock as="p" immediate delay={0.18} y={10}>
             Compose an entry and watch the preview card update as you type.
             Stored only in browser state for this session.
-          </p>
+          </RevealBlock>
         </div>
       </header>
 
-      <div className="racing-rule" aria-hidden="true" />
+      <DrawRule className="racing-rule" />
 
       <div className="container sell-layout">
         {submitted ? (
